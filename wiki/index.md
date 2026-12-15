@@ -29,5 +29,10 @@ change the spec to make the wiki right.
   burst) and the Time Travel bookmark are recorded in `evidence/deployments/`. Real ranked
   semantic/RAG answers, CHG-003 generation, forced retry and deployed cron drain are
   **Not run** — the demo index is empty and writes are disabled.
-- No repository and no CI run yet: GitHub Actions is `Not run` in `docs/traceability.md`.
+- Repository pushed to `https://github.com/Dalar36/Online-Bookstore`: `main` at `87b27f4`
+  (commits `6047237`, `87b27f4`), 273 tracked files, 0 tracked under `evidence/_inherited/`.
+  CI runs `49534519859` (`main`) and `49534878053` (tag `v1.0.0`) both `success`; tag
+  `v1.0.0` pushed (`evidence/deployments/github-ci.txt`).
+- Open: ranked real semantic/RAG answers, CHG-003 generation check, forced remote retry,
+  deployed cron drain (need a deliberate write window); CHG-004 threshold decision.
 - Student: Zhamsaranov Aldar, ID `2024077`, GitHub `https://github.com/Dalar36/Online-Bookstore`.

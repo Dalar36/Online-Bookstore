@@ -140,11 +140,12 @@ Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/
 | Deployed AI routes (empty index) | semantic `200 {"books":[]}`; recommendation `200` explicit no-match | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
 | Deployed rate limiter | 12-call burst: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11) | `evidence/deployments/remote-rate-limit-clean.txt` |
 | Deployed Time Travel | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
+| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4` (commits `6047237`, `87b27f4`), 273 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main`) and `49534878053` (tag `v1.0.0`) both `success`; tag `v1.0.0` pushed | `evidence/deployments/github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-*.json` |
 
 Not run: real ranked semantic/RAG answers and the CHG-003 generation check (the demo index
-is empty and the deployment is read-only), forced remote queue retry, a deployed cron
-drain observation, GitHub push and CI. Those stay **Not run** until they are executed and
-their output is recorded.
+is empty and the deployment is read-only), forced remote queue retry and a deployed cron
+drain observation. Those stay **Not run** until they are executed and their output is
+recorded.
 
 ## 8. Living specification
 
@@ -177,10 +178,11 @@ points at a repo path, an AC and an actual result.
 
 - **Coverage gaps.** Local verification is complete and the read-only deployment was
   smoke-tested (health, catalog, 403 write guard, static assets, real 429, Time Travel
-  bookmark). **Not run**: real ranked semantic/RAG answers and the CHG-003 generation
-  check (demo index empty, writes disabled), forced remote queue retry, a deployed cron
-  drain observation, and CI. Not attempted and not claimed: mobile viewport, throttling,
-  screen-reader output.
+  bookmark), and the repository is pushed with green CI on `main` and tag `v1.0.0`
+  (`evidence/deployments/github-ci.txt`). **Not run**: real ranked semantic/RAG answers
+  and the CHG-003 generation check (demo index empty, writes disabled), forced remote
+  queue retry, a deployed cron drain observation. Not attempted and not claimed: mobile
+  viewport, throttling, screen-reader output.
 - **Semantic threshold.** A fixed 0.5 cosine threshold is not domain-independent. The
   decision needs real scores from my own index, which I do not have yet — the deployed
   index is empty.
@@ -191,7 +193,8 @@ points at a repo path, an AC and an actual result.
   12-call burst was rejected from call 12 (`limit: 10`, observed 11).
 - **Operations.** There is no dead-letter queue, no alerting, and the consumer retry
   policy is Wrangler's default. Cron drains at most 50 events per tick by design.
-- **Next steps.** Push the repository and get a real CI run; open one deliberate write
-  window to index the demo books, then re-run the search evaluation with
-  `SEARCH_EVAL_REMOTE` set, decide CHG-004 from those scores, verify the CHG-003
-  generation answer, and close the window again.
+- **Next steps.** Open one deliberate write window to index the demo books, then re-run
+  the search evaluation with `SEARCH_EVAL_REMOTE` set, decide CHG-004 from those scores,
+  verify the CHG-003 generation answer, observe a real Queue round-trip and deployed cron
+  drain, and close the window again; move the tag only if the course requires all remote
+  evidence before `v1.0.0`.

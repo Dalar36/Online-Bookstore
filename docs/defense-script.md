@@ -35,20 +35,22 @@ release".
 | 14 | | Median latency and P@k | 9.32 / 8.88 ms; P@3, P@5 per query | done for two modes |
 | 15 | | Explain SQL query plans | `EXPLAIN QUERY PLAN` in `evidence/search/search-eval.txt` | done |
 | 16 | | Complete the evaluation document | `docs/search-evaluation.md` | done |
-| 17 | GitHub | Final PR and a real CI result | **Not run** — no repository/push yet | open |
+| 17 | GitHub | Real CI result (no PR planned) | repo `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4`, tag `v1.0.0` pushed; CI runs `49534519859` (`main`) and `49534878053` (tag) both `success` (`evidence/deployments/github-ci.txt`) | done |
 | 18 | Deployment | Remote Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`) | done |
 | 19 | | Actual Cloudflare URL | `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` | done |
 | 20 | | Remote read-only smoke | health 200, 6 books, `POST /api/orders` 403, static 3 × 200 (`evidence/deployments/smoke-read-only.txt`, `remote-static.txt`) | done |
 | 21 | | 403 guard and 429 limit remotely | 403 `WRITES_DISABLED` remote; 12-call burst → 11 × 200 then `429 RATE_LIMITED` (configured 10, observed 11; `remote-rate-limit-clean.txt`) | done |
 | 22 | | Complete `docs/deployment-report.md` | written from the executed deployment results | done |
-| 23 | Knowledge | AI error analysis and changes | `docs/ai-error-analysis.md` (7 real entries), `docs/changes.md` | done |
+| 23 | Knowledge | AI error analysis and changes | `docs/ai-error-analysis.md` (9 real entries), `docs/changes.md` | done |
 | 24 | | Spec convergence | `docs/spec-convergence.md` | done |
 | 25 | | Wiki | `wiki/`, rules in `wiki/WIKI-RULES.md` | done |
 | 26 | | Evidence index | `evidence/INDEX.md` | done |
 | 27 | | Reflection | `docs/reflection.md` | done |
 
-Items 17–21 are not ours to fake: they are the student's Cloudflare and GitHub
-actions. They stay **Not run** until the student performs them and pastes the output.
+Items 17-22 are real outputs from the student's own GitHub repository and Cloudflare
+account (`evidence/deployments/`). Still **Not run** and never faked: ranked real
+semantic/RAG answers, the CHG-003 generation check, forced remote retry and a deployed
+cron drain — the deployment is read-only with an empty demo index.
 
 ### 1.1. What the instructor is really checking
 
@@ -185,9 +187,10 @@ Evidence: `evidence/browser/course-db301-required.jpeg`, `course-db301-all.jpeg`
 
 ### 2.8. CI and deployment (30 s)
 
-Say exactly this: «Репозиторий и деплой — следующий шаг: я не приписываю себе чужие
-прогоны. Локально 157 тестов зелёные, typecheck 0 ошибок, сборка 202.9 kb. После
-пуша будет прогон Actions, после деплоя — read-only смоук и Time Travel bookmark.»
+Say exactly this: «Репозиторий запушен в GitHub, коммит 87b27f4 на main, тег v1.0.0.
+Оба прогона Actions зелёные: на main и на теге — npm ci, generate-types, typecheck,
+build и тесты прошли. Деплой read-only, смоук и Time Travel bookmark записаны. Реальные
+ранжированные ответы AI не сняты, потому что индекс пуст, и я честно оставил их Not run.»
 
 ### 2.9. If the live demo breaks
 
@@ -262,28 +265,35 @@ Answer from section 4.
 | Same request key twice? | Same order id, `200`, identical receipt. Different body with the same key → `409 IDEMPOTENCY_CONFLICT`. |
 | Why is semantic search not measured? | The deployment is live read-only and its demo Vectorize index is empty (`AI_INDEXING_ENABLED=false`, writes disabled), so a real semantic query returns `{"books":[]}` and the recommendation route answers no-match. There are no vectors to rank, so the vector column stays Not run; the deployed routes themselves were checked with curl (`evidence/deployments/`). I also removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
 | How do you know nothing leaked on failure? | The 503 body is a constant message; provider text is logged server-side only. Captured in `lab3-ai-unavailable.txt`. |
-| Is CI green? | **Not run** — the repository is not pushed yet. I will not claim a run I did not execute. |
+| Is CI green? | Yes — two real runs on commit `87b27f4`: [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (push to `main`) and [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag `v1.0.0`), both `completed` / `success`; the `verify` job ran checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build` and `test` with every step `success` (`evidence/deployments/github-ci.txt`). No PR was opened — that was the approved decision. |
 | Is the deployed database writable? | No — `WRITES_ENABLED=false` on the live deployment: `POST /api/orders` returned `403 WRITES_DISABLED` (`evidence/deployments/smoke-read-only.txt`); locally the guard is proven by integration phase A. |
-| What is not verified? | CI/GitHub push, real ranked semantic/RAG answers and the CHG-003 generation check, forced remote retry, deployed cron drain, mobile/throttling/a11y. All marked **Not run**, not passes. |
+| What is not verified? | Real ranked semantic/RAG answers and the CHG-003 generation check, forced remote retry, deployed cron drain, mobile/throttling/a11y. All marked **Not run**, not passes. |
 | Why is there an `evidence/_inherited/` folder on disk? | It is a local archive of the sample project's material that came with the copy, excluded from git (`.gitignore`), explained in its README and never cited as ours; the repository itself contains only our own evidence. |
 
 ---
 
 ## 5. Say the gaps first
 
-1. No repository, no push, no CI run yet: `Not run`.
+1. Repository `https://github.com/Dalar36/Online-Bookstore`, commits `6047237` and
+   `87b27f4` on `main`, CI green on both `main` and tag `v1.0.0`
+   (`evidence/deployments/github-ci.txt`). No PR was opened (approved decision), commits
+   are on `main` rather than a feature branch, and the tag was cut on `87b27f4` while the
+   full T338 remote set is still open; its message scopes it to local verification and
+   the read-only deployment.
 2. Ranked real AI answers are `Not run`: the deployed demo index is empty and writes are
    disabled, so semantic search answers `{"books":[]}` and recommendation returns the
    explicit no-match. The read-only smoke, real 429 and Time Travel bookmark were executed
    on the deployment and are in `evidence/deployments/`.
 3. The vector column of the search evaluation is `Not run`; the numbers shown are LIKE
    and FTS5 only.
-4. The resource gate is complete: account, D1, Queue, both Vectorize indexes and the
-   read-only deployment exist. T338 (ranked real AI / generation check) and T342
-   (git, tag) remain open; the spec task list still shows T302 as pending only because
-   its checkbox was not edited without approval.
-5. `docs/proposal.md` was approved by the student on 2026-12-15; the approval is recorded in the file.
-6. `npm ci` reports 11 advisories (1 moderate, 6 high, 4 critical). They were not
+4. The resource gate T302 is done: account, D1, Queue, both Vectorize indexes and the
+   read-only deployment exist and are recorded in `evidence/deployments/`; the task list
+   shows T302 checked, T338 partially executed and T342 partially done.
+5. Real Queue round-trip to `processed`, forced remote retry and deployed cron drain are
+   still **Not run** — the deployment is read-only, so `scheduled()` no-ops and no writes
+   can occur.
+6. `docs/proposal.md` was approved by the student on 2026-12-15; the approval is recorded in the file.
+7. `npm ci` reports 11 advisories (1 moderate, 6 high, 4 critical). They were not
    "fixed" with `npm audit fix --force`, because that would change the locked tree
    without review.
 

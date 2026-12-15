@@ -116,7 +116,10 @@ Full narrative: `docs/deployment-report.md`.
 | Check | Evidence | Result |
 |---|---|---|
 | Workflow definition | `.github/workflows/ci.yml` | present: Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` |
-| Real GitHub Actions run | — | **Not run** — no repository and no push yet |
+| Repository | `deployments/github-ci.txt` (raw API: `github-ci-runs.json`) | `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4b0dafe98cfce0794f6f49a641c4083c13`, commits `6047237` + `87b27f4`, 273 tracked files, **0** tracked under `evidence/_inherited/`, clean working tree at capture |
+| CI run on `main` | `deployments/github-ci.txt`, `github-ci-jobs-49534519859.json` | [run 49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps checkout, Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` |
+| CI run on tag `v1.0.0` | `deployments/github-ci.txt`, `github-ci-jobs-49534878053.json` | [run 49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps |
+| Release tag | `deployments/github-ci.txt` (`git ls-remote origin`) | annotated tag `v1.0.0` (`a448e15…`) peels to `87b27f4…`, local and on `origin` |
 
 ## 9. Knowledge documents
 

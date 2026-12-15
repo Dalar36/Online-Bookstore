@@ -4,7 +4,9 @@ Status on 2026-12-15: **deployed read-only.** The Worker answers at
 `https://online-bookstore-2024077.2024077-f08.workers.dev` (version
 `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`), on the student's own account
 `f0811a52fb2cfbf978fedc9527335fd5` (`2024077@miu.edu.mn`, Free plan). All resources and
-outputs below are ours; nothing is copied from another account.
+outputs below are ours; nothing is copied from another account. The repository is pushed
+to `https://github.com/Dalar36/Online-Bookstore` and CI is green on `main` and on tag
+`v1.0.0` (see §7).
 
 ## 1. Resources
 
@@ -20,7 +22,7 @@ outputs below are ours; nothing is copied from another account.
 | Rate limiter | `AI_LIMITER`, namespace `2024077`, `simple {limit: 10, period: 60}` | `wrangler.jsonc`, `remote-rate-limit-clean.txt` |
 | Cron | `*/5 * * * *` registered as a trigger | `deploy-history.txt` |
 | Deployed vars | `WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5` | `wrangler.jsonc` |
-| CI | Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` (not run yet — no push) | `.github/workflows/ci.yml` |
+| CI | Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` — green on `main` (`49534519859`) and tag `v1.0.0` (`49534878053`) | `.github/workflows/ci.yml`, `evidence/deployments/github-ci.txt` |
 
 ## 2. Executed provisioning sequence (2026-12-15, student terminal)
 
@@ -130,5 +132,28 @@ remains empty and the semantic/RAG routes answer with an empty list / explicit n
 - Search-evaluation vector column (`SEARCH_EVAL_REMOTE`): **Not run** — the live index has
   no vectors, so measurable relevance would be fictitious.
 - `wrangler dev --remote`: **Not run**.
-- GitHub Actions run: **Not run** — no repository and no push yet.
 - Time Travel restore: not attempted by design (irreversible); only the bookmark was read.
+
+## 7. Repository, CI and release (2026-12-15, student terminal)
+
+The student initialised git, committed on `main`, pushed to
+`https://github.com/Dalar36/Online-Bookstore`, and tagged `v1.0.0`. The agent verified the
+public repository state through git and the GitHub REST API; raw captures are
+`evidence/deployments/github-ci.txt`, `github-ci-runs.json`,
+`github-ci-jobs-49534519859.json` and `github-ci-jobs-49534878053.json`.
+
+| Item | Observed | Evidence |
+|---|---|---|
+| Branch / commits | `main` at `87b27f4b0dafe98cfce0794f6f49a641c4083c13`; two commits: `6047237` (own submission) and `87b27f4` (local verification + read-only deployment) | `github-ci.txt` (`git log`, `git ls-remote origin`) |
+| Working tree | clean at capture (`git status --short` empty) | `github-ci.txt` |
+| Tracked files | 273 files; **0** tracked under `evidence/_inherited/` | `github-ci.txt` |
+| Tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13`; present locally and on `origin` | `github-ci.txt` |
+| CI on `main` | run [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps: checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
+| CI on tag `v1.0.0` | run [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
+
+No pull request was opened; that matches the approved decision ("no PR needed unless the
+course asks"). Deviations recorded for honesty: the commits are on `main` rather than a
+feature branch, and tag `v1.0.0` was cut on `87b27f4` while the full T338 remote set
+(ranked real AI answers, generation check, forced retry, deployed cron drain) remains
+**Not run**; its message scopes the tag to "local verification and read-only deployment
+complete".

@@ -45,11 +45,11 @@ must stay Not run until the student does it.
 - [x] Spec convergence against the real schema (`docs/spec-convergence.md`, `evidence/sql/schema.txt`).
 - [x] AI error analysis from our own failures (`docs/ai-error-analysis.md`).
 - [x] Evidence index without inherited artifacts (`evidence/INDEX.md`).
-- [ ] GitHub repository, push and a green CI run — **Not run**: the student creates the repository and pushes.
+- [x] GitHub repository, push and a green CI run — `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4` (commits `6047237` + `87b27f4`), CI runs `49534519859` (`main`) and `49534878053` (tag `v1.0.0`) both `success`; 273 tracked files, 0 tracked under `evidence/_inherited/` (`evidence/deployments/github-ci.txt`).
 - [x] Read-only deployment and remote smoke — student deployed 2026-12-15; smoke captured in `evidence/deployments/`.
 - [x] Time Travel bookmark on our own D1 — `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`). Restore not attempted by design.
 
 ## Lab 5 — defense and release
 - [ ] Five-minute defense, feedback, final tag — the student runs it after review.
-- [ ] Final tag `v1.0.0` on the last green commit — **Not run** (no green CI run yet).
+- [x] Tag `v1.0.0` created and pushed on green commit `87b27f4` (CI run `49534878053` `success`; `evidence/deployments/github-ci.txt`). Note: cut on `main` (no feature branch) and scoped to local verification + read-only deployment; full T338 remote AI set remains open.
 - [ ] Pull request — **No pull request was opened** and none is planned unless the course asks for one.

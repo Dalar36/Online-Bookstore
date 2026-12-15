@@ -25,6 +25,9 @@ characters are raw `cmd` redirections (UTF-8 console output); the text content i
 | `remote-rate-limit.txt` | 12-call burst right after two single AI calls | 11 × `200` then `429` (the first burst, taken with earlier calls inside the window) |
 | `remote-rate-limit-clean.txt` | 12-call burst after 125 s of no AI calls | 11 × `200` then `429 RATE_LIMITED` from call 12; rejection 48–66 ms vs ~425–627 ms for allowed calls; configured `limit: 10` allowed 11 |
 | `time-travel.txt` | `npx wrangler d1 time-travel info DB` | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` |
+| `github-ci.txt` | local git (`status`, `log`, `ls-files`, `ls-remote origin`) + public GitHub REST API (unauthenticated) | repo `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4`, commits `6047237` + `87b27f4`, 273 tracked files / 0 under `evidence/_inherited/`, tag `v1.0.0` local + remote, CI runs `49534519859` (`main`) and `49534878053` (tag) both `success` with every step `success` |
+| `github-ci-runs.json` | GET `https://api.github.com/repos/Dalar36/Online-Bookstore/actions/runs?per_page=10` | raw API response for the two CI runs |
+| `github-ci-jobs-49534519859.json`, `github-ci-jobs-49534878053.json` | GET `.../actions/runs/<id>/jobs` | raw API responses with per-step conclusions for job `verify` |
 
 Attempt 1 → attempt 2: the first `deploy` could not publish because the account had no
 `workers.dev` subdomain (the dashboard onboarding URL returned 404). Plain interactive
@@ -36,6 +39,11 @@ the live Worker `https://online-bookstore-2024077.2024077-f08.workers.dev` (resu
 in `docs/deployment-report.md` §4); the `whoami`, D1, queue, Vectorize and deploy outputs
 were produced in the student's terminal.
 
+The GitHub/CI files were captured by the agent from local git and the public,
+unauthenticated GitHub REST API on 2026-12-15T12:14:13Z; the student performed the
+init/commit/push/tag commands. Repository state at that capture: 273 tracked files, zero
+under `evidence/_inherited/`, working tree clean.
+
 Not in this folder because they were **Not run**: demo-index population, real ranked
 semantic/RAG answers, CHG-003 generation check, forced remote retry, deployed cron drain
-observation, search-evaluation vector column, CI run.
+observation, search-evaluation vector column.

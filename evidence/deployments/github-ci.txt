@@ -1,0 +1,60 @@
+﻿# GitHub repository / CI evidence
+# Captured: 2026-12-15T12:14:13Z UTC; local git + public GitHub REST API (unauthenticated)
+# Raw API responses: evidence/deployments/github-ci-runs.json, github-ci-jobs-49534519859.json, github-ci-jobs-49534878053.json
+
+## git status --short (empty = clean)
+?? evidence/deployments/github-ci-jobs-49534519859.json
+?? evidence/deployments/github-ci-jobs-49534878053.json
+?? evidence/deployments/github-ci-runs.json
+
+## git log --oneline --decorate -5
+87b27f4 (HEAD -> main, tag: v1.0.0, origin/main) feat: online bookstore capstone (2024077) тАФ local verification and read-only deployment
+6047237 chore: own submission of the online bookstore capstone (2024077)
+
+## git ls-remote origin
+87b27f4b0dafe98cfce0794f6f49a641c4083c13	HEAD
+87b27f4b0dafe98cfce0794f6f49a641c4083c13	refs/heads/main
+a448e15607dec552c11b32565d66e5f30df8e2be	refs/tags/v1.0.0
+87b27f4b0dafe98cfce0794f6f49a641c4083c13	refs/tags/v1.0.0^{}
+
+## tracked files: 273; tracked under evidence/_inherited/: 0
+
+## GitHub Actions runs
+run_id=49534878053 name=CI title=feat: online bookstore capstone (2024077) — local verification and re…
+  head_branch=v1.0.0 event=push status=completed conclusion=success
+  head_sha=87b27f4b0dafe98cfce0794f6f49a641c4083c13 created=2026-12-15T11:59:32Z updated=2026-12-15T12:00:47Z
+  url=https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053
+  job=verify conclusion=success started=2026-12-15T11:59:36Z completed=2026-12-15T12:00:46Z
+    step 1: Set up job -> success
+    step 2: Run actions/checkout@v4 -> success
+    step 3: Run actions/setup-node@v4 -> success
+    step 4: Require committed lockfile -> success
+    step 5: Run npm ci -> success
+    step 6: Run npm run generate-types -> success
+    step 7: Run npm run typecheck -> success
+    step 8: Run npm run build -> success
+    step 9: Run npm run test -> success
+    step 17: Post Run actions/setup-node@v4 -> success
+    step 18: Post Run actions/checkout@v4 -> success
+    step 19: Complete job -> success
+run_id=49534519859 name=CI title=feat: online bookstore capstone (2024077) — local verification and re…
+  head_branch=main event=push status=completed conclusion=success
+  head_sha=87b27f4b0dafe98cfce0794f6f49a641c4083c13 created=2026-12-15T11:57:24Z updated=2026-12-15T11:58:39Z
+  url=https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859
+  job=verify conclusion=success started=2026-12-15T11:57:28Z completed=2026-12-15T11:58:39Z
+    step 1: Set up job -> success
+    step 2: Run actions/checkout@v4 -> success
+    step 3: Run actions/setup-node@v4 -> success
+    step 4: Require committed lockfile -> success
+    step 5: Run npm ci -> success
+    step 6: Run npm run generate-types -> success
+    step 7: Run npm run typecheck -> success
+    step 8: Run npm run build -> success
+    step 9: Run npm run test -> success
+    step 17: Post Run actions/setup-node@v4 -> success
+    step 18: Post Run actions/checkout@v4 -> success
+    step 19: Complete job -> success
+
+## tag v1.0.0
+local tag: v1.0.0 -> 87b27f4b0dafe98cfce0794f6f49a641c4083c13
+remote tag peeled: a448e15607dec552c11b32565d66e5f30df8e2be -> 87b27f4b0dafe98cfce0794f6f49a641c4083c13 (git ls-remote origin)

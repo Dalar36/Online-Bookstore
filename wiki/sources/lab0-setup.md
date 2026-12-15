@@ -4,8 +4,11 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
 
 ## Repository
 - Absolute path: `C:\Users\zhams\Ayusha\online-bookstore-STUDENT`
-- No `.git` directory in the copy; the student initialises the repository.
-- Planned remote: `https://github.com/Dalar36/Online-Bookstore`.
+- Remote: `https://github.com/Dalar36/Online-Bookstore`; `main` at `87b27f4` (commits
+  `6047237`, `87b27f4`), annotated tag `v1.0.0`, 273 tracked files, 0 tracked under
+  `evidence/_inherited/`.
+- CI: run `49534519859` (`main`) and run `49534878053` (tag `v1.0.0`) both `success`
+  (`evidence/deployments/github-ci.txt`).
 
 ## Toolchain (actual, 2026-12-15)
 - Node **v22.23.5**, npm **10.9.9**, Git **2.56.1**
@@ -35,6 +38,8 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
   CLI), both Vectorize indexes, read-only deploy with subdomain `2024077-f08`, remote
   smoke, real 429 burst, Time Travel bookmark. Live URL:
   `https://online-bookstore-2024077.2024077-f08.workers.dev`.
+- Git repository initialised on `main`, committed, pushed, CI green on `main` and tag
+  `v1.0.0`, tag `v1.0.0` pushed (`evidence/deployments/github-ci.txt`).
 
 ## Links
 - [[test-results-and-lessons]]

@@ -93,13 +93,21 @@ without `.git`).
 | Real rate limiter | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (48–66 ms rejection); configured `limit: 10`, observed 11 | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
 | Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
 
+## Repository, CI and release (2026-12-15)
+
+| Verification | Result | Evidence |
+|---|---|---|
+| Repository | `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4`, commits `6047237` + `87b27f4`, 273 tracked files, 0 tracked under `evidence/_inherited/` | `evidence/deployments/github-ci.txt` |
+| CI on `main` | run `49534519859`: `completed` / `success`; `verify` job steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
+| CI on tag `v1.0.0` | run `49534878053`: `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
+| Release tag | `v1.0.0` annotated tag `a448e15` → commit `87b27f4`, present locally and on `origin` | `github-ci.txt` |
+
 ## Not run
 
 | Check | Reason |
 |---|---|
 | Real ranked semantic answers, RAG answer cards, CHG-003 generation check | Deployment is read-only (`AI_INDEXING_ENABLED=false`, `WRITES_ENABLED=false`) and the demo index is empty; needs a deliberate write window |
 | Forced remote queue retry; deployed `*/5` cron drain observation | Writes disabled on the deployment; the cron trigger is registered but `scheduled()` returns without draining |
-| GitHub repository, push, Actions run | No repository yet; the student creates and pushes |
 | Search-evaluation vector column | Live index has no vectors; measurable relevance would be fictitious |
 | Mobile viewport, throttling, screen-reader output | Not attempted, not claimed |
 | `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
@@ -155,11 +163,14 @@ without `.git`).
 
 ## Open issues
 
-- No `.git` yet and no remote: the student creates `https://github.com/Dalar36/Online-Bookstore`
-  and pushes.
+- Repository `https://github.com/Dalar36/Online-Bookstore` is pushed (`main` at `87b27f4`,
+  tag `v1.0.0`); CI runs `49534519859` and `49534878053` are green; no PR was opened per
+  the approved decision, and commits are on `main` rather than a feature branch.
 - `docs/proposal.md` is approved by the student (2026-12-15).
-- The spec task list now shows T302/T338/T342 as **pending** (sample-project identifiers
-  removed with the student's approval); the requirements themselves are unchanged.
-- Remote deployment is live read-only; remote smoke, real 429 and the Time Travel bookmark
-  are recorded in `evidence/deployments/`. Real ranked AI answers, deployed cron drain,
-  forced retry and CI are **Not run**.
+- The spec task list now shows T302 as **done**, T338 as **partially executed** (ranked
+  real AI, CHG-003 generation, real Queue round-trip and deployed cron drain still
+  **Not run**) and T342 as **partially done** (tag cut on `main`).
+- Remote deployment is live read-only; remote smoke, real 429, empty-index semantic/
+  recommendation answers and the Time Travel bookmark are recorded in
+  `evidence/deployments/`. Real ranked AI answers, deployed cron drain and forced retry
+  are **Not run**.

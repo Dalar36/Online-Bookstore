@@ -66,13 +66,13 @@ Spot checks against the approved text (not only the matrix):
 |---|---|---|---|
 | C-01 | `docs/proposal.md` status | Identity is filled and the student approved the proposal on 2026-12-15 | Resolved |
 | C-02 | `.specify/memory/constitution.md` | Still carries the starter's "Proposed — awaiting student approval" line | Student ratifies it or keeps the line as an open item |
-| C-03 | `specs/003-events-recommendation/tasks.md` T302 and `plan.md` | Carried the sample project's account ID, D1 ID, email and Vectorize name. Corrected on 2026-12-15 with the student's approval: identifiers replaced by a pointer to `evidence/deployments/whoami.txt`; T302/T338/T342 now honestly show **pending**, requirements unchanged | Resolved |
+| C-03 | `specs/003-events-recommendation/tasks.md` T302 and `plan.md` | Carried the sample project's account ID, D1 ID, email and Vectorize name. Corrected on 2026-12-15 with the student's approval: identifiers replaced by a pointer to `evidence/deployments/whoami.txt`; T302 is now checked **done** (resources + read-only deploy recorded in `evidence/deployments/`), T338 is **partially executed** and T342 **partially done**, requirements unchanged | Resolved |
 
 ### 3.2 Evidence gaps (not specification conflicts)
 
 | ID | Gap | Impact | Owner |
 |---|---|---|---|
-| C-04 | No repository, no push, no GitHub Actions run | Lab 4 requires a real CI result; there is none yet | Student |
+| C-04 | GitHub repository, push and CI | Resolved 2026-12-15: `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4`, CI runs `49534519859` (`main`) and `49534878053` (tag `v1.0.0`) both `success`, tag `v1.0.0` pushed; 273 tracked files, 0 under `evidence/_inherited/` (`evidence/deployments/github-ci.txt`). No PR opened per approved decision; commits on `main` rather than a feature branch | Resolved |
 | C-05 | Deployment is live read-only (`online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8…`). Done: remote smoke, real 429, real semantic/recommendation no-match on the empty index, Time Travel bookmark (`evidence/deployments/`). **Not run**: real ranked semantic/RAG answers, CHG-003 generation check, forced remote retry, deployed cron drain | Read-only deployment with `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`; these need a deliberate write window the student has not opened | Student |
 | C-06 | Time Travel bookmark | Captured 2026-12-15: `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`); restore not attempted by design | Resolved |
 | C-07 | `wrangler dev --remote` not attempted | Not needed while local `dev` works; the real-account checks belong to the deployment | Student (optional) |

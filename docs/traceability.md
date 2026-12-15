@@ -12,6 +12,10 @@ The Worker is deployed at `https://online-bookstore-2024077.2024077-f08.workers.
 cite `evidence/deployments/`; anything that could not be exercised on a read-only,
 empty-index deployment still says **Not run** with the reason.
 
+The repository is pushed to `https://github.com/Dalar36/Online-Bookstore` (`main` at
+`87b27f4b0dafe98cfce0794f6f49a641c4083c13`, commits `6047237` and `87b27f4`, tag
+`v1.0.0`). CI is green on both `main` and the tag (`evidence/deployments/github-ci.txt`).
+
 | AC | Spec | Migration / SQL | Worker / UI | Test / evidence | Last actual result |
 |---|---|---|---|---|---|
 | AC-SEARCH-01 | `specs/001-catalog-search/spec.md` (title/author, literal substring) | `sql/seed.sql` (books 1–2 contain "Database") | `src/routes/catalog.ts` `searchBooks` | `tests/integration/catalog.test.ts`; `evidence/api/api-search-like.txt` | **PASS** — 200, ids `[1,2]` |
@@ -93,6 +97,8 @@ Row count: 48 data rows.
 | Real semantic + recommendation | deployed `GET /api/books/semantic?q=…`, `POST /api/recommendations` | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` — real bindings answered, demo index empty | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
 | Real rate limit | 12-request burst on the deployed Worker | 11 × `200`, then `429 RATE_LIMITED`; rejection 48–66 ms | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
 | Time Travel | `wrangler d1 time-travel info DB` | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
+| CI (GitHub Actions) | push to `main` and tag `v1.0.0` on commit `87b27f4` | runs [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main`) and [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag) both `success`: `verify` job ran lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` | `evidence/deployments/github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-*.json` |
+| Repository hygiene | `git ls-files`, `git status --short`, `git ls-remote origin` | 273 tracked files, 0 under `evidence/_inherited/`; clean tree at capture; `main` + tag `v1.0.0` on `origin` | `evidence/deployments/github-ci.txt` |
 
 ## Not run (and why)
 
@@ -101,5 +107,4 @@ Row count: 48 data rows.
 | Demo-index population and real ranked semantic / RAG answers | The deployment is read-only (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`) and `bookstore-2024077-books-demo` holds no vectors; filling it needs a deliberate write window the student has not opened |
 | Forced remote queue retry (AC-EVT-03) | Needs a write on the deployed Worker; writes are disabled |
 | Deployed `*/5` cron drain observation (AC-EVT-04) | Trigger is registered, but `scheduled()` returns immediately while writes are disabled — nothing to drain |
-| GitHub Actions run | No repository and no push yet |
 | Mobile, slow-network and screen-reader checks | Not executed in this pass |

@@ -48,3 +48,17 @@ source or evidence file was touched.
   rule is unchanged and `raw/` is empty by design.
 - Re-check after the corrections: no `[[../` wikilinks, no sample-project student/account/D1 identifiers, no foreign
   paths, every cited evidence file exists, and the unit count matches the file on disk.
+
+## Later state on the same day (after the audit)
+
+The audit above records what the wiki looked like when the lab pages were rewritten. After
+the student deployed and pushed, a second ingest updated the wiki with our own facts:
+read-only deployment `https://online-bookstore-2024077.2024077-f08.workers.dev` (version
+`9b4183b8…`, remote smoke, real 429 burst, Time Travel bookmark), then repository
+`https://github.com/Dalar36/Online-Bookstore` (`main` at `87b27f4`, CI runs `49534519859`
+and `49534878053` both `success`, tag `v1.0.0` pushed; `evidence/deployments/github-ci.txt`).
+DD-021 is now recorded as executed read-only; remote claims point at
+`evidence/deployments/`, and the remaining unexecuted rows (ranked real AI answers,
+CHG-003 generation check, forced remote retry, deployed cron drain) stay **Not run**.
+See `wiki/log.md` for both ingest entries. L-05 and L-02 above describe the pre-deployment
+rewrite, not the current wiki state.

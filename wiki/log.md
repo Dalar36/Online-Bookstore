@@ -46,4 +46,22 @@ history is not imported.
   real semantic/recommendation answers on an empty demo index.
 - Outstanding: real ranked AI answers / CHG-003 generation check / forced remote retry /
   deployed cron drain (all need a deliberate write window; deployment is read-only),
-  GitHub repository + push + CI, CHG-004 threshold decision.
+  CHG-004 threshold decision.
+
+## 2026-12-15 — repository, CI and tag ingest
+
+- Action: ingest of the student's git push, GitHub Actions runs and release tag.
+- Sources: `https://github.com/Dalar36/Online-Bookstore` (public REST API, unauthenticated),
+  local `git log` / `git status` / `git ls-remote origin`; captured in
+  `evidence/deployments/github-ci.txt`, `github-ci-runs.json`,
+  `github-ci-jobs-49534519859.json`, `github-ci-jobs-49534878053.json`.
+- Pages changed: `index.md`, `log.md`, `test-results-and-lessons.md`,
+  `sources/lab0-setup.md`.
+- Facts added: commits `6047237` and `87b27f4` on `main`; 273 tracked files, 0 under
+  `evidence/_inherited/`; CI run `49534519859` (push to `main`) and `49534878053` (tag
+  `v1.0.0`) both completed with `success`; annotated tag `v1.0.0` points at `87b27f4`.
+- Note: commits are on `main` (not a feature branch) and `v1.0.0` was cut while T338's
+  ranked real-AI/Queue/cron checks remain **Not run**; the tag message scopes it to local
+  verification and the read-only deployment.
+- Outstanding: real ranked AI answers / CHG-003 generation check / forced remote retry /
+  deployed cron drain (write window), CHG-004 threshold decision.
