@@ -1,20 +1,34 @@
 # Search evaluation
 
-Run 2026-12-15 with `npm run eval:search`. Raw output:
-`evidence/search/search-eval.txt`, machine-readable rows:
-`evidence/search/search-eval.json`. Vector path: **Not run** (see §5).
+Run 2026-12-15 with `npm run eval:search` and
+`SEARCH_EVAL_REMOTE=https://online-bookstore-2024077.2024077-f08.workers.dev`.
+Raw output: `evidence/search/search-eval.txt` (+ `console.txt`), machine-readable
+rows: `evidence/search/search-eval.json` (`generatedAt` 2026-12-15T13:22:41.202Z,
+`failures: 0`, `RESULT: PASS`). All three modes ran: LIKE, FTS5 and vector.
 
 ## 1. Method
 
-- Isolated local D1 with the six seeded books; the script copies `src`, `public`,
-  `migrations` into a temp directory, applies the migrations and seeds it, so the
-  measurements never touch the development database.
+- LIKE and FTS5 ran against an isolated local D1 with the six seeded books; the
+  script copies `src`, `public`, `migrations` into a temp directory, applies the
+  migrations and seeds it, so those measurements never touch the development
+  database or the remote D1.
+- Vector ran against our own deployed Worker
+  (`https://online-bookstore-2024077.2024077-f08.workers.dev`, version
+  `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`, restored read-only after the write
+  window) with the populated demo Vectorize index: 6 vectors, IDs `1`–`6`
+  (`evidence/deployments/write-window-index.txt`,
+  `restore-vectorize-info.txt`). The script calls the real
+  `GET /api/books/semantic?q=…` route with `VECTOR_DELAY_MS=7000` pacing so the
+  real `AI_LIMITER` (10/60 s, namespace `2024077`) is not tripped; a 429 would be
+  retried after 65 s.
 - Three retrieval modes: `LIKE` (title/author substring), `FTS5` (`books_fts`,
-  bm25 ordering), vector (skipped here).
-- 6 fixed queries with a relevance set defined **before** the run, 5 trials each,
-  30 timed requests per mode.
-- Precision@3 and @5 use the fixed relevance set; recall@5 is the share of the
-  relevant ids that appear anywhere in the result.
+  bm25 ordering), vector (real Workers AI embedding + Vectorize query + D1
+  hydration, threshold `MIN_SEMANTIC_SCORE=0.5`).
+- 6 fixed queries with a relevance set defined **before** the run, 5 trials each:
+  30 timed requests per mode (90 total).
+- Precision@3 and @5 use the fixed relevance set; recall@5 is computed the same
+  way for the returned result (for the vector mode the script reports the same
+  top-5 recall for the six-query set; Q6 has no relevant ids and is `n/a`).
 
 | Query | Text | Expected ids | Why |
 |---|---|---|---|
@@ -27,32 +41,49 @@ Run 2026-12-15 with `npm run eval:search`. Raw output:
 
 ## 2. Results
 
-| Query | Mode | Result ids | Cold ms | Median ms | P@3 | P@5 | Recall@5 |
-|---|---|---|---|---|---|---|---|
-| Q1 `database` | LIKE | 1, 2 | 22.59 | 12.95 | 0.67 | 0.40 | 1.00 |
-| Q1 `database` | FTS5 | 1, 2 | 13.01 | 11.38 | 0.67 | 0.40 | 1.00 |
-| Q2 `alex kim` | LIKE | 1, 6 | 12.09 | 10.34 | 0.67 | 0.40 | 1.00 |
-| Q2 `alex kim` | FTS5 | 1, 6 | 9.58 | 9.73 | 0.67 | 0.40 | 1.00 |
-| Q3 `sql` | LIKE | 6 | 9.62 | 9.31 | 0.33 | 0.20 | 1.00 |
-| Q3 `sql` | FTS5 | 6 | 10.46 | 8.98 | 0.33 | 0.20 | 1.00 |
-| Q4 `normalization ERD` | LIKE | none | 9.24 | 9.24 | 0 | 0 | 0 |
-| Q4 `normalization ERD` | FTS5 | none | 8.61 | 9.85 | 0 | 0 | 0 |
-| Q5 `beginner relational database` | LIKE | none | 7.85 | 8.91 | 0 | 0 | 0 |
-| Q5 `beginner relational database` | FTS5 | none | 9.87 | 9.51 | 0 | 0 | 0 |
-| Q6 `zzznomatch` | LIKE | none | 10.36 | 9.96 | n/a | n/a | n/a |
-| Q6 `zzznomatch` | FTS5 | none | 10.11 | 8.91 | n/a | n/a | n/a |
+Summary table from `evidence/search/search-eval.txt` (median of 5 trials per
+query/mode; cold = trial 1; warm = median of trials 2–5):
 
-Overall per mode (from the same run):
+| Query | Mode | Actual IDs | Cold ms | Median ms | Warm median ms | P@3 | P@5 | Recall@5 |
+|---|---|---|---|---|---|---|---|---|
+| Q1 `database` | like | 1, 2 | 11.79 | 10.42 | 10.04 | 0.67 | 0.40 | 1.00 |
+| Q1 `database` | fts | 1, 2 | 7.84 | 7.84 | 8.34 | 0.67 | 0.40 | 1.00 |
+| Q1 `database` | vector | 1, 2, 6, 5, 3 | 642.63 | 553.15 | 533.83 | 0.67 | 0.40 | 1.00 |
+| Q2 `alex kim` | like | 1, 6 | 15.15 | 8.63 | 8.34 | 0.67 | 0.40 | 1.00 |
+| Q2 `alex kim` | fts | 1, 6 | 4.95 | 5.61 | 6.36 | 0.67 | 0.40 | 1.00 |
+| Q2 `alex kim` | vector | 6, 1, 2, 5 | 545.30 | 545.30 | 545.28 | 0.67 | 0.40 | 1.00 |
+| Q3 `sql` | like | 6 | 5.43 | 5.47 | 5.53 | 0.33 | 0.20 | 1.00 |
+| Q3 `sql` | fts | 6 | 5.55 | 5.21 | 5.12 | 0.33 | 0.20 | 1.00 |
+| Q3 `sql` | vector | 1, 6, 2, 5 | 549.53 | 549.53 | 523.85 | 0.33 | 0.20 | 1.00 |
+| Q4 `normalization ERD` | like | none | 5.29 | 5.29 | 5.61 | 0 | 0 | 0 |
+| Q4 `normalization ERD` | fts | none | 4.53 | 5.44 | 5.86 | 0 | 0 | 0 |
+| Q4 `normalization ERD` | vector | 2, 1, 6, 5, 3 | 525.19 | 518.33 | 511.17 | 0.33 | 0.20 | 1.00 |
+| Q5 `beginner relational database` | like | none | 6.64 | 5.82 | 5.69 | 0 | 0 | 0 |
+| Q5 `beginner relational database` | fts | none | 5.63 | 5.63 | 5.57 | 0 | 0 | 0 |
+| Q5 `beginner relational database` | vector | 1, 2, 6, 5, 3 | 546.35 | 538.12 | 532.95 | 0.67 | 0.40 | 1.00 |
+| Q6 `zzznomatch` | like | none | 4.81 | 5.32 | 5.44 | n/a | n/a | n/a |
+| Q6 `zzznomatch` | fts | none | 5.82 | 5.68 | 5.14 | n/a | n/a | n/a |
+| Q6 `zzznomatch` | vector | 5, 1, 6, 2, 4 | 579.45 | 544.25 | 543.64 | n/a | n/a | n/a |
+
+Vector scores recorded in `evidence/search/search-eval.json` for the returned
+ids (Q1–Q6):
+
+| Query | Scores (id: score) |
+|---|---|
+| Q1 `database` | 1: 0.7660, 2: 0.6859, 6: 0.6197, 5: 0.5342, 3: 0.5024 |
+| Q2 `alex kim` | 6: 0.7220, 1: 0.6570, 2: 0.5120, 5: 0.5108 |
+| Q3 `sql` | 1: 0.7446, 6: 0.7279, 2: 0.6648, 5: 0.5515 |
+| Q4 `normalization ERD` | 2: 0.7259, 1: 0.5477, 6: 0.5392, 5: 0.5320, 3: 0.5010 |
+| Q5 `beginner relational database` | 1: 0.8178, 2: 0.6777, 6: 0.6251, 5: 0.5969, 3: 0.5167 |
+| Q6 `zzznomatch` | 5: 0.5444, 1: 0.5382, 6: 0.5289, 2: 0.5182, 4: 0.5149 |
+
+Overall per mode (from the aggregate lines of the same run):
 
 | Mode | n | Median | Min | Max |
 |---|---|---|---|---|
-| LIKE | 30 | **9.32 ms** | 7.38 | 20.72 |
-| FTS5 | 30 | **8.88 ms** | 7.03 | 11.96 |
-| Vector | 0 | **Not run** | — | — |
-
-(The per-query table above is the summary of the same run; the aggregate line
-`like: n=30, median 9.32` / `fts: n=30, median 8.88` in
-`evidence/search/console.txt` is what the table aggregates.)
+| LIKE | 30 | **5.72 ms** | 4.64 | 15.15 |
+| FTS5 | 30 | **5.62 ms** | 4.28 | 11.29 |
+| Vector | 30 | **543.64 ms** | 455.26 | 671.89 |
 
 ## 3. Query plans
 
@@ -66,29 +97,49 @@ From `evidence/search/search-eval.txt`:
 
 ## 4. Findings
 
-1. For literal queries (Q1–Q3) both modes return the correct ids; FTS5 is slightly
-   faster and much more stable (max 11.96 ms vs 20.72 ms for LIKE), because LIKE
-   cannot use an index.
-2. Q4 and Q5 are the honest limitation of both modes: `normalization ERD` lives in
-   the description and `beginner relational database` is an intent query, so
-   substring/FTS retrieval returns nothing. That is exactly the gap the vector path
-   is meant to close, and it is why the semantic path exists at all.
-3. Q6 confirms the negative control: an unknown token returns an empty list in both
-   modes instead of an error.
-4. P@3/P@5 look low only because the relevance sets are tiny (1–2 ids) while the
-   cutoff is fixed at 3/5; recall is 1.00 whenever the relevant ids are found.
+1. **Literal queries (Q1–Q3).** Both lexical modes return the expected ids; FTS5
+   is slightly faster and much more stable (max 11.29 ms vs 15.15 ms for LIKE),
+   because LIKE cannot use an index. The vector mode also returns every relevant
+   id within the top results (Q1 `1,2`; Q2 `6,1`; Q3 `6` at rank 2), with recall
+   1.00, but it returns extra candidates above the 0.5 threshold and costs about
+   two orders of magnitude more latency.
+2. **Semantic gap (Q4, Q5).** `normalization ERD` lives in book 2's description
+   and `beginner relational database` has no literal title match, so LIKE and
+   FTS5 return nothing. The real vector path ranks book 2 first for Q4
+   (0.7259) and books 1 and 2 first for Q5 (0.8178, 0.6777) — this is the gap the
+   semantic path exists to close.
+3. **Negative control (Q6).** LIKE and FTS5 return empty for `zzznomatch`. The
+   vector path at the current default `MIN_SEMANTIC_SCORE=0.5` returns five
+   unrelated books with scores 0.5149–0.5444 (`evidence/search/search-eval.json`;
+   the same query through the deployed API in `remote-ai-real.txt` returned five
+   books, 0.5149–0.5444). A threshold of `0.6` would make Q6 empty while keeping
+   **every** relevant expected id for Q1–Q5 (the lowest relevant score is book 1
+   for Q2 at 0.6570); extraneous above-threshold hits would remain in Q1/Q3/Q5.
+   That is the measured basis for the pending CHG-004 proposal in
+   `docs/changes.md`; the deployed config is unchanged at `0.5` until the student
+   approves a change.
+4. **Precision numbers.** P@3/P@5 look low because the relevance sets are tiny
+   (1–2 ids) while the cutoff is fixed at 3/5; recall is 1.00 whenever the
+   relevant ids are found. Vector precision at this threshold is limited by the
+   six-book corpus, not a claim about a larger corpus.
+5. **Latency.** The vector median of 543.64 ms includes a real Workers AI
+   embedding, Vectorize query and D1 hydration over the network, padded by the
+   7 s pace between calls; it is not a load test. The lexical medians come from a
+   six-row local D1 and are not scalability evidence either.
+6. **Price and stock.** Search evaluation measures ranking only; the separate
+   deployed AI-route check (`evidence/deployments/remote-ai-real.txt`) confirms
+   the returned books' `priceCents`/`stock` match `/api/books/:id` reads from D1
+   (16 checks, all `MATCH`, including book 1 stock 4 after the real order).
 
-## 5. Not run
+## 5. Scope and not run
 
-- **Vector mode: Not run.** The Worker is now deployed read-only
-  (`https://online-bookstore-2024077.2024077-f08.workers.dev`), but its demo Vectorize
-  index is empty because indexing is disabled by the read-only policy, so there are no
-  vectors to rank and no scores to report. The script still requires `SEARCH_EVAL_REMOTE`
-  explicitly and has no default URL: while re-running this evaluation we found the sample
-  script had the previous author's deployed Worker hard-coded as a fallback, and a first
-  run silently measured *that* Worker. That run was discarded, the default was removed,
-  and the script prints `vector: Not run - no deployment of our own` while the variable is
-  unset (see `docs/ai-error-analysis.md`, entry 1).
-- Cold-start for vector, real Workers AI latency, real Vectorize scores and search-route
-  429 pacing: **Not run**. The real rate limiter was measured on the deployed semantic
-  route instead (`evidence/deployments/remote-rate-limit-clean.txt`).
+- The script requires `SEARCH_EVAL_REMOTE` explicitly and has no default URL;
+  the sample script's hard-coded fallback was removed and the contaminated
+  early run discarded (see `docs/ai-error-analysis.md`, entry 1). This run set
+  `SEARCH_EVAL_REMOTE` to our own deployment and the log prints that URL and
+  `remote health: HTTP 200 {"status":"ok","d1":1}`.
+- Concurrent vector queries, large-corpus performance, a controlled long-idle
+  cold-start experiment, and mobile/throttled client timings: **Not run**.
+- The vector column measures the deployed Worker from this machine; it is not a
+  browser measurement (deployed browser AI cards are **Not run**, see
+  `docs/browser-test-report.md`).

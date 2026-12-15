@@ -1,0 +1,13 @@
+Real Queue round-trip against the deployed Worker during the write window
+Started UTC: 2026-12-15T12:56:59.580Z
+
+POST /api/orders -> HTTP 201 (1091 ms)
+request body: {"customerId":1,"bookId":1,"qty":1,"requestKey":"write-window-20261215-order-01"}
+Content-Type: application/json
+Cache-Control: no-store
+{"orderId":1,"bookId":1,"qty":1,"unitPriceCents":3900,"totalCents":3900}
+
+GET /api/orders/1/status with X-Request-Key -> HTTP 200 (108 ms) {"status":"pending"}  [poll 1, 2026-12-15T12:57:00.781Z]
+GET /api/orders/1/status with X-Request-Key -> HTTP 200 (94 ms) {"status":"processed"}  [poll 17, 2026-12-15T12:57:06.437Z]
+Observed status sequence: 200:pending -> 200:processed
+Finished UTC: 2026-12-15T12:57:06.437Z

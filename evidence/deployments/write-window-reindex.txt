@@ -1,0 +1,16 @@
+POST /api/dev/reindex during write window
+Captured UTC: 2026-12-15T12:54:26Z
+
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 12:54:31 GMT
+Content-Type: application/json
+Content-Length: 13
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=pW8dPOToCoYlE0HzDEOEdvEWnQfiYz3rsspPBJoKE85jrdQRZ2B19PQkpyFCl7LEAIE6JxySUsRCxOrM818b3LR3sGHLcY8PjRnWAEgpDGPJi6yZM8yXjw6gCMAydVsKduxIrqmL981F797snb1wolaM0kQWOiQqaWGoW3O7oSTD04A3cyvKmQAmUbdEeuI%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a598d8da1a78d9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"indexed":6}

@@ -63,11 +63,15 @@ The Worker log confirms the queue step independently:
 ## Not run
 
 - Browser-level checks on the deployed URL: real AI cards rendered in the browser with real
-  D1 stock. **Not run** — the demo index is empty and the deployment is read-only; the
-  deployed API answers were checked with curl instead (`evidence/deployments/`).
+  D1 stock. **Not run** — the deployed AI routes were exercised at the HTTP/API level
+  (`evidence/deployments/remote-ai-real.txt`: real semantic scores on the populated
+  index, real recommendation answer, 16/16 D1 hydration matches), but no deployed browser
+  session was captured for those cards. The browser journey above is local only.
 - Recommendation cards with a real model: locally the endpoint answers
-  `503 DEPENDENCY_UNAVAILABLE`, which is the error state we captured; on the deployment
-  the empty index returns the explicit no-match answer before any generation call.
+  `503 DEPENDENCY_UNAVAILABLE`, which is the error state captured (`semantic-503.jpeg`);
+  the deployed API returned a real generated answer + D1-hydrated book 1 on the populated
+  demo index (`remote-ai-real.txt`), while browser rendering of that real answer remains
+  **Not run**.
 - Mobile viewport, slow network and screen-reader checks: **Not run**.
 - The "uncertain outcome → retry reuses the key" branch of `PurchaseForm`:
   **Not run** — it needs a network failure between browser and Worker, which this

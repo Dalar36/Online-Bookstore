@@ -62,3 +62,23 @@ DD-021 is now recorded as executed read-only; remote claims point at
 CHG-003 generation check, forced remote retry, deployed cron drain) stay **Not run**.
 See `wiki/log.md` for both ingest entries. L-05 and L-02 above describe the pre-deployment
 rewrite, not the current wiki state.
+
+## Third state on the same day (after write window, restore and search evaluation)
+
+A third ingest propagated the executed remote results: deliberate write window version
+`213cfb54…` (reindex 6 vectors, order #1 + Queue round-trip `pending` → `processed`,
+remote D1 proof, controlled deployed `*/5` cron drain), student restore to read-only
+version `ac1e7c9c…` (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`,
+`MIN_SEMANTIC_SCORE=0.5`, writes `403 WRITES_DISABLED`, status scoping), real semantic
+and recommendation answers with 16/16 D1 hydration matches, full three-method search
+evaluation (LIKE 5.72 ms, FTS5 5.62 ms, vector 543.64 ms, n=30 each, 0 failures) and
+populated-index burst (11 × `200` then `429` in 12 ms; configured 10, observed 11),
+plus CI run `49538942278` on `main` @ `b6a6964` and the final Time Travel bookmark.
+Pages re-checked after this ingest: every cited `evidence/` file exists, foreign
+identifiers remain zero outside `evidence/_inherited/`, unsupported PASS claims are none,
+and remaining unexecuted parts are still labelled **Not run** (forced remote queue retry
+AC-EVT-03, deployed browser rendering of real AI cards, out-of-domain recommendation on
+the populated index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y).
+Draft CHG-004 (threshold 0.6 from measured scores) remains pending and unimplemented.
+The L-01…L-10 findings and the first two sections describe the earlier rewrites, not the
+current wiki state.

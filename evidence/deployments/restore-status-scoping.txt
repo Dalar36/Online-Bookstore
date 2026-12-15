@@ -1,0 +1,75 @@
+Status endpoint scoping on restored read-only deployment (version ac1e7c9c-a67f-46bc-99b2-b2768a2a197a), real order #1
+
+== GET /api/orders/1/status with correct X-Request-Key (UTC 2026-12-15T13:31:04Z) ==
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 13:31:05 GMT
+Content-Type: application/json
+Content-Length: 22
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=abCXqvkh4b5tTGBx0PaOSMR2xH3xEbX3grny1%2Bk9mmoAI5jhuoidPq%2BLc%2FXgP%2FbsHJ4Upj5otRYYbpZk%2Bu3FNShOFOlEplr%2BZAp5qcCKbzDJWhoHV7O8QKgYH%2FPw5tW4rn1t8SGAw0tVp9zth1t8rZOJdiYPMPIGanWe0Yz%2F2LprVJsKolz%2FjMXRg2wBKXo%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5ce7e1842154e-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"status":"processed"}
+
+== GET /api/orders/1/status with wrong X-Request-Key (UTC 2026-12-15T13:31:04Z) ==
+HTTP/1.1 404 Not Found
+Date: Tue, 15 Dec 2026 13:31:05 GMT
+Content-Type: application/json
+Content-Length: 65
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Ty9%2FbVpoRAds9awvvFWmjqB%2BQTs9SbQOqvUg62MA7cXHoLMjpS7kGizUlF1ZIxLsQ9RhmZlpns4tZhlcB9TfWImnEMyk0yv%2FNyXUG%2FQ5%2F5pxDb%2F%2FJRIF219UKT7PxK%2BZ4b0zwTWS3TwlKRY7727y3HthxDPkUiwloV1o%2FWw3GTxpml7zQsoBIVtz1Uy0znI%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5ce813a34154f-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== GET /api/orders/1/status with no key (UTC 2026-12-15T13:31:04Z) ==
+HTTP/1.1 404 Not Found
+Date: Tue, 15 Dec 2026 13:31:05 GMT
+Content-Type: application/json
+Content-Length: 65
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BK8GyqX9lZwIGxtNSLwjoT5gW9NfsMo5ejupT0GQ83%2B4DrqIOwV9UymUJL4fwwMSMFeO7%2FOgHvSDMdftqOg1lAUXdUvNluSocuQzO9L%2Fd3Nz0XpTRPP9m9VzfB3qv7jaRDsZRqqwEdSOwnb%2FYgwqn%2BrG9tMgaGRqNqf4Z1S8A%2BaovvTnvi9yP1eAKIsu9q0%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5ce81fc4378d9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== GET /api/orders/9999/status with correct key (UTC 2026-12-15T13:31:04Z) ==
+HTTP/1.1 404 Not Found
+Date: Tue, 15 Dec 2026 13:31:06 GMT
+Content-Type: application/json
+Content-Length: 65
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=epl%2FiIWpp9a3yzjniw%2FKWGU93oC6sWidyiBO%2BFd75sQF6jNz1z0bNmsFVFLTRq8tMT65UYHPIeXxN%2BKzprSwd96a5Jba%2FWoAxwI2sQzQprBun%2Bgv43ebAScQ0YIH%2B28otUstB%2BFtoj9PWHrwT99R9q%2BCBlaqmbLj1C%2BzEw5PckjLy16waBg%2F4tUgZhXMkhY%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5ce824cd98ea9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== GET /api/books/1 after restore (UTC 2026-12-15T13:31:04Z) ==
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 13:31:06 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: keep-alive
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=SmTugAlMhGU6RkY17iTNWEgEhbU1tRRpgKRFj%2FFYDHrqeVi3iHHcnmjRyZfob6PZvxFGJTH40iKUQvXbqhSLjcsZZDb7Mh9U9O%2BhU6drgPCXY6zsOcOBhbnLCQyXYUr2X2EdqD2PgsH3EmB0lcs3G8cQxdqdZfQ6qHMrDwF5xWChKUTUiyxTiOCxSAkkSMY%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5ce8319166842-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}

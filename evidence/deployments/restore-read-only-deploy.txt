@@ -1,0 +1,27 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 5 files from the assets directory C:\Users\zhams\Ayusha\online-bookstore-STUDENT\public
+🌀 Starting asset upload...
+No updated asset files to upload. Proceeding with deployment...
+Total Upload: 32.77 KiB / gzip: 8.10 KiB
+Your Worker has access to the following bindings:
+Binding                                                       Resource                  
+env.ORDER_QUEUE (bookstore-2024077-order-events)              Queue                     
+env.DB (bookstore-2024077-db)                                 D1 Database               
+env.VECTORIZE (bookstore-2024077-books-demo)                  Vectorize Index           
+env.AI                                                        AI                        
+env.AI_LIMITER (10 requests/60s)                              Rate Limit                
+env.ASSETS                                                    Assets                    
+env.WRITES_ENABLED ("false")                                  Environment Variable      
+env.AI_INDEXING_ENABLED ("false")                             Environment Variable      
+env.MIN_SEMANTIC_SCORE ("0.5")                                Environment Variable      
+
+Uploaded online-bookstore-2024077 (8.03 sec)
+Deployed online-bookstore-2024077 triggers (5.53 sec)
+  https://online-bookstore-2024077.2024077-f08.workers.dev
+  schedule: */5 * * * *
+  Producer for bookstore-2024077-order-events
+  Consumer for bookstore-2024077-order-events
+Current Version ID: ac1e7c9c-a67f-46bc-99b2-b2768a2a197a

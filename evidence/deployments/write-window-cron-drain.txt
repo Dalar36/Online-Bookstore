@@ -1,0 +1,84 @@
+Deployed */5 cron drain observation (write window open; WRITES_ENABLED=true)
+Controlled setup: event 1 was already processed by the real Queue round-trip; UPDATE sets published_at=NULL to simulate a crash between send and mark. scheduled() must drain it at the next tick; the duplicate consumer delivery must not double-count sales.
+
+== reset published_at to NULL (UTC 2026-12-15T12:58:13Z) ==
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1765
+      },
+      "duration": 0.1765,
+      "changes": 1,
+      "last_row_id": 0,
+      "changed_db": true,
+      "size_after": 143360,
+      "rows_read": 1,
+      "rows_written": 2,
+      "total_attempts": 1
+    }
+  }
+]
+
+== before next tick (UTC 2026-12-15T12:58:15Z) ==
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "published_at": null,
+        "processed_at": "2026-12-15 12:57:07",
+        "processed_rows": 1,
+        "sales_qty": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1925
+      },
+      "duration": 0.1925,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 143360,
+      "rows_read": 3,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+
+== polling after tick ==
+2026-12-15T12:58:17Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:24Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:30Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:37Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:44Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:51Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:58:57Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:04Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:11Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:18Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:25Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:31Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:38Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:45Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:52Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T12:59:59Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T13:00:05Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T13:00:12Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T13:00:19Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T13:00:26Z published_at= processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+2026-12-15T13:00:32Z published_at=2026-12-15 13:00:30 processed_at=2026-12-15 12:57:07 processed_rows=1 sales_qty=1
+RESULT: DRAINED - published_at set after tick

@@ -1,0 +1,23 @@
+Rate limiter burst on the read-only deployed Worker with populated demo Vectorize index (version ac1e7c9c-a67f-46bc-99b2-b2768a2a197a)
+Idle before burst: at least 125 s after the previous AI request (search-eval vector path finished 2026-12-15T13:22:41Z)
+Burst started UTC: 2026-12-15T13:25:16.925Z
+URL: https://online-bookstore-2024077.2024077-f08.workers.dev/api/books/semantic?q=database
+12 sequential GET requests:
+req  1: HTTP 200  (854 ms)  UTC 2026-12-15T13:25:17.781Z
+req  2: HTTP 200  (523 ms)  UTC 2026-12-15T13:25:18.304Z
+req  3: HTTP 200  (488 ms)  UTC 2026-12-15T13:25:18.792Z
+req  4: HTTP 200  (527 ms)  UTC 2026-12-15T13:25:19.319Z
+req  5: HTTP 200  (459 ms)  UTC 2026-12-15T13:25:19.778Z
+req  6: HTTP 200  (480 ms)  UTC 2026-12-15T13:25:20.258Z
+req  7: HTTP 200  (532 ms)  UTC 2026-12-15T13:25:20.790Z
+req  8: HTTP 200  (469 ms)  UTC 2026-12-15T13:25:21.259Z
+req  9: HTTP 200  (594 ms)  UTC 2026-12-15T13:25:21.853Z
+req 10: HTTP 200  (502 ms)  UTC 2026-12-15T13:25:22.355Z
+req 11: HTTP 200  (531 ms)  UTC 2026-12-15T13:25:22.887Z
+req 12: HTTP 429  (12 ms)  UTC 2026-12-15T13:25:22.899Z
+
+Summary: allowed 200 = 11, rejected 429 = 1
+Body of request 1 (200): {"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.76602435},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.6859379},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.61965936},{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4,"score":0.5341836},{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8,"score":0.5023718}]}
+Body of first 429 (request 12): {"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}
+Allowed requests: 11, median-ish mean 542 ms; rejected requests: 1, first rejection 12 ms
+Burst finished UTC: 2026-12-15T13:25:22.899Z

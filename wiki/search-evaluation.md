@@ -1,44 +1,58 @@
-# Search evaluation - LIKE and FTS5 (vector Not run)
+# Search evaluation - LIKE, FTS5 and vector (all three measured)
 
 Derived knowledge page. Authoritative output: `docs/search-evaluation.md`,
 `evidence/search/search-eval.txt`, `evidence/search/search-eval.json`. Measured
-2026-12-15 with `npm run eval:search`: 6 fixed queries × 5 trials × 2 methods =
-60 timed requests. LIKE and FTS5 ran on an isolated local Worker + local D1.
+2026-12-15 with `npm run eval:search` and
+`SEARCH_EVAL_REMOTE=https://online-bookstore-2024077.2024077-f08.workers.dev`:
+6 fixed queries × 5 trials × 3 methods = 90 timed requests; `generatedAt
+2026-12-15T13:22:41.202Z`, `failures: 0`, `RESULT: PASS`. LIKE and FTS5 ran on an
+isolated local Worker + local D1; vector ran against our own deployed Worker (restored
+read-only version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`) with the populated 6-vector
+demo index, paced so the real `AI_LIMITER` was not tripped.
 
 ## Results
 
-| Method | Median | Range | Answers intent? |
-|---|---|---|---|
-| LIKE | 9.32 ms | 7.38–20.72 ms | title/author substring only |
-| FTS5 | 8.88 ms | 7.03–11.96 ms | title/author tokens, bm25 ranking |
-| vector | **Not run** | — | deployed demo index is empty (read-only policy) |
+| Method | n | Median | Range | Answers intent? |
+|---|---|---|---|---|
+| LIKE | 30 | 5.72 ms | 4.64–15.15 ms | title/author substring only |
+| FTS5 | 30 | 5.62 ms | 4.28–11.29 ms | title/author tokens, bm25 ranking |
+| vector | 30 | 543.64 ms | 455.26–671.89 ms | real Workers AI embedding + Vectorize + D1 hydration; threshold 0.5 |
 
-- Q1 `database` → 1, 2 for both methods.
-- Q2 `alex kim` → 1, 6 for both.
-- Q3 `sql` → 6 for both.
-- Q4 `normalization ERD` → **nothing**: the words live in book 2's description, which
-  neither lexical mode indexes.
-- Q5 `beginner relational database` → **nothing**: an intent query with no literal match.
-- Q6 `zzznomatch` (negative control) → **nothing** in both modes.
+- Q1 `database` → 1, 2 for lexical modes; vector `1,2,6,5,3` (scores 0.7660 … 0.5024).
+- Q2 `alex kim` → 1, 6 for lexical modes; vector `6,1,2,5` (0.7220, 0.6570, 0.5120, 0.5108).
+- Q3 `sql` → 6 for lexical modes; vector `1,6,2,5` (0.7446, 0.7279, 0.6648, 0.5515).
+- Q4 `normalization ERD` → **nothing** lexically (words live in book 2's description);
+  vector ranks book 2 first at `0.7259` then `1,6,5,3` — the semantic gap closed.
+- Q5 `beginner relational database` → **nothing** lexically; vector ranks `1,2,6,5,3`
+  with `0.8178, 0.6777, 0.6251, 0.5969, 0.5167`.
+- Q6 `zzznomatch` (negative control) → **nothing** in both lexical modes; vector returns
+  five unrelated books `5,1,6,2,4` at scores `0.5444, 0.5382, 0.5289, 0.5182, 0.5149`
+  because the threshold is `0.5`.
 
-Query plans: `LIKE '%…%'` is `SCAN books` (no index can help a leading wildcard); FTS5
-uses `SCAN books_fts VIRTUAL TABLE INDEX 0:M2`, a primary-key lookup into `books`, and a
-temporary B-tree for the order. With six rows the absolute times are not scalability
-evidence.
+Vector recall@5 is 1.00 on Q1–Q5; P@3/P@5 look low because the fixed relevance sets are
+tiny (1–2 ids). Query plans: `LIKE '%…%'` is `SCAN books` (no index can help a leading
+wildcard); FTS5 uses `SCAN books_fts VIRTUAL TABLE INDEX 0:M2`, a primary-key lookup into
+`books`, and a temporary B-tree for the order. With six rows the absolute lexical times
+are not scalability evidence.
 
 ## Conclusions
 
-1. Lexical retrieval is exact and cheap; FTS5 is slightly faster and much more stable.
-   Neither answers Q4/Q5 — that gap is why the semantic path exists.
-2. **Threshold question is open, not answered:** `MIN_SEMANTIC_SCORE=0.5` can only be
-   judged with real Vectorize scores, and the vector column is Not run. No change is
-   proposed before those numbers exist.
-3. Prices and stock in any semantic result would come from D1 after hydration, never from
-   the vector index (`design-decisions.md` DD-017, DD-021).
+1. Lexical retrieval is exact, cheap and slightly faster/more stable in FTS5. Neither
+   answers Q4/Q5 — that gap is why the semantic path exists; the vector path answered
+   both with the relevant book(s) at the top, at roughly two orders of magnitude more
+   latency (network + embedding + Vectorize).
+2. **Threshold question is now measured:** at default `MIN_SEMANTIC_SCORE=0.5` the
+   negative control returned five irrelevant books. A `0.6` cutoff would make Q6 empty
+   while keeping every relevant expected id for Q1–Q5 (lowest relevant score is book 1
+   in Q2 at `0.6570`). Draft CHG-004 records this basis; **no config/spec/code change was
+   made** — the student decides, and the deployed default stays `0.5`.
+3. Prices and stock in any semantic result come from D1 after hydration, never from the
+   vector index (`design-decisions.md` DD-017, DD-021); the deployed AI check confirmed
+   16/16 hydrated cards matched `/api/books/:id` (`evidence/deployments/remote-ai-real.txt`).
 
 ## Related
 
 - [[test-results-and-lessons]] — executed suite results and lessons
-- [[design-decisions]] — DD-008 (LIKE), DD-012 (FTS5), DD-017 (vector + D1)
+- [[design-decisions]] — DD-008 (LIKE), DD-012 (FTS5), DD-017 (vector + D1), DD-021 (deployed demo index)
 - [[lab2-purchase]] — FTS5 implementation
 - [[lab3-events-recommendation]] — semantic search and RAG implementation

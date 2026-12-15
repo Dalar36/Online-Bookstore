@@ -1,0 +1,10 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+Resource location: remote 
+
+🚧 Time Traveling...
+⚠️ The current bookmark is '0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78'
+⚡️ To restore to this specific bookmark, run:
+ `wrangler d1 time-travel restore DB --bookmark=0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`
+      

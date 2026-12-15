@@ -39,8 +39,10 @@ approved specifications and produced the evidence in `evidence/`.
   unpublished outbox rows. I also learned where an index cannot help: a leading-wildcard
   `LIKE '%…%'` produces `SCAN books`, which the query plan confirms.
 - **FTS5.** `books_fts` is an external-content FTS5 table over title and author, kept in
-  sync by three triggers and rebuildable. Ranking uses `bm25(books_fts)`. I measured it:
-  median **8.88 ms** over 30 requests, versus **9.32 ms** for LIKE.
+  sync by three triggers and rebuildable. Ranking uses `bm25(books_fts)`. In our measured
+  search evaluation it ran at median **5.62 ms** over 30 requests, versus **5.72 ms** for
+  LIKE and **543.64 ms** for the real vector path (Workers AI embedding + Vectorize + D1
+  hydration).
 - **Transactions.** A purchase is one `db.batch` containing the order, the stock update,
   the item and the outbox event. The stock guard is a `CHECK (stock >= 0)` in the schema;
   the code diagnoses the failure after the rollback instead of pre-reading stock. The
@@ -88,9 +90,10 @@ proposed the schema, the atomic batch design, the fake-adapter test strategy and
 search evaluation harness. The division that mattered was verification: producing code
 was fast, but every claim had to be tied to a command output. The clearest example is the
 search evaluation script, which still contained the sample project's live URL as a
-fallback; the first run silently measured that deployment. The run was discarded, the
-fallback was deleted, and the vector column now says **Not run** instead of showing
-borrowed numbers.
+fallback; the first run silently measured that deployment. The run was discarded and the
+fallback was deleted; the vector column then stayed **Not run** until the index was
+populated, and was finally measured with `SEARCH_EVAL_REMOTE` explicitly set to our own
+Worker (`evidence/search/search-eval.txt`).
 
 ## 6. AI error analysis
 
@@ -114,9 +117,13 @@ taught me the most:
    controlled `DependencyError` rather than dereference `undefined`.
 
 The deprecated-model incident (error `5028`, CHG-003) happened on the sample account. My
-deployment carries the replacement and the multi-envelope parser; its demo index is empty
-and read-only, so the generation model is never called and a real answer from it is
-**Not run** until the index is filled.
+deployment carries the replacement and the multi-envelope parser. After the write window
+populated our demo index (6 vectors) the restored read-only deployment answered a real
+`POST /api/recommendations` in 2439 ms with a non-empty answer and book 1 whose
+`priceCents 3900` / `stock 4` matched `/api/books/1` from D1 (`evidence/deployments/
+remote-ai-real.txt`). The negative control `zzznomatch` still returned five unrelated
+books at threshold 0.5 (scores 0.5149–0.5444), which is why CHG-004 is now a measured
+proposal awaiting my decision rather than a guess.
 
 ## 7. Verification evidence
 
@@ -134,18 +141,19 @@ Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/
 | Concurrency | 20/20 trials, no oversell | `evidence/tests/lab2-concurrency.txt` |
 | Direct HTTP | 29 PASS (Lab 2) + 35 PASS (Lab 3, fakes) | `evidence/api/lab2-orders.txt`, `lab3-api-check.txt` |
 | Browser journey | order #1, $39.00, stock 5 → 4, pending → processed | `evidence/browser/order-pending.jpeg`, `order-processed.jpeg` |
-| Search evaluation | 6 queries × 2 methods × 5 trials; medians 9.32 / 8.88 ms | `evidence/search/search-eval.txt` |
+| Search evaluation | 6 queries × 3 methods × 5 trials; LIKE 5.72 ms, FTS5 5.62 ms, real vector 543.64 ms (n=30 each), 0 failures, `RESULT: PASS` | `evidence/search/search-eval.txt`, `.json` |
 | Schema convergence | `0001`–`0004` in order, all FKs resolve, no destructive SQL | `evidence/sql/schema.txt` |
-| Deployed read-only Worker | `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8…`; health 200, 6 books stock `5/3/8/7/4/0`, `POST /api/orders` 403 `WRITES_DISABLED`, static 3 × 200 | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt`, `deploy-history.txt` |
-| Deployed AI routes (empty index) | semantic `200 {"books":[]}`; recommendation `200` explicit no-match | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
-| Deployed rate limiter | 12-call burst: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11) | `evidence/deployments/remote-rate-limit-clean.txt` |
-| Deployed Time Travel | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
-| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4` (commits `6047237`, `87b27f4`), 273 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main`) and `49534878053` (tag `v1.0.0`) both `success`; tag `v1.0.0` pushed | `evidence/deployments/github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-*.json` |
+| Deployed write window and restored read-only Worker | `https://online-bookstore-2024077.2024077-f08.workers.dev`; write-window version `213cfb54…` (reindex `{"indexed":6}`, 6 vectors, order #1 `201`, status `pending` → `processed`, D1 sales qty 1, stock `4/3/8/7/4/0` sum 26, controlled cron drain with no double count); restored read-only version `ac1e7c9c…` (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`), health 200, `POST /api/orders` and `/api/dev/reindex` `403 WRITES_DISABLED`, right-key status 200 vs identical 404 rejections | `evidence/deployments/write-window-*.txt`, `restore-read-only*.txt`, `final-remote-d1.txt`, `deploy-history-final.txt`, `smoke-read-only.txt`, `remote-static.txt` |
+| Deployed AI routes on the populated index | semantic Q5 `200` ids `1,2,6,5,3` scores 0.8178…0.5167, Q4 `200` ids `2,1,6,5,3` scores 0.7259…0.5010, Q6 `zzznomatch` returns five books 0.5149–0.5444 at threshold 0.5; recommendation `200` in 2439 ms with non-empty answer and book 1 D1 values; 16/16 hydration checks `MATCH`. Earlier empty-index checks answered `{"books":[]}` / explicit no-match | `evidence/deployments/remote-ai-real.txt`, `remote-semantic.txt`, `remote-recommendation.txt` |
+| Deployed rate limiter | 12-call bursts: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11); clean empty-index rejection 48–66 ms, populated-index allowed mean 542 ms, rejection 12 ms | `evidence/deployments/remote-rate-limit-populated.txt`, `remote-rate-limit-clean.txt` |
+| Deployed Time Travel | pre-window bookmark `00000004-…` and final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `evidence/deployments/time-travel.txt`, `time-travel-final.txt` |
+| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a6964` at the 13:31:31Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`), 277 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`) and `49538942278` (`main` @ `b6a6964`) all `completed`/`success`; tag `v1.0.0` still points at `87b27f4` | `evidence/deployments/github-ci-current.txt`, `github-ci-runs-current.json`, `github-ci-jobs-*.json`, earlier `github-ci.txt` |
 
-Not run: real ranked semantic/RAG answers and the CHG-003 generation check (the demo index
-is empty and the deployment is read-only), forced remote queue retry and a deployed cron
-drain observation. Those stay **Not run** until they are executed and their output is
-recorded.
+Not run: forced remote queue retry (AC-EVT-03; local fakes prove committed-event and retry
+paths), deployed *browser* rendering of real AI cards (deployed API/server-side checks
+ran), an out-of-domain recommendation on the populated index, `wrangler dev --remote`,
+Time Travel restore, mobile/throttling/screen-reader checks. Those stay **Not run** until
+they are executed and their output is recorded.
 
 ## 8. Living specification
 
@@ -157,9 +165,11 @@ recorded.
   write-guarded link endpoint.
 - **CHG-003** (approved 2026-12-08): the generation model was replaced after Cloudflare
   deprecated the approved one, and the parser accepts three response envelopes.
-- **CHG-004** is proposed but **not implemented**: the sample deployment showed that
-  `MIN_SEMANTIC_SCORE=0.5` accepts nonsense queries. My own vector measurement is Not run,
-  so changing the default now would be guesswork.
+- **CHG-004** is proposed but **not implemented**: our own deployed vector measurement
+  showed that `MIN_SEMANTIC_SCORE=0.5` lets `zzznomatch` return five books at
+  0.5149–0.5444, while a `0.6` cutoff would empty Q6 and keep every relevant expected id
+  for Q1–Q5 (lowest relevant score 0.6570). The decision (and any spec/config change) is
+  left to me as the student.
 
 ## 9. Project wiki
 
@@ -176,25 +186,33 @@ points at a repo path, an AC and an actual result.
 
 ## 10. Limitations and future work
 
-- **Coverage gaps.** Local verification is complete and the read-only deployment was
-  smoke-tested (health, catalog, 403 write guard, static assets, real 429, Time Travel
-  bookmark), and the repository is pushed with green CI on `main` and tag `v1.0.0`
-  (`evidence/deployments/github-ci.txt`). **Not run**: real ranked semantic/RAG answers
-  and the CHG-003 generation check (demo index empty, writes disabled), forced remote
-  queue retry, a deployed cron drain observation. Not attempted and not claimed: mobile
-  viewport, throttling, screen-reader output.
-- **Semantic threshold.** A fixed 0.5 cosine threshold is not domain-independent. The
-  decision needs real scores from my own index, which I do not have yet — the deployed
-  index is empty.
-- **Scale.** Search timings come from a six-row local database; they are not load tests.
-  FTS5 over a large book table and Vectorize latency under concurrency are unmeasured.
+- **Coverage gaps.** Local verification is complete; the deliberate write window and the
+  restored read-only deployment executed reindex → 6 vectors, a real order + Queue
+  round-trip, remote D1 proof, a controlled deployed cron drain, restored read-only smoke,
+  real semantic/recommendation answers with D1 hydration checks, the full remote search
+  evaluation and populated-index rate-limit burst. Repository is pushed with green CI on
+  `main` and tag `v1.0.0` (`evidence/deployments/github-ci-current.txt`). **Not run**:
+  forced remote queue retry (AC-EVT-03), deployed browser rendering of real AI cards, an
+  out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time
+  Travel restore. Not attempted and not claimed: mobile viewport, throttling,
+  screen-reader output.
+- **Semantic threshold.** A fixed 0.5 cosine threshold is not domain-independent. Our
+  measured scores show `zzznomatch` clears 0.5; a 0.6 cutoff would remove it while keeping
+  every relevant expected hit in this six-book corpus, but the choice and any config/spec
+  change remain a pending student decision (CHG-004, not implemented).
+- **Scale.** LIKE/FTS5 timings come from a six-row local database; vector timings come
+  from six-vector sequential requests to the deployed Worker (543.64 ms median including
+  network and pacing). None is a load test. FTS5 over a large book table and Vectorize
+  latency under concurrency are unmeasured.
 - **Security model.** The request key is a capability, not authentication; there are no
   user accounts. The rate limiter is per IP and intentionally simple; on the deployment a
-  12-call burst was rejected from call 12 (`limit: 10`, observed 11).
+  12-call burst was rejected from call 12 (`limit: 10`, observed 11) both before and after
+  the index was populated — recorded as observed, not changed.
 - **Operations.** There is no dead-letter queue, no alerting, and the consumer retry
-  policy is Wrangler's default. Cron drains at most 50 events per tick by design.
-- **Next steps.** Open one deliberate write window to index the demo books, then re-run
-  the search evaluation with `SEARCH_EVAL_REMOTE` set, decide CHG-004 from those scores,
-  verify the CHG-003 generation answer, observe a real Queue round-trip and deployed cron
-  drain, and close the window again; move the tag only if the course requires all remote
-  evidence before `v1.0.0`.
+  policy is Wrangler's default. Cron drains at most 50 events per tick by design; the
+  deployed cron observation used a controlled `published_at = NULL` reset on an
+  already-processed event, not a natural crash.
+- **Next steps.** Commit and push the write-window evidence and docs updates, verify the
+  new CI run, decide CHG-004 from the measured scores, consider whether a safe forced
+  remote retry plan and deployed browser capture are worth adding, and keep tag `v1.0.0`
+  at `87b27f4` unless the course requires moving it to include all remote evidence.

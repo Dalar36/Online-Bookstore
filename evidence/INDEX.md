@@ -62,15 +62,16 @@ Total of unit + UI + integration = **157 tests**, all green on this copy.
 | Idempotency, conflict, status keys, sold out (our browser's key) | `evidence/api/lab3-local-checks.txt` | 200 replay, 409 `IDEMPOTENCY_CONFLICT`, 404 ×3, 409 `INSUFFICIENT_STOCK`, `orders = 1` |
 | AI unavailable locally | `evidence/api/lab3-ai-unavailable.txt` | 503 `DEPENDENCY_UNAVAILABLE` for semantic and recommendation |
 
-## 5. Search evaluation (local D1, real Worker)
+## 5. Search evaluation (current run: LIKE/FTS5 local isolated D1, vector on our deployed Worker with populated demo index)
 
 | Check | Evidence | Command | Result |
 |---|---|---|---|
-| Measurement log | `evidence/search/search-eval.txt` (+ `console.txt`) | `npm run eval:search` | 6 queries × 5 trials × LIKE/FTS5; `RESULT: PASS` |
-| Machine-readable rows | `evidence/search/search-eval.json` | same run | ids, per-trial ms, P@3/P@5, recall |
-| Medians | same files | — | LIKE **9.32 ms** (n=30), FTS5 **8.88 ms** (n=30) |
-| Vector path | same files | — | **Not run** — `SEARCH_EVAL_REMOTE` unset, and the deployed demo index is empty (read-only policy), so there are no vectors to measure |
-| Written analysis | `docs/search-evaluation.md` | — | ours, with the local numbers above |
+| Measurement log | `evidence/search/search-eval.txt` (+ `console.txt`) | `npm run eval:search` with `SEARCH_EVAL_REMOTE=https://online-bookstore-2024077.2024077-f08.workers.dev` | 6 queries × 5 trials × LIKE/FTS5/vector; `generatedAt 2026-12-15T13:22:41.202Z`, `failures: 0`, `RESULT: PASS` |
+| Machine-readable rows | `evidence/search/search-eval.json` | same run | ids, per-trial ms, scores, P@3/P@5, recall for all 3 modes |
+| Medians | same files | — | LIKE **5.72 ms** (n=30), FTS5 **5.62 ms** (n=30), real vector **543.64 ms** (n=30) |
+| Vector path | same files | — | **Executed** against our Worker (`remoteBase` ours) with 6-vector demo index; Q1–Q5 vector recall 1.00; Q6 `zzznomatch` returned five irrelevant books scores 0.5149–0.5444 at threshold 0.5 |
+| Query plans | `evidence/search/search-eval.txt` | same run | LIKE `SCAN books`; FTS5 virtual-table index + PK lookup |
+| Written analysis | `docs/search-evaluation.md` | — | ours, with the numbers above and measured CHG-004 threshold discussion (no config change) |
 
 ## 6. Browser acceptance (local Worker at `127.0.0.1:8790`)
 
@@ -87,13 +88,19 @@ Captured 2026-12-15 with the in-app Chromium 152. `.dev.vars` had `WRITES_ENABLE
 | DB state after the journey | `evidence/browser/lab3-browser-db.txt` | `request_key` matches, `order_items`, `order_events` published+processed, `processed_events`, `sales_daily 2026-12-15 / book 1 / qty 1`, stock 5→4 |
 | Worker/Queue log | `evidence/browser/dev-server-8790.log` | `POST /api/orders 201`, `QUEUE bookstore-2024077-order-events 1/1` |
 | Sold-out rejection | `evidence/browser/sold-out-error.jpeg` | `Only 0 copies available.`, POST 409, no order created |
-| Semantic/RAG unavailable | `evidence/browser/semantic-503.jpeg` | UI error state, no provider text |
+| Semantic/RAG unavailable | `evidence/browser/semantic-503.jpeg` | UI error state, no provider text (local, no AI binding) |
 | Extension required / all / empty | `evidence/browser/course-db301-required.jpeg`, `course-db301-all.jpeg`, `course-empty.jpeg` | 2 required, 3 with optional sold-out, empty state |
+
+Note: the browser journey above is local. Deployed browser rendering of real AI cards
+remains **Not run**; deployed AI routes were exercised at HTTP level (section 7).
 
 ## 7. Deployment (student's Cloudflare account `f0811a52…`, `2024077@miu.edu.mn`)
 
-Worker: `https://online-bookstore-2024077.2024077-f08.workers.dev`, version
-`9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, deployed read-only 2026-12-15. All files live in
+Worker: `https://online-bookstore-2024077.2024077-f08.workers.dev`, current
+**restored read-only** version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`
+(`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`); the
+deliberate write window was version `213cfb54-44ee-4c94-9d9f-e08f15df6599`; the initial
+read-only deploy was `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`. All files live in
 `evidence/deployments/`.
 
 | Check | Evidence | Result |
@@ -101,13 +108,21 @@ Worker: `https://online-bookstore-2024077.2024077-f08.workers.dev`, version
 | Account identity | `deployments/whoami.txt` | logged in as `2024077@miu.edu.mn`, account `f0811a52fb2cfbf978fedc9527335fd5` |
 | D1 | `deployments/d1-create.txt`, `d1-migrations-remote.txt`, `d1-seed.txt`, `d1-seed-lab3.txt` | `bookstore-2024077-db` id `1039a2d8-…` (APAC); `0001`–`0004` applied; seeds 27 + 11 changes; remote check: 6 books, 3 categories, 4 courses, 7 links, 6 FTS rows, stock sum 27 |
 | Queue | `deployments/queue-create.txt` (failed, Wrangler 4.50), `queue-create-retry.txt` (created) | `bookstore-2024077-order-events` created with `npx -y wrangler@4.173.1`; producer + consumer shown in deploy output |
-| Vectorize indexes | `deployments/vectorize-demo.txt`, `vectorize-dev.txt` | `bookstore-2024077-books-demo` and `-dev` created (384, cosine); demo index empty |
-| Deploy | `deployments/deploy.txt`, `deploy-attempt1-no-subdomain.txt`, `deploy-history.txt` | attempt 1 uploaded but could not publish (no `workers.dev` subdomain); interactive deploy registered `2024077-f08` and published version `9b4183b8…` (5.30 s) |
-| Read-only smoke | `deployments/smoke-read-only.txt`, `remote-static.txt` | health `200 {"status":"ok","d1":1}`; books `200` stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; `/`, `/styles.css`, `/assets/app.js` `200` |
-| Real AI routes (empty index) | `deployments/remote-semantic.txt`, `remote-recommendation.txt` | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` |
-| Real rate limiter | `deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED`; rejection 48–66 ms; configured `limit: 10` (observed 11) |
-| Time Travel bookmark | `deployments/time-travel.txt` | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (restore not attempted by design) |
-| Real ranked semantic / RAG answers, CHG-003 generation | — | **Not run** — demo index empty (no write window opened); local fallback still 503 |
+| Vectorize indexes | `deployments/vectorize-demo.txt`, `vectorize-dev.txt`, `write-window-index.txt`, `restore-vectorize-info.txt` | `-demo` and `-dev` created (384, cosine); demo index populated during the write window with **6 vectors** IDs `1`–`6`, mutation processed `2026-12-15T12:54:30.872Z`, still 6 after restore |
+| Deploy history | `deployments/deploy.txt`, `deploy-attempt1-no-subdomain.txt`, `deploy-history.txt`, `deploy-history-final.txt`, `write-window-deploy.txt`, `restore-read-only-deploy.txt` | attempt 1 uploaded but could not publish (no `workers.dev` subdomain); interactive deploy registered `2024077-f08` and published `9b4183b8…` (5.30 s); write-window deploy `213cfb54…`; restore deploy `ac1e7c9c…` with `WRITES_ENABLED "false"`, `AI_INDEXING_ENABLED "false"`, `MIN_SEMANTIC_SCORE "0.5"` |
+| Baseline before write window | `deployments/write-window-before.txt` (12:39:43Z) | 6 books, 0 orders/events/processed/sales, stock sum 27, demo index empty (`No vectors found in this index`) |
+| Reindex during write window | `deployments/write-window-reindex.txt`, `write-window-index.txt` (captured 12:56:30Z) | `POST /api/dev/reindex` `200 {"indexed":6}` at 12:54:26Z; index reported 0 vectors immediately, then 6 vectors IDs `1`–`6` with `dimensions 384`, `processedUpToDatetime 2026-12-15T12:54:30.872Z` (eventual visibility recorded as real) |
+| Real order + Queue round-trip during write window | `deployments/write-window-order.txt`, `write-window-d1.txt` (12:57:24Z) | `POST /api/orders` body `{"customerId":1,"bookId":1,"qty":1,"requestKey":"write-window-20261215-order-01"}` → `201` in 1091 ms, `{"orderId":1,"bookId":1,"qty":1,"unitPriceCents":3900,"totalCents":3900}`; status polling with `X-Request-Key` `200 {"status":"pending"}` at 12:57:00.781Z then `200 {"status":"processed"}` at 12:57:06.437Z; D1: order 1 key `write-window-20261215-order-01`, item `(1,1,1,3900)`, event 1 `published_at 12:57:01`/`processed_at 12:57:07`, processed event 1 at 12:57:07, `sales_daily` 2026-12-15/book 1/qty 1, stock `4/3/8/7/4/0` (sum 26), summary orders 1/processed_events 1/sales_rows 1/processed_order_qty 1/sales_qty 1 |
+| Deployed cron drain (controlled) | `deployments/write-window-cron-drain.txt` | At 12:58:13Z `UPDATE order_events SET published_at = NULL WHERE id = 1 AND processed_at IS NOT NULL` (changes 1); before tick `published_at null`, `processed_at 2026-12-15 12:57:07`, `processed_rows 1`, `sales_qty 1`; after `*/5` tick observed 13:00:32Z `published_at=2026-12-15 13:00:30`, `processed_at` and counts unchanged — `RESULT: DRAINED`; controlled simulation, not a natural crash |
+| Restored read-only smoke | `deployments/restore-read-only.txt`, `restore-status-scoping.txt`, `final-remote-d1.txt` | health `200 {"status":"ok","d1":1}`; `GET /api/books/1` `priceCents 3900`, `stock 4`; `POST /api/orders` and `POST /api/dev/reindex` `403 WRITES_DISABLED`; status right key `200 {"status":"processed"}`, wrong key/no key/unknown id 9999 → identical `404 ORDER_NOT_FOUND`; final D1 published_at `13:00:30`, processed_at `12:57:07`, 1 order/event/processed/sales row, processed_order_qty = sales_qty = 1, stock sum 26 |
+| Initial read-only smoke (history) | `deployments/smoke-read-only.txt`, `remote-static.txt` | health `200 {"status":"ok","d1":1}`; books `200` stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; `/`, `/styles.css`, `/assets/app.js` `200` |
+| Real AI routes on populated index (restored version) | `deployments/remote-ai-real.txt` (started 13:18:27.995Z) | Q5 `GET /api/books/semantic?q=beginner%20relational%20database` `200` in 1060 ms, ids `1,2,6,5,3` scores `1:0.8178322, 2:0.6777489, 6:0.6250599, 5:0.5968776, 3:0.5166597`; Q4 `normalization%20ERD` `200`, ids `2,1,6,5,3` scores `2:0.72588485, 1:0.5476629, 6:0.5392227, 5:0.53199613, 3:0.50098324`; Q6 `zzznomatch` `200`, five books scores `5:0.54435813, 1:0.5382374, 6:0.52886546, 2:0.5181697, 4:0.51490587`; 16/16 D1 hydration checks `MATCH` (15 semantic + 1 recommendation) |
+| Real RAG / CHG-003 generation | `deployments/remote-ai-real.txt` | `POST /api/recommendations` body `{"question":"Which book is best for a beginner in relational databases?"}` → `200` in 2439 ms; `{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,…,"priceCents":3900,"stock":4}]}`; `/api/books/1` re-check `priceCents 3900`, `stock 4` → `MATCH` |
+| Real AI routes on empty index (history) | `deployments/remote-semantic.txt`, `remote-recommendation.txt` | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` |
+| Real rate limiter (empty index history) | `deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED`; rejection 48–66 ms; configured `limit: 10` (observed 11) |
+| Real rate limiter (populated index) | `deployments/remote-rate-limit-populated.txt` (started 13:25:16.925Z, ≥125 s idle) | 12 sequential `GET /api/books/semantic?q=database`: calls 1–11 `200` (854 ms first, then ~459–594 ms; mean 542 ms), call 12 `429` in 12 ms; body first `200` had five real books scores starting `1:0.76602435`, stock 4 from D1; first 429 body `{"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}`; summary allowed 11, rejected 1 |
+| Time Travel bookmarks | `deployments/time-travel.txt`, `deployments/time-travel-final.txt` | pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted by design |
+| Not run on deployment | — | forced remote queue retry (AC-EVT-03; local fakes only), deployed browser rendering of real AI cards (API checks ran), out-of-domain recommendation on populated index (semantic negative control Q6 recorded), `wrangler dev --remote`, Time Travel restore |
 
 Full narrative: `docs/deployment-report.md`.
 
@@ -116,10 +131,11 @@ Full narrative: `docs/deployment-report.md`.
 | Check | Evidence | Result |
 |---|---|---|
 | Workflow definition | `.github/workflows/ci.yml` | present: Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` |
-| Repository | `deployments/github-ci.txt` (raw API: `github-ci-runs.json`) | `https://github.com/Dalar36/Online-Bookstore`, `main` at `87b27f4b0dafe98cfce0794f6f49a641c4083c13`, commits `6047237` + `87b27f4`, 273 tracked files, **0** tracked under `evidence/_inherited/`, clean working tree at capture |
-| CI run on `main` | `deployments/github-ci.txt`, `github-ci-jobs-49534519859.json` | [run 49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps checkout, Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` |
-| CI run on tag `v1.0.0` | `deployments/github-ci.txt`, `github-ci-jobs-49534878053.json` | [run 49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps |
-| Release tag | `deployments/github-ci.txt` (`git ls-remote origin`) | annotated tag `v1.0.0` (`a448e15…`) peels to `87b27f4…`, local and on `origin` |
+| Repository | `deployments/github-ci-current.txt` (raw API: `github-ci-runs-current.json`; earlier `github-ci.txt` / `github-ci-runs.json`) | `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a696440f09ee44331247c70c276d61c3665c7c` at the 13:31:31Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`), 277 tracked files, **0** tracked under `evidence/_inherited/`; new write-window evidence/docs uncommitted at capture |
+| CI run on `main` (`87b27f4`) | `deployments/github-ci.txt`, `github-ci-jobs-49534519859.json` | [run 49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` |
+| CI run on tag `v1.0.0` (`87b27f4`) | `deployments/github-ci.txt`, `github-ci-jobs-49534878053.json` | [run 49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps |
+| CI run on `main` (`b6a6964`) | `deployments/github-ci-current.txt`, `github-ci-jobs-49538942278.json` | [run 49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) — `completed` / `success`; same successful steps |
+| Release tag | `deployments/github-ci-current.txt` (`git ls-remote origin`) | annotated tag `v1.0.0` local object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13`, present locally and on `origin` |
 
 ## 9. Knowledge documents
 
@@ -128,9 +144,9 @@ Full narrative: `docs/deployment-report.md`.
 | Proposal | `docs/proposal.md` | identity filled and approved by the student 2026-12-15 | (
 | Lab checkpoints | `docs/lab-checkpoints.md` | checked against our own runs |
 | Traceability | `docs/traceability.md` | 48 AC rows, each mapped to our evidence or marked Not run |
-| Search evaluation | `docs/search-evaluation.md` | our medians |
-| Browser report | `docs/browser-test-report.md` | our journey |
-| Deployment report | `docs/deployment-report.md` | live read-only resources, remote results and remaining Not run items |
+| Search evaluation | `docs/search-evaluation.md` | our three-method medians and vector scores |
+| Browser report | `docs/browser-test-report.md` | our local journey; deployed browser AI cards Not run |
+| Deployment report | `docs/deployment-report.md` | write window, restored read-only resources, real remote results and remaining Not run items |
 | AI error analysis | `docs/ai-error-analysis.md` | only errors we hit in this copy |
 | Spec convergence | `docs/spec-convergence.md` | our schema check |
 | Defense script | `docs/defense-script.md` | our numbers |

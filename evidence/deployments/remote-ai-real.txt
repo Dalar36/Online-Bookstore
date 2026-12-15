@@ -1,0 +1,178 @@
+Real AI routes on the deployed read-only Worker with the populated demo Vectorize index
+Worker: https://online-bookstore-2024077.2024077-f08.workers.dev (version ac1e7c9c-a67f-46bc-99b2-b2768a2a197a; WRITES_ENABLED=false, AI_INDEXING_ENABLED=false)
+Started UTC: 2026-12-15T13:18:27.995Z
+
+== GET /api/books/semantic?q=beginner%20relational%20database ==
+UTC: 2026-12-15T13:18:29.057Z
+HTTP 200 in 1060 ms  GET /api/books/semantic?q=beginner%20relational%20database
+Content-Type: application/json
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.8178322},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.6777489},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.6250599},{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4,"score":0.5968776},{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8,"score":0.5166597}]}
+
+== semantic Q5 - D1 detail /api/books/1 ==
+UTC: 2026-12-15T13:18:29.137Z
+HTTP 200 in 79 ms  GET /api/books/1
+Content-Type: application/json
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+CHECK semantic Q5 book 1: response priceCents=3900 stock=4; /api/books/1 priceCents=3900 stock=4 => MATCH
+
+== semantic Q5 - D1 detail /api/books/2 ==
+UTC: 2026-12-15T13:18:29.218Z
+HTTP 200 in 81 ms  GET /api/books/2
+Content-Type: application/json
+{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3}
+
+CHECK semantic Q5 book 2: response priceCents=3200 stock=3; /api/books/2 priceCents=3200 stock=3 => MATCH
+
+== semantic Q5 - D1 detail /api/books/6 ==
+UTC: 2026-12-15T13:18:29.299Z
+HTTP 200 in 80 ms  GET /api/books/6
+Content-Type: application/json
+{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}
+
+CHECK semantic Q5 book 6: response priceCents=4200 stock=0; /api/books/6 priceCents=4200 stock=0 => MATCH
+
+== semantic Q5 - D1 detail /api/books/5 ==
+UTC: 2026-12-15T13:18:29.370Z
+HTTP 200 in 72 ms  GET /api/books/5
+Content-Type: application/json
+{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4}
+
+CHECK semantic Q5 book 5: response priceCents=4500 stock=4; /api/books/5 priceCents=4500 stock=4 => MATCH
+
+== semantic Q5 - D1 detail /api/books/3 ==
+UTC: 2026-12-15T13:18:29.442Z
+HTTP 200 in 71 ms  GET /api/books/3
+Content-Type: application/json
+{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8}
+
+CHECK semantic Q5 book 3: response priceCents=2900 stock=8; /api/books/3 priceCents=2900 stock=8 => MATCH
+
+== GET /api/books/semantic?q=normalization%20ERD ==
+UTC: 2026-12-15T13:18:29.979Z
+HTTP 200 in 537 ms  GET /api/books/semantic?q=normalization%20ERD
+Content-Type: application/json
+{"books":[{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.72588485},{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.5476629},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.5392227},{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4,"score":0.53199613},{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8,"score":0.50098324}]}
+
+== semantic Q4 - D1 detail /api/books/2 ==
+UTC: 2026-12-15T13:18:30.051Z
+HTTP 200 in 72 ms  GET /api/books/2
+Content-Type: application/json
+{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3}
+
+CHECK semantic Q4 book 2: response priceCents=3200 stock=3; /api/books/2 priceCents=3200 stock=3 => MATCH
+
+== semantic Q4 - D1 detail /api/books/1 ==
+UTC: 2026-12-15T13:18:30.127Z
+HTTP 200 in 75 ms  GET /api/books/1
+Content-Type: application/json
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+CHECK semantic Q4 book 1: response priceCents=3900 stock=4; /api/books/1 priceCents=3900 stock=4 => MATCH
+
+== semantic Q4 - D1 detail /api/books/6 ==
+UTC: 2026-12-15T13:18:30.203Z
+HTTP 200 in 76 ms  GET /api/books/6
+Content-Type: application/json
+{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}
+
+CHECK semantic Q4 book 6: response priceCents=4200 stock=0; /api/books/6 priceCents=4200 stock=0 => MATCH
+
+== semantic Q4 - D1 detail /api/books/5 ==
+UTC: 2026-12-15T13:18:30.293Z
+HTTP 200 in 90 ms  GET /api/books/5
+Content-Type: application/json
+{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4}
+
+CHECK semantic Q4 book 5: response priceCents=4500 stock=4; /api/books/5 priceCents=4500 stock=4 => MATCH
+
+== semantic Q4 - D1 detail /api/books/3 ==
+UTC: 2026-12-15T13:18:30.366Z
+HTTP 200 in 73 ms  GET /api/books/3
+Content-Type: application/json
+{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8}
+
+CHECK semantic Q4 book 3: response priceCents=2900 stock=8; /api/books/3 priceCents=2900 stock=8 => MATCH
+
+== GET /api/books/semantic?q=zzznomatch ==
+UTC: 2026-12-15T13:18:30.982Z
+HTTP 200 in 616 ms  GET /api/books/semantic?q=zzznomatch
+Content-Type: application/json
+{"books":[{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4,"score":0.54435813},{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.5382374},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.52886546},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.5181697},{"id":4,"categoryId":2,"title":"TypeScript Essentials","author":"Anna Smith","description":"Learn typed application development.","priceCents":3500,"stock":7,"score":0.51490587}]}
+
+== semantic Q6 negative control - D1 detail /api/books/5 ==
+UTC: 2026-12-15T13:18:31.074Z
+HTTP 200 in 91 ms  GET /api/books/5
+Content-Type: application/json
+{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4}
+
+CHECK semantic Q6 negative control book 5: response priceCents=4500 stock=4; /api/books/5 priceCents=4500 stock=4 => MATCH
+
+== semantic Q6 negative control - D1 detail /api/books/1 ==
+UTC: 2026-12-15T13:18:31.146Z
+HTTP 200 in 72 ms  GET /api/books/1
+Content-Type: application/json
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+CHECK semantic Q6 negative control book 1: response priceCents=3900 stock=4; /api/books/1 priceCents=3900 stock=4 => MATCH
+
+== semantic Q6 negative control - D1 detail /api/books/6 ==
+UTC: 2026-12-15T13:18:31.215Z
+HTTP 200 in 69 ms  GET /api/books/6
+Content-Type: application/json
+{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}
+
+CHECK semantic Q6 negative control book 6: response priceCents=4200 stock=0; /api/books/6 priceCents=4200 stock=0 => MATCH
+
+== semantic Q6 negative control - D1 detail /api/books/2 ==
+UTC: 2026-12-15T13:18:31.290Z
+HTTP 200 in 74 ms  GET /api/books/2
+Content-Type: application/json
+{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3}
+
+CHECK semantic Q6 negative control book 2: response priceCents=3200 stock=3; /api/books/2 priceCents=3200 stock=3 => MATCH
+
+== semantic Q6 negative control - D1 detail /api/books/4 ==
+UTC: 2026-12-15T13:18:31.362Z
+HTTP 200 in 73 ms  GET /api/books/4
+Content-Type: application/json
+{"id":4,"categoryId":2,"title":"TypeScript Essentials","author":"Anna Smith","description":"Learn typed application development.","priceCents":3500,"stock":7}
+
+CHECK semantic Q6 negative control book 4: response priceCents=3500 stock=7; /api/books/4 priceCents=3500 stock=7 => MATCH
+
+== POST /api/recommendations (real generation) ==
+UTC: 2026-12-15T13:18:33.802Z
+HTTP 200 in 2439 ms  POST /api/recommendations
+Content-Type: application/json
+{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}]}
+
+== recommendation positive - D1 detail /api/books/1 ==
+UTC: 2026-12-15T13:18:33.871Z
+HTTP 200 in 69 ms  GET /api/books/1
+Content-Type: application/json
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+CHECK recommendation positive book 1: response priceCents=3900 stock=4; /api/books/1 priceCents=3900 stock=4 => MATCH
+
+== Compact summary ==
+semantic Q5 HTTP 200, ids/scoring: [{"id":1,"score":0.8178322},{"id":2,"score":0.6777489},{"id":6,"score":0.6250599},{"id":5,"score":0.5968776},{"id":3,"score":0.5166597}]
+semantic Q4 HTTP 200, ids/scoring: [{"id":2,"score":0.72588485},{"id":1,"score":0.5476629},{"id":6,"score":0.5392227},{"id":5,"score":0.53199613},{"id":3,"score":0.50098324}]
+semantic Q6 HTTP 200, ids/scoring: [{"id":5,"score":0.54435813},{"id":1,"score":0.5382374},{"id":6,"score":0.52886546},{"id":2,"score":0.5181697},{"id":4,"score":0.51490587}]
+recommendation positive HTTP 200, answer: "For a beginner in relational databases, an introductory book is recommended.", book ids: [1]
+D1 check semantic Q5 book 1: response {"priceCents":3900,"stock":4} vs D1 {"priceCents":3900,"stock":4} => MATCH
+D1 check semantic Q5 book 2: response {"priceCents":3200,"stock":3} vs D1 {"priceCents":3200,"stock":3} => MATCH
+D1 check semantic Q5 book 6: response {"priceCents":4200,"stock":0} vs D1 {"priceCents":4200,"stock":0} => MATCH
+D1 check semantic Q5 book 5: response {"priceCents":4500,"stock":4} vs D1 {"priceCents":4500,"stock":4} => MATCH
+D1 check semantic Q5 book 3: response {"priceCents":2900,"stock":8} vs D1 {"priceCents":2900,"stock":8} => MATCH
+D1 check semantic Q4 book 2: response {"priceCents":3200,"stock":3} vs D1 {"priceCents":3200,"stock":3} => MATCH
+D1 check semantic Q4 book 1: response {"priceCents":3900,"stock":4} vs D1 {"priceCents":3900,"stock":4} => MATCH
+D1 check semantic Q4 book 6: response {"priceCents":4200,"stock":0} vs D1 {"priceCents":4200,"stock":0} => MATCH
+D1 check semantic Q4 book 5: response {"priceCents":4500,"stock":4} vs D1 {"priceCents":4500,"stock":4} => MATCH
+D1 check semantic Q4 book 3: response {"priceCents":2900,"stock":8} vs D1 {"priceCents":2900,"stock":8} => MATCH
+D1 check semantic Q6 negative control book 5: response {"priceCents":4500,"stock":4} vs D1 {"priceCents":4500,"stock":4} => MATCH
+D1 check semantic Q6 negative control book 1: response {"priceCents":3900,"stock":4} vs D1 {"priceCents":3900,"stock":4} => MATCH
+D1 check semantic Q6 negative control book 6: response {"priceCents":4200,"stock":0} vs D1 {"priceCents":4200,"stock":0} => MATCH
+D1 check semantic Q6 negative control book 2: response {"priceCents":3200,"stock":3} vs D1 {"priceCents":3200,"stock":3} => MATCH
+D1 check semantic Q6 negative control book 4: response {"priceCents":3500,"stock":7} vs D1 {"priceCents":3500,"stock":7} => MATCH
+D1 check recommendation positive book 1: response {"priceCents":3900,"stock":4} vs D1 {"priceCents":3900,"stock":4} => MATCH
+Finished UTC: 2026-12-15T13:18:33.871Z

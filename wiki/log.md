@@ -65,3 +65,43 @@ history is not imported.
   verification and the read-only deployment.
 - Outstanding: real ranked AI answers / CHG-003 generation check / forced remote retry /
   deployed cron drain (write window), CHG-004 threshold decision.
+
+## 2026-12-15 — write-window, restore and real AI/search ingest
+
+- Action: ingest of the deliberate write window, student restore to read-only, restored
+  remote checks and the fresh three-method search evaluation.
+- Sources: `evidence/deployments/` (`write-window-deploy.txt`, `write-window-before.txt`,
+  `write-window-reindex.txt`, `write-window-index.txt`, `write-window-order.txt`,
+  `write-window-d1.txt`, `write-window-cron-drain.txt`, `restore-read-only-deploy.txt`,
+  `restore-read-only.txt`, `restore-vectorize-info.txt`, `restore-status-scoping.txt`,
+  `final-remote-d1.txt`, `remote-ai-real.txt`, `remote-rate-limit-populated.txt`,
+  `deploy-history-final.txt`, `time-travel-final.txt`, `github-ci-current.txt`),
+  `evidence/search/search-eval.txt`/`.json`, `docs/deployment-report.md`,
+  `docs/search-evaluation.md`, `docs/traceability.md`.
+- Pages changed: `index.md`, `log.md`, `design-decisions.md` (DD-016, DD-018, DD-021,
+  DD-022), `test-results-and-lessons.md`, `search-evaluation.md`, `sources/lab0-setup.md`,
+  `sources/lab3-events-recommendation.md`.
+- Facts added: write-window version `213cfb54…` → reindex 6 vectors IDs 1–6 → real order
+  #1 `201` (`3900`/`3900`), status `pending` → `processed`, remote D1 one order/item/event/
+  processed/sales row, stock `4/3/8/7/4/0` sum 26 → controlled deployed `*/5` cron drain
+  (`published_at NULL` reset 12:58:13Z, set `13:00:30`, `processed_at 12:57:07`,
+  processed rows 1 and `sales_qty` 1 unchanged); student restored read-only version
+  `ac1e7c9c…` (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`,
+  `MIN_SEMANTIC_SCORE=0.5`), restored smoke `403` on writes, right-key status 200 vs
+  identical 404s; real semantic Q5 `1,2,6,5,3` scores 0.8178…0.5167, Q4 `2,1,6,5,3`
+  scores 0.7259…0.5010, Q6 `zzznomatch` five books 0.5149–0.5444, 16/16 hydration
+  `MATCH`; real recommendation `200` in 2439 ms with non-empty answer and book 1 D1
+  values (CHG-003 replacement model path verified); search eval LIKE 5.72 ms, FTS5
+  5.62 ms, vector 543.64 ms (n=30 each, 0 failures, `RESULT: PASS`, vector recall 1.00
+  on Q1–Q5); populated burst 11 × `200` then `429` in 12 ms (configured 10, observed 11);
+  Time Travel final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`;
+  CI run `49538942278` on `main` @ `b6a6964` green alongside earlier two runs; `main`
+  `b6a6964`, 277 tracked files, 0 under `evidence/_inherited/`.
+- Notes: cron drain was a controlled reset on an already-processed event, not a natural
+  crash; forced remote retry (AC-EVT-03) and deployed browser rendering of real AI cards
+  remain **Not run**; limiter allowance 11 vs documented 10 recorded as observed without
+  code/config change; write-window evidence/docs were uncommitted at the 13:31:31Z
+  snapshot.
+- Outstanding: student commit/push and verification of the next CI run; CHG-004 threshold
+  decision (0.6 measured to clear `zzznomatch` while keeping relevant Q1–Q5 hits; not
+  implemented); C-02 constitution ratification; T408 checkbox confirmation.

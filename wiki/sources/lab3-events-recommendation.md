@@ -81,32 +81,49 @@ fakes in phase C, because `wrangler dev --local` disables remote bindings. The b
 journey did use the real local Worker, the real local D1 and the local Queue simulator,
 but not the real AI services.
 
-## Deployed read-only checks (2026-12-15, `https://online-bookstore-2024077.2024077-f08.workers.dev`)
+## Deployed real-account checks (2026-12-15, `https://online-bookstore-2024077.2024077-f08.workers.dev`)
+
+Deployment history: initial read-only `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` (11:34:23Z);
+deliberate write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z,
+`WRITES_ENABLED=true`, `AI_INDEXING_ENABLED=true`); student-restored read-only
+`ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (13:11:24Z, `WRITES_ENABLED=false`,
+`AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`) — `deploy-history-final.txt`,
+`write-window-deploy.txt`, `restore-read-only-deploy.txt`.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Worker version | `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, triggers `*/5 * * * *` and the order-events Queue producer + consumer | `evidence/deployments/deploy-history.txt` |
-| Read-only smoke | health `200 {"status":"ok","d1":1}`; 6 books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; static 3 × `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
-| Real Workers AI embedding + Vectorize semantic search | `200 {"books":[]}` — the real bindings answered; the demo index holds no vectors | `evidence/deployments/remote-semantic.txt`, `remote-rate-limit-clean.txt` |
-| Real recommendation | `200 {"answer":"No relevant verified books found.","books":[]}` — explicit no-match before any generation call | `evidence/deployments/remote-recommendation.txt` |
-| Real rate limiter | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (48–66 ms rejection vs ~425–627 ms allowed); configured `limit: 10`, observed 11 | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
-| Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
+| Baseline before write window | demo index empty; remote D1 6 books, 0 orders/events/processed/sales, stock sum 27 (`5/3/8/7/4/0`) | `evidence/deployments/write-window-before.txt` |
+| Demo-index population (write window) | `POST /api/dev/reindex` `200 {"indexed":6}` at 12:54:26Z; `vectorize info` shows `vectorCount 6`, IDs `1`–`6`, dimensions 384, mutation processed `2026-12-15T12:54:30.872Z`; immediate poll saw 0 before the mutation processed | `write-window-reindex.txt`, `write-window-index.txt`, `restore-vectorize-info.txt` |
+| Real purchase + Queue round-trip | `POST /api/orders` body `{"customerId":1,"bookId":1,"qty":1,"requestKey":"write-window-20261215-order-01"}` → `201` in 1091 ms, receipt `orderId 1`, `unitPriceCents 3900`, `totalCents 3900`; `GET /api/orders/1/status` with `X-Request-Key` `200 {"status":"pending"}` at 12:57:00.781Z then `200 {"status":"processed"}` at 12:57:06.437Z | `write-window-order.txt` |
+| Remote D1 after order #1 | one order id 1 key `write-window-20261215-order-01`; `order_items (1,1,1,3900)`; `order_events` id 1 `published_at 12:57:01`, `processed_at 12:57:07`; `processed_events` event 1; `sales_daily` `2026-12-15` book 1 `qty_sold 1`; stock `4/3/8/7/4/0` sum 26; summary equality orders 1, processed_events 1, sales_rows 1, processed_order_qty 1, sales_qty 1 | `write-window-d1.txt`, `final-remote-d1.txt` |
+| Deployed `*/5` cron drain (controlled) | 12:58:13Z `UPDATE order_events SET published_at = NULL WHERE id = 1 AND processed_at IS NOT NULL` (1 change); before tick `published_at null`, `processed_at 12:57:07`, `processed_rows 1`, `sales_qty 1`; after tick observed 13:00:32Z: `published_at 13:00:30`, `processed_at 12:57:07`, processed rows 1, `sales_qty` 1 unchanged — `RESULT: DRAINED`; duplicate delivery did not double-count | `write-window-cron-drain.txt` |
+| Restored read-only smoke | health `200 {"status":"ok","d1":1}`; `GET /api/books/1` `priceCents 3900`, `stock 4`; `POST /api/orders` and `POST /api/dev/reindex` `403 WRITES_DISABLED`; index still 6 vectors | `restore-read-only.txt`, `restore-vectorize-info.txt` |
+| Status scoping with real order | right key `200 {"status":"processed"}`; wrong key, no key and unknown id 9999 → identical `404 ORDER_NOT_FOUND` body | `restore-status-scoping.txt` |
+| Real Workers AI + Vectorize semantic search (populated index) | Q5 `beginner relational database` `200` in 1060 ms ids `1,2,6,5,3` scores `1:0.8178322, 2:0.6777489, 6:0.6250599, 5:0.5968776, 3:0.5166597`; Q4 `normalization ERD` `200` ids `2,1,6,5,3` scores `2:0.72588485, 1:0.5476629, 6:0.5392227, 5:0.53199613, 3:0.50098324`; Q6 `zzznomatch` `200` five books `5:0.54435813, 1:0.5382374, 6:0.52886546, 2:0.5181697, 4:0.51490587` at threshold 0.5; 16/16 returned cards matched `/api/books/:id` on `priceCents`/`stock` | `remote-ai-real.txt` |
+| Real recommendation / CHG-003 generation | `POST /api/recommendations` `{"question":"Which book is best for a beginner in relational databases?"}` → `200` in 2439 ms; `{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,…,"priceCents":3900,"stock":4}]}`; `/api/books/1` re-check `MATCH` — replacement-model path verified on the real account | `remote-ai-real.txt` |
+| Real rate limiter (populated index) | ≥125 s after previous AI call, 12 sequential semantic calls: 11 × `200` (854 ms first, then ~459–594 ms; mean 542 ms), call 12 `429` in 12 ms; first `200` body had five real scored books with stock 4 from D1; configured `limit: 10`, observed 11 | `remote-rate-limit-populated.txt` |
+| Initial read-only smoke (history) | health `200 {"status":"ok","d1":1}`; 6 books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; static 3 × `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
+| Empty-index AI checks (history) | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}`; real 12-call burst after 125 s idle 11 × `200` then `429 RATE_LIMITED` (rejection 48–66 ms) | `remote-semantic.txt`, `remote-recommendation.txt`, `remote-rate-limit-clean.txt` |
+| Time Travel bookmarks | pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; final `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `time-travel.txt`, `time-travel-final.txt` |
 
-## Not run (read-only deployment, empty demo index)
+## Not run
 
 | Check | Reason |
 |---|---|
-| Real ranked semantic answers / RAG answer cards / CHG-003 generation check | Demo index is empty: `AI_INDEXING_ENABLED=false` and `WRITES_ENABLED=false`; filling it needs one deliberate write window that the student has not opened |
-| Deployed `*/5` cron drain | Trigger is registered, but `scheduled()` returns immediately while writes are disabled — nothing to drain |
-| Forced remote queue retry | Needs a write on the deployed Worker |
-| Indexing job against the demo index | Same deliberate write window as above |
-| Time Travel restore | Irreversible; only the bookmark was read |
+| Forced remote queue retry (AC-EVT-03) | No safe failure injection was executed; local fakes prove committed-event, `DependencyError` and retry paths. Real Queue round-trip and controlled cron drain ran without forcing a consumer failure |
+| Deployed browser rendering of real AI cards | Deployed AI routes were checked at HTTP/API level (`remote-ai-real.txt`); deployed browser session rendering the cards was not captured |
+| Out-of-domain recommendation on populated index | Not separately executed; semantic negative control Q6 at threshold 0.5 returned five irrelevant books (0.5149–0.5444), basis of draft CHG-004 (not implemented) |
+| `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
+| Time Travel restore | Irreversible; only the bookmarks were read |
+| Mobile viewport, throttling, screen-reader output; concurrent/load tests | Not attempted, not claimed |
 
 The deprecated-model incident (Cloudflare error `5028`) and the CHG-003 parser change are
 recorded in `docs/ai-error-analysis.md` and `wiki/design-decisions.md` DD-022. That error
-was observed on the sample account; on our deployment the generation model was never
-called because the empty index returns the explicit no-match first, so reproducing or
-confirming it here is **Not run**.
+was observed on the **sample** account; on our deployment after the write window populated
+the demo index, the replacement model answered the real recommendation request normally
+(`200`, non-empty answer, book 1 D1-matched — `evidence/deployments/remote-ai-real.txt`),
+so the real-account CHG-003 check is done; the `5028` error itself was not re-observed
+here.
 
 ## Review answer
 

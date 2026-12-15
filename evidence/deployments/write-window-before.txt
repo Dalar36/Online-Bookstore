@@ -1,0 +1,89 @@
+Write-window baseline snapshot
+Captured UTC: 2026-12-15T12:39:43Z
+
+== vectorize list-vectors bookstore-2024077-books-demo (before indexing) ==
+▲ [WARNING] No vectors found in this index.
+
+== remote D1 counts and stock sum ==
+[
+  {
+    "results": [
+      {
+        "books": 6,
+        "orders": 0,
+        "events": 0,
+        "processed": 0,
+        "sales_rows": 0,
+        "stock_sum": 27
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1721
+      },
+      "duration": 0.1721,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 143360,
+      "rows_read": 12,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+
+== remote book stock ==
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "stock": 5
+      },
+      {
+        "id": 2,
+        "stock": 3
+      },
+      {
+        "id": 3,
+        "stock": 8
+      },
+      {
+        "id": 4,
+        "stock": 7
+      },
+      {
+        "id": 5,
+        "stock": 4
+      },
+      {
+        "id": 6,
+        "stock": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1348
+      },
+      "duration": 0.1348,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 143360,
+      "rows_read": 6,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

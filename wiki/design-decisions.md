@@ -142,8 +142,14 @@ cannot block the batch. `publishOrderEvent` checks `hasOrderQueue(env)` and thro
 `DependencyError`, because the Lab 1/2 local configuration has no producer.
 Rejected: draining unbounded (cron time budget); letting one failure abort the loop
 (starvation).
-Limitation: `wrangler dev` does not trigger scheduled events, so the drain is exercised
-through the exported hook in tests; a deployed cron **Not run**.
+Limitation and real-account check: `wrangler dev` does not trigger scheduled events, so
+the local drain is exercised through the exported hook in tests; on the deployed Worker
+during the 2026-12-15 write window, a controlled `UPDATE order_events SET published_at =
+NULL WHERE id = 1 AND processed_at IS NOT NULL` (1 change) left event 1 unpublished, and
+the next real `*/5` tick set `published_at = 2026-12-15 13:00:30` while `processed_at
+12:57:07`, processed rows 1 and `sales_qty` 1 stayed unchanged. That is a controlled
+simulation of a crash between send and mark, not a natural crash and not a forced
+consumer failure (`evidence/deployments/write-window-cron-drain.txt`, `final-remote-d1.txt`).
 Evidence: `src/index.ts`, `src/services/outbox.ts`, `tests/unit/outbox.test.ts`.
 
 ## DD-017 — Vector id is `String(book.id)`; two indexes, one semantic path
@@ -155,8 +161,13 @@ after the vector query. `bookstore-2024077-books-dev` is for experiments,
 cosine vectors built from title, author, category and description.
 Rejected: storing price/stock in vector metadata (two sources of truth); one shared
 index (a reindex experiment would change the demo).
-Limitation: index visibility is eventually consistent; polling belongs to the
-student-owned real-account run.
+Real-account note: during the 2026-12-15 write window `POST /api/dev/reindex` returned
+`{"indexed":6}`; immediate `vectorize info` polling showed 0 vectors, then 6 vectors
+(IDs 1–6, dimensions 384, mutation processed `2026-12-15T12:54:30.872Z`) — index
+visibility is eventually consistent as expected. After the student restored the
+read-only deployment the demo index still holds 6 vectors and the semantic route returns
+real ranked D1-hydrated books (`evidence/deployments/write-window-index.txt`,
+`restore-vectorize-info.txt`, `remote-ai-real.txt`).
 Evidence: `src/services/indexing.ts`, `src/services/retrieval.ts`,
 `src/routes/semantic.ts`, `wrangler.jsonc`.
 
@@ -166,11 +177,15 @@ Status: implemented locally against a fake binding.
 call, so a rejected request performs no AI work and returns 429 `RATE_LIMITED`. Because
 `wrangler dev --local` cannot run the remote AI/Vectorize bindings, local evidence uses a
 test-only Worker with deterministic fakes; those results are labelled "local fakes".
-The real binding burst was measured on the deployed Worker: 12 sequential calls after
-125 s of no AI calls gave 11 × `200` and then `429 RATE_LIMITED` from call 12, the
-rejection arriving in 48–66 ms versus ~425–627 ms for allowed calls. The configured
-`limit: 10` per 60 s accepted 11 requests — recorded as observed
-(`evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt`).
+The real binding burst was measured on the deployed Worker twice: with the empty index,
+12 sequential calls after 125 s of no AI calls gave 11 × `200` and then `429 RATE_LIMITED`
+from call 12 (rejection 48–66 ms vs ~425–627 ms allowed; `remote-rate-limit-clean.txt`,
+`remote-rate-limit.txt`); with the populated index after ≥125 s idle, 12 sequential
+`GET /api/books/semantic?q=database` calls gave 11 × `200` (854 ms first, then ~459–594 ms;
+mean 542 ms) and call 12 `429` in 12 ms, first `200` body having five hydrated books with
+scores starting `1:0.76602435` and stock 4 from D1 (`remote-rate-limit-populated.txt`).
+The configured `limit: 10` per 60 s accepted 11 requests both times — recorded as
+observed, not changed.
 Rejected: limiting after generation (the cost is already paid); reporting fake output as
 real AI.
 Evidence: `src/services/rate-limit.ts`, `tests/workers/lab3-worker.ts`,
@@ -198,26 +213,45 @@ Rejected: 401/403 for a wrong key (confirms the order exists); echoing the key i
 Evidence: `src/services/status.ts`, `tests/integration/status.test.ts`,
 `evidence/api/lab3-local-checks.txt` (200 with the right key, three identical 404s).
 
-## DD-021 — Deployed read-only; demo index separate from dev
-Status: **executed, read-only** (2026-12-15).
-The live target is `https://online-bookstore-2024077.2024077-f08.workers.dev` (version
-`9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`) on account `f0811a52…`, with D1
-`bookstore-2024077-db`, Queue `bookstore-2024077-order-events` and the Vectorize demo
-index `bookstore-2024077-books-demo`; the `-dev` index exists but is not bound. Deployed
-vars keep `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`, so `POST /api/orders`
-answers 403 `WRITES_DISABLED`, `/api/dev/reindex` is refused, and the AI routes stay
-available and are bounded by `AI_LIMITER` (10/60, namespace `2024077`). The deliberate
-write window that would fill the demo index from remote D1 has **not** been opened, so
-the index is empty: semantic search answers `200 {"books":[]}` and recommendations return
-the explicit no-match answer without a generation call.
+## DD-021 — Deployed read-only after a deliberate write window; demo index separate from dev
+Status: **executed** (2026-12-15).
+The live target is `https://online-bookstore-2024077.2024077-f08.workers.dev` on account
+`f0811a52…`, with D1 `bookstore-2024077-db`, Queue `bookstore-2024077-order-events` and
+the Vectorize demo index `bookstore-2024077-books-demo`; the `-dev` index exists but is
+not bound. Deployment history: initial read-only `9b4183b8…` (11:34:23Z); student-opened
+write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z, `WRITES_ENABLED=true`,
+`AI_INDEXING_ENABLED=true`, `MIN_SEMANTIC_SCORE=0.5`); student-restored read-only
+`ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (13:11:24Z, `WRITES_ENABLED=false`,
+`AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`). On the restored deployment
+`POST /api/orders` and `POST /api/dev/reindex` answer `403 WRITES_DISABLED`, while the AI
+routes answer from the populated demo index and stay bounded by `AI_LIMITER` (10/60,
+namespace `2024077`, observed allowing 11 before 429).
+
+During the write window the agent executed the planned checks: `POST /api/dev/reindex`
+`200 {"indexed":6}`, 6 vectors IDs 1–6 visible; a real order #1 `201` with Queue
+round-trip `pending` → `processed` and remote D1 proof (one order/item/event/processed/
+sales row, stock `4/3/8/7/4/0` sum 26); and a controlled deployed `*/5` cron drain
+(reset event 1 `published_at = NULL`, next tick set `published_at 13:00:30`, processed
+row and `sales_qty` unchanged). After the restore: read-only smoke, status scoping
+(right key `200`, wrong/no key/unknown id identical `404 ORDER_NOT_FOUND`), real semantic
+Q5/Q4 `200` with scores and 16/16 D1 hydration `MATCH`, real recommendation `200` in
+2439 ms with non-empty answer and D1-matched book 1, full three-method search evaluation
+(`SEARCH_EVAL_REMOTE` set: LIKE 5.72 ms, FTS5 5.62 ms, vector 543.64 ms, n=30 each,
+`failures: 0`) and populated-index burst 11 × `200` then `429` in 12 ms
+(`evidence/deployments/write-window-*.txt`, `restore-*.txt`, `final-remote-d1.txt`,
+`remote-ai-real.txt`, `remote-rate-limit-populated.txt`, `evidence/search/`).
 Rejected: keeping writes enabled for the demo (public write surface); pointing the demo
 at the `-dev` index (experiments would change the demo); a permanent manual drain
 endpoint.
-Status of evidence: remote smoke, real 429 and the Time Travel bookmark
-(`00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`) are recorded in
-`evidence/deployments/` and `docs/deployment-report.md`. Real ranked semantic/RAG answers,
-the CHG-003 generation check, forced remote retry and a deployed cron drain remain
-**Not run** until a write window is deliberately opened.
+Status of evidence: Time Travel bookmarks are captured pre-window
+(`00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`) and final
+(`0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`); restore was not
+attempted by design. **Still Not run on the deployment**: forced remote queue retry
+(AC-EVT-03; local fakes remain the evidence), deployed browser rendering of real AI cards
+(API-level checks ran), an out-of-domain recommendation on the populated index.
+Threshold observation: Q6 `zzznomatch` returns five books at 0.5149–0.5444 under
+`MIN_SEMANTIC_SCORE=0.5`; draft CHG-004 proposes 0.6 based on these measured scores but
+is not implemented.
 
 ## DD-022 — Generation model is replaceable; the parser must accept several envelopes
 Status: approved (CHG-003), implemented.
@@ -233,6 +267,10 @@ parsed object form and the OpenAI-compatible form before the existing validators
 Rejected: parsing only `response` (the deployed attempt silently returned the safe
 no-match); trusting the model to emit a fixed schema without validation.
 Evidence: `src/services/recommendation.ts`, `tests/unit/recommendation.test.ts`,
-`docs/ai-error-analysis.md` entries 1–2. The deprecated model error itself happened on
-the **sample** account; reproducing it on ours is part of the future deployment run and
-is **Not run** here.
+`docs/ai-error-analysis.md` entries 1–2, `docs/changes.md` CHG-003. The deprecated model
+error itself happened on the **sample** account. On our deployment, after the write
+window populated the demo index, the restored read-only Worker answered
+`POST /api/recommendations` with `200` in 2439 ms, a non-empty grounded answer and book 1
+with `priceCents 3900` / `stock 4` matching `/api/books/1` from D1
+(`evidence/deployments/remote-ai-real.txt`), so the CHG-003 replacement model path is
+verified on the real account; the `5028` error itself was not re-observed here.

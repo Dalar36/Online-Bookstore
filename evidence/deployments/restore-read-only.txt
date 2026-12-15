@@ -1,0 +1,60 @@
+Read-only restore deployment smoke (version ac1e7c9c-a67f-46bc-99b2-b2768a2a197a)
+
+== GET /api/health (UTC 2026-12-15T13:17:37Z) ==
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 13:17:39 GMT
+Content-Type: application/json
+Content-Length: 22
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=72brhswgHkryNP9oA7MdsN1IH%2BlMBGaWfgZvb01V%2FqcK7Yw8sz%2BeAMxu61fQLqENXZ9WWbl7co9hDWyOuKz4InHye0DbKDDDxlHcGD5IIRxJD0cUfPaqvdXdyyXsUfiaG4NYwY2pZqgfha7UT1mWVLGQb%2FhMn8cxRVicy3aBEoEVnblStdBZB795%2BtFtzXY%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5bace6b488ea9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"status":"ok","d1":1}
+
+== GET /api/books/1 (stock after real order #1) (UTC 2026-12-15T13:17:38Z) ==
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 13:17:39 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: keep-alive
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fY%2BEte6tPgdnMEL%2F0ORvo7R9vZqkCTw5WOIYRfXxYlsS7VPjBMBdrXEMaQxqnC4Tvk3OsFzf%2B9VYvka6srJpcStNnelnokZzknq4C3iUqhZaq56LWxyXiMJj3a%2B%2Bm7%2Bl%2FWIqUDHQ1HZQaCWHQSzmpy4D4y%2BWQuUSvLffQXxK7FpblRgnPoalG6Lv9cvTJYE%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5bacfede678d9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+== POST /api/orders valid body (must be 403 WRITES_DISABLED) (UTC 2026-12-15T13:17:38Z) ==
+HTTP/1.1 403 Forbidden
+Date: Tue, 15 Dec 2026 13:17:39 GMT
+Content-Type: application/json
+Content-Length: 89
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fsqvGxKcEDe41DVHahvWjGIn61A12j7HSXLTS%2BoGIdfZX%2BoMRmroY79YIC1OfCcBuIE7Zy3kErTzwC%2FuYwiSkOpvyi3PmlPUpvqfOosPJcqgJaPoi2ncSBuCb7xzrE5WPUM5W%2BNJgwjJQzNOwi6UScmkdkEi4EZOxgxG8sYXNd5QzGkjAm%2BGv93O8I2UlYw%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5bad0a8ec89d2-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+
+== POST /api/dev/reindex (must be 403 WRITES_DISABLED / no indexing) (UTC 2026-12-15T13:17:38Z) ==
+HTTP/1.1 403 Forbidden
+Date: Tue, 15 Dec 2026 13:17:39 GMT
+Content-Type: application/json
+Content-Length: 89
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QLAax0vNBdA4nRctJdPGDF1EO5%2FRl%2BNvyBXIM4OVRpGYE%2BMApP9Ds3FaNkAmUWdkR9bJulVUgUGoBzidbZCnD6OWzyiAfs3BpVbViwETdu%2Fg5qVQg5M5bjTEKHwCHS7K%2FDUcNVtvxcSz%2BxQ%2FNrLQQzoKD6YSgdpsy638GgUC86d%2FaeVgKu3fPDBi3xBU8yA%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a5bad0fc9bb5a3-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}

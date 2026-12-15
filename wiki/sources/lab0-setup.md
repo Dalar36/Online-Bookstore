@@ -4,11 +4,12 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
 
 ## Repository
 - Absolute path: `C:\Users\zhams\Ayusha\online-bookstore-STUDENT`
-- Remote: `https://github.com/Dalar36/Online-Bookstore`; `main` at `87b27f4` (commits
-  `6047237`, `87b27f4`), annotated tag `v1.0.0`, 273 tracked files, 0 tracked under
-  `evidence/_inherited/`.
-- CI: run `49534519859` (`main`) and run `49534878053` (tag `v1.0.0`) both `success`
-  (`evidence/deployments/github-ci.txt`).
+- Remote: `https://github.com/Dalar36/Online-Bookstore`; `main` at `b6a6964`
+  (`6047237`, `87b27f4`, `b6a6964`) at the 13:31:31Z snapshot, 277 tracked files, 0
+  tracked under `evidence/_inherited/`, annotated tag `v1.0.0` still at `87b27f4`.
+- CI: runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`) and
+  `49538942278` (`main` @ `b6a6964`) all `success`
+  (`evidence/deployments/github-ci-current.txt`, earlier `github-ci.txt`).
 
 ## Toolchain (actual, 2026-12-15)
 - Node **v22.23.5**, npm **10.9.9**, Git **2.56.1**
@@ -30,16 +31,23 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
 
 ## Not run
 - Spec Kit re-init (`.specify/` came with the copy).
-- Ranked real AI answers require an indexed demo Vectorize index; the deployment is
-  read-only and the index is empty (see `wiki/sources/lab3-events-recommendation.md`).
+- Forced remote queue retry (AC-EVT-03; local fakes only), deployed browser rendering of
+  real AI cards (deployed API-level checks ran), `wrangler dev --remote`, Time Travel
+  restore, mobile/throttling/screen-reader checks (see
+  `wiki/sources/lab3-events-recommendation.md`).
 
-## Done later the same day (student terminal, recorded in `evidence/deployments/`)
+## Done later the same day (student terminal / agent read-only captures, recorded in `evidence/deployments/`)
 - `wrangler login`, `whoami`, `d1 create`, remote migrations, seeds, queue create (newer
-  CLI), both Vectorize indexes, read-only deploy with subdomain `2024077-f08`, remote
-  smoke, real 429 burst, Time Travel bookmark. Live URL:
+  CLI), both Vectorize indexes, initial read-only deploy with subdomain `2024077-f08`,
+  remote smoke, real 429 burst, Time Travel bookmark. Live URL:
   `https://online-bookstore-2024077.2024077-f08.workers.dev`.
+- Deliberate write window (version `213cfb54…`) opened by the student: real reindex → 6
+  vectors, order #1 + Queue round-trip `pending` → `processed`, remote D1 proof, controlled
+  deployed `*/5` cron drain. Student then restored read-only (version `ac1e7c9c…`):
+  restored smoke, status scoping, real semantic/recommendation answers with 16/16 D1
+  hydration matches, three-method search evaluation and populated burst.
 - Git repository initialised on `main`, committed, pushed, CI green on `main` and tag
-  `v1.0.0`, tag `v1.0.0` pushed (`evidence/deployments/github-ci.txt`).
+  `v1.0.0`, tag `v1.0.0` pushed (`evidence/deployments/github-ci-current.txt`).
 
 ## Links
 - [[test-results-and-lessons]]
