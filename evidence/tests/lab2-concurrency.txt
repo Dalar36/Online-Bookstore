@@ -1,0 +1,8 @@
+Lab 2 concurrency evidence (AC-ORDER-03)
+trials: 20
+committed (201, distinct winning keys): 20
+rejected (409 INSUFFICIENT_STOCK, distinct losing keys): 20
+replays of the winning key (200, same order): 20
+books with stock 0: 20
+books with negative stock: 0
+result: PASS

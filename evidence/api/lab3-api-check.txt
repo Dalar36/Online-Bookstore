@@ -1,0 +1,126 @@
+Lab 3 API check — local isolated Workers, fake AI/Vectorize/Queue adapters
+== Prepare isolated D1 ==
+== Writes-disabled Worker ==
+POST /api/orders -> 403
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+PASS write guard blocks purchase: {"status":403,"code":"WRITES_DISABLED"}
+POST /api/courses/1/books -> 403
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+PASS write guard blocks course link: {"status":403,"code":"WRITES_DISABLED"}
+POST /api/dev/reindex -> 403
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+PASS write guard blocks reindex: {"status":403,"code":"WRITES_DISABLED"}
+GET /api/courses/1/books -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true}]}
+PASS read-only course books still work: 200
+== Fake-adapter Worker ==
+-- status --
+GET /api/orders/900/status -> 200
+{"status":"pending"}
+PASS status pending: {"status":200,"code":null}
+GET /api/orders/900/status -> 200
+{"status":"pending"}
+PASS status pending body: {"status":"pending"}
+GET /api/orders/901/status -> 200
+{"status":"processed"}
+PASS status processed body: {"status":"processed"}
+GET /api/orders/900/status -> 404
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+GET /api/orders/900/status -> 404
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+GET /api/orders/99999/status -> 404
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+GET /api/orders/abc/status -> 404
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+PASS status rejected: {"status":404,"code":"ORDER_NOT_FOUND"}
+PASS status rejected: {"status":404,"code":"ORDER_NOT_FOUND"}
+PASS status rejected: {"status":404,"code":"ORDER_NOT_FOUND"}
+PASS status rejected: {"status":404,"code":"ORDER_NOT_FOUND"}
+PASS status 404 bodies are identical: 1
+-- semantic --
+GET /api/books/semantic?q= -> 400
+{"error":{"code":"INVALID_INPUT","message":"Semantic query must contain 1-500 characters."}}
+PASS semantic empty query: {"status":400,"code":"INVALID_INPUT"}
+POST /api/test/reset -> 200
+{"ok":true}
+POST /api/test/config -> 200
+{"ok":true}
+GET /api/books/semantic?q=relational%20database -> 200
+{"books":[{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.91},{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"score":0.85}]}
+PASS semantic ranked ids: [2,1]
+PASS semantic drops missing vector 999: false
+POST /api/test/config -> 200
+{"ok":true}
+GET /api/books/semantic?q=database -> 503
+{"error":{"code":"DEPENDENCY_UNAVAILABLE","message":"Semantic search is unavailable."}}
+PASS semantic dependency failure: {"status":503,"code":"DEPENDENCY_UNAVAILABLE"}
+-- recommendations --
+POST /api/test/reset -> 200
+{"ok":true}
+POST /api/test/config -> 200
+{"ok":true}
+POST /api/recommendations -> 200
+{"answer":"No relevant verified books found.","books":[]}
+PASS recommendation no-match is 200: {"status":200,"code":null}
+PASS recommendation no-match body: {"answer":"No relevant verified books found.","books":[]}
+POST /api/test/config -> 200
+{"ok":true}
+POST /api/recommendations -> 200
+{"answer":"Verified suggestion.","books":[{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3}]}
+PASS recommendation keeps only verified ids: [2]
+POST /api/test/config -> 200
+{"ok":true}
+POST /api/recommendations -> 503
+{"error":{"code":"DEPENDENCY_UNAVAILABLE","message":"AI recommendation is unavailable."}}
+PASS recommendation dependency failure: {"status":503,"code":"DEPENDENCY_UNAVAILABLE"}
+-- rate limit --
+POST /api/test/reset -> 200
+{"ok":true}
+POST /api/test/config -> 200
+{"ok":true}
+GET /api/books/semantic?q=database -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"score":0.9}]}
+PASS first AI request allowed: {"status":200,"code":null}
+POST /api/recommendations -> 429
+{"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}
+PASS second AI request limited: {"status":429,"code":"RATE_LIMITED"}
+GET /api/test/state -> 200
+{"aiCalls":1,"embedCalls":1,"genCalls":0,"queueCalls":0,"limiterCalls":2,"messages":[],"upserts":[]}
+PASS no generation call after 429: 0
+-- extension --
+GET /api/courses -> 200
+{"courses":[{"id":1,"code":"DB301","title":"Database Theory"},{"id":2,"code":"CS201","title":"Application Development"},{"id":3,"code":"AI401","title":"Applied AI"},{"id":4,"code":"EMPTY","title":"No Textbooks Yet"},{"id":98,"code":"EMPTY2","title":"Boundary Empty Course"}]}
+PASS course list includes DB301: true
+GET /api/courses/1/books -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true}]}
+PASS required books default: [1,2]
+GET /api/courses/1/books?all=true -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"required":false}]}
+PASS all books with all=true: [1,2,6]
+GET /api/courses/1/books?all=true -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"required":false}]}
+PASS book 6 is out of stock: 0
+GET /api/courses/4/books -> 200
+{"books":[]}
+PASS empty course returns []: {"books":[]}
+GET /api/courses/99999/books -> 404
+{"error":{"code":"COURSE_NOT_FOUND","message":"Course not found."}}
+PASS unknown course: {"status":404,"code":"COURSE_NOT_FOUND"}
+GET /api/courses/1/books?all=yes -> 400
+{"error":{"code":"INVALID_INPUT","message":"The all parameter must be true or false."}}
+PASS invalid all parameter: {"status":400,"code":"INVALID_INPUT"}
+POST /api/courses/1/books -> 409
+{"error":{"code":"DUPLICATE_LINK","message":"This book is already linked to the course."}}
+PASS duplicate link: {"status":409,"code":"DUPLICATE_LINK"}
+POST /api/courses/4/books -> 201
+{"courseId":4,"bookId":6,"required":false}
+PASS new link: {"status":201,"code":null}
+-- dev reindex (fake adapters) --
+POST /api/dev/reindex -> 200
+{"indexed":6}
+PASS reindex succeeds in the test Worker: {"status":200,"code":null}
+PASS reindex reports every seeded book: 6
+GET /api/test/state -> 200
+{"aiCalls":7,"embedCalls":7,"genCalls":0,"queueCalls":0,"limiterCalls":2,"messages":[],"upserts":[{"id":"1","values":[0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.…
+PASS reindex upserts numeric ids: ["1","2","3","4","5","6"]
+RESULT: PASS

@@ -1,0 +1,15 @@
+﻿== GET /api/books/semantic (local, no Workers AI) ==
+HTTP/1.1 503 Service Unavailable
+Content-Length: 87
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"DEPENDENCY_UNAVAILABLE","message":"Semantic search is unavailable."}}
+
+== POST /api/recommendations (local, no Workers AI) ==
+HTTP/1.1 503 Service Unavailable
+Content-Length: 89
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"DEPENDENCY_UNAVAILABLE","message":"AI recommendation is unavailable."}}

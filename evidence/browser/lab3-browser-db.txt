@@ -1,0 +1,106 @@
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "price_cents": 3900,
+        "stock": 4
+      },
+      {
+        "id": 2,
+        "price_cents": 3200,
+        "stock": 3
+      },
+      {
+        "id": 3,
+        "price_cents": 2900,
+        "stock": 8
+      },
+      {
+        "id": 4,
+        "price_cents": 3500,
+        "stock": 7
+      },
+      {
+        "id": 5,
+        "price_cents": 4500,
+        "stock": 4
+      },
+      {
+        "id": 6,
+        "price_cents": 4200,
+        "stock": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "request_key": "cc6530b3-f7c9-43ac-bce8-bb57c1d9c693"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "order_id": 1,
+        "book_id": 1,
+        "quantity": 1,
+        "unit_price_cents": 3900
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "event_type": "order.created",
+        "published_at": "2026-12-15 07:24:30",
+        "processed_at": "2026-12-15 07:24:31"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "event_id": 1,
+        "processed_at": "2026-12-15 07:24:31"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "day": "2026-12-15",
+        "book_id": 1,
+        "qty_sold": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

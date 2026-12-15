@@ -1,0 +1,141 @@
+{
+  "notice": "Synthetic input data only; adapt to approved schema. Not loaded or shown by starter.",
+  "categories": [
+    {
+      "id": 1,
+      "name": "Databases"
+    },
+    {
+      "id": 2,
+      "name": "Programming"
+    },
+    {
+      "id": 3,
+      "name": "AI"
+    },
+    {
+      "id": 4,
+      "name": "Software Engineering"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "demoIdentifier": "demo-a"
+    },
+    {
+      "id": 2,
+      "demoIdentifier": "demo-b"
+    }
+  ],
+  "books": [
+    {
+      "id": 1,
+      "categoryId": 1,
+      "title": "Database Fundamentals",
+      "author": "Alex Example",
+      "description": "Relational models and beginner SQL",
+      "priceCents": 2500,
+      "stock": 5
+    },
+    {
+      "id": 2,
+      "categoryId": 1,
+      "title": "Practical Database Indexing",
+      "author": "Mira Sample",
+      "description": "B-tree indexes and query plans",
+      "priceCents": 3200,
+      "stock": 1
+    },
+    {
+      "id": 3,
+      "categoryId": 1,
+      "title": "Transactions and Data Integrity",
+      "author": "Sam Demo",
+      "description": "Atomicity, rollback and concurrency",
+      "priceCents": 2900,
+      "stock": 0
+    },
+    {
+      "id": 4,
+      "categoryId": 2,
+      "title": "TypeScript for Beginners",
+      "author": "Lee Example",
+      "description": "Types and functions for web developers",
+      "priceCents": 1800,
+      "stock": 6
+    },
+    {
+      "id": 5,
+      "categoryId": 2,
+      "title": "React in Practice",
+      "author": "Nora Sample",
+      "description": "Components, state and browser forms",
+      "priceCents": 2700,
+      "stock": 4
+    },
+    {
+      "id": 6,
+      "categoryId": 3,
+      "title": "Meaning-Based Search",
+      "author": "Kai Demo",
+      "description": "Embeddings and semantic retrieval",
+      "priceCents": 3400,
+      "stock": 3
+    },
+    {
+      "id": 7,
+      "categoryId": 3,
+      "title": "Grounded AI Systems",
+      "author": "Dana Example",
+      "description": "Retrieval augmented generation and source evidence",
+      "priceCents": 3100,
+      "stock": 2
+    },
+    {
+      "id": 8,
+      "categoryId": 4,
+      "title": "Reliable Software Delivery",
+      "author": "Alex Example",
+      "description": "Testing, CI and deployment",
+      "priceCents": 2400,
+      "stock": 5
+    },
+    {
+      "id": 9,
+      "categoryId": 1,
+      "title": "Learning SQL Step by Step",
+      "author": "Nora Sample",
+      "description": "Queries, joins and aggregation",
+      "priceCents": 2100,
+      "stock": 8
+    },
+    {
+      "id": 10,
+      "categoryId": 1,
+      "title": "Database Design Workbook",
+      "author": "Lee Example",
+      "description": "Normalization and keys",
+      "priceCents": 2300,
+      "stock": 3
+    },
+    {
+      "id": 11,
+      "categoryId": 4,
+      "title": "Event-Driven Applications",
+      "author": "Mira Sample",
+      "description": "Queues and asynchronous processing",
+      "priceCents": 2800,
+      "stock": 4
+    },
+    {
+      "id": 12,
+      "categoryId": 1,
+      "title": "Full-Text Search Basics",
+      "author": "Sam Demo",
+      "description": "Token search and FTS indexes",
+      "priceCents": 2600,
+      "stock": 2
+    }
+  ]
+}

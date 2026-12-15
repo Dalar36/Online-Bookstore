@@ -1,0 +1,53 @@
+Browser network log — local Worker at http://127.0.0.1:8790
+Captured 2026-12-15 from the DevTools-equivalent network log of the in-app browser
+(Chrome 152) while driving the UI by hand. Values below are copied verbatim from
+the captured request/response bodies and headers. Nothing is reconstructed.
+
+Local state before the journey: `npm run db:local` + `npm run seed:local` on a fresh
+`.wrangler` directory, `.dev.vars` = WRITES_ENABLED=true.
+
+--------------------------------------------------------------------------
+1) POST /api/orders   -> 201 Created
+--------------------------------------------------------------------------
+request body:
+{"customerId":1,"bookId":1,"qty":1,"requestKey":"cc6530b3-f7c9-43ac-bce8-bb57c1d9c693"}
+
+response body:
+{"orderId":1,"bookId":1,"qty":1,"unitPriceCents":3900,"totalCents":3900}
+
+The request key is generated in the browser (crypto.randomUUID) and is the only
+idempotency identity. The price in the response is the D1 value, not a client total.
+
+--------------------------------------------------------------------------
+2) GET /api/orders/1/status   -> 200 OK   (immediately after the purchase)
+--------------------------------------------------------------------------
+request header:  x-request-key: cc6530b3-f7c9-43ac-bce8-bb57c1d9c693
+response body:   {"status":"pending"}
+
+--------------------------------------------------------------------------
+3) GET /api/orders/1/status   -> 200 OK   (after "Refresh status")
+--------------------------------------------------------------------------
+request header:  x-request-key: cc6530b3-f7c9-43ac-bce8-bb57c1d9c693
+response body:   {"status":"processed"}
+
+So the visible journey is pending -> processed, confirmed by the API, not inferred
+from a timer in the browser.
+
+--------------------------------------------------------------------------
+4) GET /api/books/1   -> 200 OK   (D1 price and stock after the purchase)
+--------------------------------------------------------------------------
+response body:
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+Stock went 5 -> 4 and the detail panel re-read it from this endpoint; the React
+client never decrements stock locally.
+
+--------------------------------------------------------------------------
+5) GET /api/books/semantic?q=beginner%20relational%20database   -> 503
+--------------------------------------------------------------------------
+response body:
+{"error":{"code":"DEPENDENCY_UNAVAILABLE","message":"Semantic search is unavailable."}}
+
+Expected locally: `wrangler dev` has no Workers AI / Vectorize backend, so the
+Worker fails closed with a dependency error and the UI shows
+"Semantic search is unavailable. Try again later." (screenshot semantic-503.jpeg).

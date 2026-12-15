@@ -1,0 +1,5 @@
+﻿HTTP/1.1 200 OK
+Content-Length: 340
+Content-Type: application/json
+
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true}]}

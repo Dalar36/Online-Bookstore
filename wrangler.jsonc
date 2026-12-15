@@ -1,0 +1,70 @@
+{
+  "name": "online-bookstore-2024077",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-15",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/api"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookstore-2024077-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "WRITES_ENABLED": "false",
+    "AI_INDEXING_ENABLED": "false",
+    "MIN_SEMANTIC_SCORE": "0.5"
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_QUEUE",
+        "queue": "bookstore-2024077-order-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "bookstore-2024077-order-events",
+        "max_batch_size": 10,
+        "max_retries": 3
+      }
+    ]
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-2024077-books-demo",
+      "remote": true
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "AI_LIMITER",
+      "namespace_id": "2024077",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

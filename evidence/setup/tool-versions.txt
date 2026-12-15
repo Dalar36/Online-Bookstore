@@ -1,0 +1,9 @@
+v22.23.5
+npm:  
+10.9.9
+git:  
+git version 2.56.1.windows.1
+wrangler:  
+4.50.0
+vitest:  
+vitest/3.2.4 win32-x64 node-v22.23.5

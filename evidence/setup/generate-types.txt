@@ -1,0 +1,38 @@
+
+> online-bookstore-capstone@0.1.0 generate-types
+> wrangler types
+
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+Generating project types...
+
+declare namespace Cloudflare {
+	interface GlobalProps {
+		mainModule: typeof import("./src/index");
+	}
+	interface Env {
+		AI_INDEXING_ENABLED: "false";
+		MIN_SEMANTIC_SCORE: "0.5";
+		WRITES_ENABLED: string;
+		DB: D1Database;
+		AI_LIMITER: RateLimit;
+		ORDER_QUEUE: Queue;
+		VECTORIZE: VectorizeIndex;
+		AI: Ai;
+		ASSETS: Fetcher;
+	}
+}
+interface Env extends Cloudflare.Env {}
+
+Generating runtime types...
+
+Runtime types generated.
+
+
+✨ Types written to worker-configuration.d.ts
+
+📖 Read about runtime types
+https://developers.cloudflare.com/workers/languages/typescript/#generate-types
+📣 Remember to rerun 'wrangler types' after you change your wrangler.json file.
+

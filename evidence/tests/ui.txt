@@ -1,0 +1,19 @@
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mC:/Users/zhams/Ayusha/online-bookstore-STUDENT[39m
+
+ [32m✓[39m [30m[45m ui [49m[39m tests/ui/app.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 313[2mms[22m[39m
+ [32m✓[39m [30m[45m ui [49m[39m tests/ui/lab3.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 690[2mms[22m[39m
+ [32m✓[39m [30m[45m ui [49m[39m tests/ui/catalog.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 840[2mms[22m[39m
+   [33m[2m✓[22m[39m AC-UI-01 — catalog from the Worker API[2m > [22mrenders the books returned by /api/books with real price and stock [33m 302[2mms[22m[39m
+ [32m✓[39m [30m[45m ui [49m[39m tests/ui/purchase.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1386[2mms[22m[39m
+   [33m[2m✓[22m[39m AC-UI-04 — successful purchase[2m > [22mshows the server receipt and refreshes inventory from D1 [33m 556[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 15:12:48
+[2m   Duration [22m 4.44s[2m (transform 449ms, setup 2.27s, collect 1.30s, tests 3.23s, environment 5.82s, prepare 851ms)[22m
+

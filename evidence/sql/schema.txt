@@ -1,0 +1,305 @@
+﻿== objects ==
+[
+  {
+    "results": [
+      {
+        "type": "index",
+        "name": "idx_books_category"
+      },
+      {
+        "type": "index",
+        "name": "idx_course_books_book"
+      },
+      {
+        "type": "index",
+        "name": "idx_order_events_unpublished"
+      },
+      {
+        "type": "index",
+        "name": "idx_order_items_book"
+      },
+      {
+        "type": "index",
+        "name": "idx_orders_customer"
+      },
+      {
+        "type": "table",
+        "name": "_cf_METADATA"
+      },
+      {
+        "type": "table",
+        "name": "books"
+      },
+      {
+        "type": "table",
+        "name": "books_fts"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_config"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_data"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_docsize"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_idx"
+      },
+      {
+        "type": "table",
+        "name": "categories"
+      },
+      {
+        "type": "table",
+        "name": "course_books"
+      },
+      {
+        "type": "table",
+        "name": "courses"
+      },
+      {
+        "type": "table",
+        "name": "customers"
+      },
+      {
+        "type": "table",
+        "name": "d1_migrations"
+      },
+      {
+        "type": "table",
+        "name": "order_events"
+      },
+      {
+        "type": "table",
+        "name": "order_items"
+      },
+      {
+        "type": "table",
+        "name": "orders"
+      },
+      {
+        "type": "table",
+        "name": "processed_events"
+      },
+      {
+        "type": "table",
+        "name": "sales_daily"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_ad"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_ai"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_au"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== d1_migrations ==
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0001_initial.sql"
+      },
+      {
+        "id": 2,
+        "name": "0002_fts.sql"
+      },
+      {
+        "id": 3,
+        "name": "0003_events.sql"
+      },
+      {
+        "id": 4,
+        "name": "0004_extension.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== PRAGMA foreign_key_list(orders) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "customers",
+        "from": "customer_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== PRAGMA foreign_key_list(order_items) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "books",
+        "from": "book_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "id": 1,
+        "seq": 0,
+        "table": "orders",
+        "from": "order_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+== PRAGMA foreign_key_list(order_events) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "orders",
+        "from": "order_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+== PRAGMA foreign_key_list(processed_events) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "order_events",
+        "from": "event_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== PRAGMA foreign_key_list(sales_daily) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "books",
+        "from": "book_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== PRAGMA foreign_key_list(course_books) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "books",
+        "from": "book_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "id": 1,
+        "seq": 0,
+        "table": "courses",
+        "from": "course_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+== PRAGMA foreign_key_list(books) ==
+[
+  {
+    "results": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "categories",
+        "from": "category_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

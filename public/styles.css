@@ -1,0 +1,51 @@
+* {box-sizing:border-box} body {margin:0;font:16px/1.6 system-ui,sans-serif;color:#173044;background:#f4f7fa} .container{max-width:1000px;margin:auto;padding:24px} header{background:#163549;color:white} h1{font-size:clamp(2rem,5vw,3rem);margin:0} h2,h3,p{margin-top:0} .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700} section{background:white;border:1px solid #cbd6df;border-radius:12px;padding:20px;margin-bottom:20px} .modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px} .modules section{margin:0} .status{padding:12px;background:#e7f3ed;border-left:4px solid #24704b} .error{background:#fff0ee;border-color:#ab332e} button{font:inherit;background:#163549;color:white;border:0;border-radius:7px;padding:8px 15px;cursor:pointer} button:disabled{opacity:.6;cursor:wait} button:focus-visible{outline:3px solid #c07b00;outline-offset:3px} footer{font-size:.85rem;color:#456276}
+
+/* Lab 1 — catalog, search and detail */
+.keyword-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.keyword-search label{flex-basis:100%;font-weight:600}
+.keyword-search input{flex:1;min-width:200px;font:inherit;padding:9px 11px;border:1px solid #9fb0bf;border-radius:7px}
+.keyword-search input:focus-visible{outline:3px solid #c07b00;outline-offset:1px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:16px}
+.result-count{margin:0;color:#456276}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.book-card{border:1px solid #cbd6df;border-radius:10px;padding:16px;background:#fbfdff;display:flex;flex-direction:column;gap:4px}
+.book-card h3{margin:0 0 4px;font-size:1.05rem}
+.book-author{color:#456276;margin:0}
+.price{font-size:1.15rem;font-weight:700;margin:4px 0}
+.sold-out{color:#ab332e;font-weight:600;margin:0}
+.book-card button{margin-top:auto}
+.book-detail{margin-top:18px;border-top:2px solid #cbd6df;padding-top:16px}
+.book-detail h3{margin-bottom:6px}
+
+/* Lab 2 — purchase, receipt and search mode */
+.keyword-search select{font:inherit;padding:9px 11px;border:1px solid #9fb0bf;border-radius:7px;background:white}
+.purchase-form{margin-top:16px;border:1px solid #cbd6df;border-radius:10px;padding:16px;background:#fbfdff;display:flex;flex-direction:column;gap:8px;max-width:420px}
+.purchase-form h4{margin:0}
+.purchase-customer{color:#456276;margin:0}
+.purchase-form label{font-weight:600}
+.purchase-form input{font:inherit;padding:9px 11px;border:1px solid #9fb0bf;border-radius:7px;max-width:120px}
+.purchase-total{margin:0;font-weight:600}
+.purchase-total span{font-weight:400;color:#456276;font-size:.85rem}
+.order-receipt{margin-top:16px;border:1px solid #24704b;border-radius:10px;padding:16px;background:#e7f3ed;max-width:420px}
+.order-receipt h4{margin:0 0 8px}
+.order-receipt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 8px}
+.order-receipt dt{font-weight:600}
+.order-receipt dd{margin:0}
+.purchase-panel{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pending-note{margin:0;color:#8a4b00;font-weight:600}
+
+/* Lab 3 � events, semantic search, RAG and extension */
+.event-status{margin-top:12px;padding-top:10px;border-top:1px solid #9cc7b3}
+.event-status p{margin:0 0 6px}
+.event-status button{margin-top:4px}
+.hint{color:#456276;font-size:.88rem;margin:0}
+.score{color:#456276;font-size:.85rem;margin:0}
+.ai-label{font-weight:700;color:#163549;margin:0 0 4px}
+.recommendation-result{margin-top:14px}
+.semantic-search,.recommendation-panel,.extension-panel{margin-top:4px}
+.course-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px}
+.course-controls select{font:inherit;padding:9px 11px;border:1px solid #9fb0bf;border-radius:7px;background:white}
+.checkbox-label{display:flex;align-items:center;gap:6px;font-weight:600}
+.checkbox-label input{width:auto}
+.required-badge{display:inline-block;align-self:flex-start;background:#e7f3ed;color:#24704b;border:1px solid #9cc7b3;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:700;margin:0 0 4px}
+.optional-badge{display:inline-block;align-self:flex-start;background:#fff5e6;color:#8a4b00;border:1px solid #e0b877;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:700;margin:0 0 4px}

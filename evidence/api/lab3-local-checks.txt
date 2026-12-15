@@ -1,0 +1,97 @@
+﻿== replay: same requestKey + same payload (idempotent replay) ==
+HTTP/1.1 200 OK
+Content-Length: 72
+Content-Type: application/json
+Cache-Control: no-store
+
+{"orderId":1,"bookId":1,"qty":1,"unitPriceCents":3900,"totalCents":3900}
+
+== replay: same requestKey + changed qty=2 (conflict) ==
+HTTP/1.1 409 Conflict
+Content-Length: 94
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Request key belongs to another purchase."}}
+
+== status with the correct key ==
+HTTP/1.1 200 OK
+Content-Length: 22
+Content-Type: application/json
+Cache-Control: no-store
+
+{"status":"processed"}
+
+== status with a wrong key ==
+HTTP/1.1 404 Not Found
+Content-Length: 65
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== status with no key ==
+HTTP/1.1 404 Not Found
+Content-Length: 65
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== status of an unknown order with a valid key ==
+HTTP/1.1 404 Not Found
+Content-Length: 65
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+
+== sold-out book 6 with a fresh requestKey (508972e7-9b90-41b7-bf22-4e1440d9c439) ==
+HTTP/1.1 409 Conflict
+Content-Length: 76
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"INSUFFICIENT_STOCK","message":"Only 0 copies available."}}
+
+== orders table after the replay/conflict/sold-out attempts ==
+[
+  {
+    "results": [
+      {
+        "orders": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "items": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "stock": 4
+      },
+      {
+        "id": 6,
+        "stock": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

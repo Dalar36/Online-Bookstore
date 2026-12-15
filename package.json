@@ -1,0 +1,46 @@
+{
+  "name": "online-bookstore-capstone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "generate-types": "wrangler types",
+    "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json",
+    "build": "esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js",
+    "watch": "esbuild client/main.tsx --bundle --jsx=automatic --sourcemap --outfile=public/assets/app.js --watch",
+    "dev": "npm run build && concurrently -k -n react,worker \"npm run watch\" \"wrangler dev --local\"",
+    "test:unit": "vitest run --config vitest.config.ts --project unit",
+    "test:ui": "vitest run --config vitest.config.ts --project ui",
+    "test:fts": "node scripts/test-fts.mjs",
+    "test:integration": "npm run build && node scripts/test-integration.mjs",
+    "test:negative": "node scripts/negative-control.mjs",
+    "api:check": "node scripts/lab2-api-check.mjs",
+    "api:check:lab3": "node scripts/lab3-api-check.mjs",
+    "test": "npm run test:unit && npm run test:ui && npm run test:fts && npm run test:integration",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "seed:local": "node scripts/d1-exec.mjs sql/seed.sql && node scripts/d1-exec.mjs sql/seed-lab3.sql",
+    "check:starter": "node scripts/check-starter.mjs",
+    "eval:search": "node scripts/search-eval.mjs"
+  },
+  "dependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "@types/node": "22.15.30",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12",
+    "vitest": "3.2.4",
+    "jsdom": "26.1.0",
+    "concurrently": "9.2.1",
+    "wrangler": "4.50.0"
+  }
+}

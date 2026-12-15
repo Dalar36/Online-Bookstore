@@ -1,0 +1,5 @@
+﻿HTTP/1.1 200 OK
+Content-Length: 217
+Content-Type: application/json
+
+{"courses":[{"id":1,"code":"DB301","title":"Database Theory"},{"id":2,"code":"CS201","title":"Application Development"},{"id":3,"code":"AI401","title":"Applied AI"},{"id":4,"code":"EMPTY","title":"No Textbooks Yet"}]}

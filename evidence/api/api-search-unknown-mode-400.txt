@@ -1,0 +1,6 @@
+﻿HTTP/1.1 400 Bad Request
+Content-Length: 79
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"INVALID_INPUT","message":"Search mode must be like or fts."}}

@@ -1,0 +1,975 @@
+{
+  "generatedAt": "2026-12-15T07:23:04.065Z",
+  "remoteBase": null,
+  "trials": 5,
+  "vectorDelayMs": 7000,
+  "queries": [
+    {
+      "id": "Q1",
+      "q": "database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "two database titles"
+    },
+    {
+      "id": "Q2",
+      "q": "alex kim",
+      "expected": [
+        1,
+        6
+      ],
+      "note": "author of two books"
+    },
+    {
+      "id": "Q3",
+      "q": "sql",
+      "expected": [
+        6
+      ],
+      "note": "one SQL title"
+    },
+    {
+      "id": "Q4",
+      "q": "normalization ERD",
+      "expected": [
+        2
+      ],
+      "note": "concept in book 2 description"
+    },
+    {
+      "id": "Q5",
+      "q": "beginner relational database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "intent, no literal title match"
+    },
+    {
+      "id": "Q6",
+      "q": "zzznomatch",
+      "expected": [],
+      "note": "negative control"
+    }
+  ],
+  "results": [
+    {
+      "query": "Q1",
+      "text": "database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "two database titles",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [
+        1,
+        2
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 20.72,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 10.23,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 11.17,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 11.19,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 11.64,
+          "ids": [
+            1,
+            2
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 2,
+        "precision": 0.67,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q1",
+      "text": "database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "two database titles",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [
+        1,
+        2
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 11.6,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 9.55,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 11,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 11.96,
+          "ids": [
+            1,
+            2
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 8.37,
+          "ids": [
+            1,
+            2
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 2,
+        "precision": 0.67,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q2",
+      "text": "alex kim",
+      "expected": [
+        1,
+        6
+      ],
+      "note": "author of two books",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [
+        1,
+        6
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 11.13,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 10.44,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 8.54,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 9.17,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 9.28,
+          "ids": [
+            1,
+            6
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 2,
+        "precision": 0.67,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q2",
+      "text": "alex kim",
+      "expected": [
+        1,
+        6
+      ],
+      "note": "author of two books",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [
+        1,
+        6
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 8.39,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 9.47,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 8.83,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 9.76,
+          "ids": [
+            1,
+            6
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 8.93,
+          "ids": [
+            1,
+            6
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 2,
+        "precision": 0.67,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 2,
+        "precision": 0.4,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q3",
+      "text": "sql",
+      "expected": [
+        6
+      ],
+      "note": "one SQL title",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [
+        6
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 9.8,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 10.21,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 9.57,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 8.34,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 7.38,
+          "ids": [
+            6
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 1,
+        "precision": 0.33,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q3",
+      "text": "sql",
+      "expected": [
+        6
+      ],
+      "note": "one SQL title",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [
+        6
+      ],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 10.42,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 8.38,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 7.99,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 8.75,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 9.81,
+          "ids": [
+            6
+          ]
+        }
+      ],
+      "p3": {
+        "hits": 1,
+        "precision": 0.33,
+        "recall": 1,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 1,
+        "precision": 0.2,
+        "recall": 1,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q4",
+      "text": "normalization ERD",
+      "expected": [
+        2
+      ],
+      "note": "concept in book 2 description",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 9.43,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 9.98,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 9.19,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 9.22,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 9.23,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q4",
+      "text": "normalization ERD",
+      "expected": [
+        2
+      ],
+      "note": "concept in book 2 description",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 8.26,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 8.55,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 9.76,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 9.11,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 8.57,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q5",
+      "text": "beginner relational database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "intent, no literal title match",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 7.72,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 8.05,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 9.24,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 9.13,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 9.37,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q5",
+      "text": "beginner relational database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "intent, no literal title match",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 9.6,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 7.72,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 7.79,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 7.76,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 9.33,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": 0,
+        "recall": 0,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q6",
+      "text": "zzznomatch",
+      "expected": [],
+      "note": "negative control",
+      "method": "like",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 8.58,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 9.43,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 9.76,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 8.67,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 7.93,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q6",
+      "text": "zzznomatch",
+      "expected": [],
+      "note": "negative control",
+      "method": "fts",
+      "source": "local Worker + local D1",
+      "actual": [],
+      "trials": [
+        {
+          "trial": 1,
+          "status": 200,
+          "ms": 9.54,
+          "ids": []
+        },
+        {
+          "trial": 2,
+          "status": 200,
+          "ms": 9.7,
+          "ids": []
+        },
+        {
+          "trial": 3,
+          "status": 200,
+          "ms": 7.53,
+          "ids": []
+        },
+        {
+          "trial": 4,
+          "status": 200,
+          "ms": 7.03,
+          "ids": []
+        },
+        {
+          "trial": 5,
+          "status": 200,
+          "ms": 8.79,
+          "ids": []
+        }
+      ],
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q1",
+      "text": "database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "two database titles",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q2",
+      "text": "alex kim",
+      "expected": [
+        1,
+        6
+      ],
+      "note": "author of two books",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q3",
+      "text": "sql",
+      "expected": [
+        6
+      ],
+      "note": "one SQL title",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q4",
+      "text": "normalization ERD",
+      "expected": [
+        2
+      ],
+      "note": "concept in book 2 description",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q5",
+      "text": "beginner relational database",
+      "expected": [
+        1,
+        2
+      ],
+      "note": "intent, no literal title match",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    },
+    {
+      "query": "Q6",
+      "text": "zzznomatch",
+      "expected": [],
+      "note": "negative control",
+      "method": "vector",
+      "source": "Not run - no deployment configured",
+      "actual": [],
+      "scores": [],
+      "trials": [],
+      "notRun": true,
+      "p3": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 3
+      },
+      "p5": {
+        "hits": 0,
+        "precision": null,
+        "recall": null,
+        "cutoff": 5
+      }
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,6 @@
+﻿HTTP/1.1 404 Not Found
+Content-Length: 67
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"COURSE_NOT_FOUND","message":"Course not found."}}

@@ -1,0 +1,5 @@
+﻿HTTP/1.1 200 OK
+Content-Length: 913
+Content-Type: application/json
+
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3},{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8},{"id":4,"categoryId":2,"title":"TypeScript Essentials","author":"Anna Smith","description":"Learn typed application development.","priceCents":3500,"stock":7},{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}]}

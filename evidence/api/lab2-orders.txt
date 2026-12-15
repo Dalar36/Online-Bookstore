@@ -1,0 +1,34 @@
+== Prepare isolated D1 ==
+PASS seeded stock for book 1: [{"stock":5}]
+== Writes disabled (AC-ORDER-08) ==
+PASS writes disabled: {"status":403,"code":"WRITES_DISABLED"}
+PASS writes disabled envelope: true
+== Writes enabled ==
+PASS like default status: 200
+PASS like default ids: [1,2]
+PASS fts status: 200
+PASS fts ids (set): [1,2]
+PASS unknown mode: {"status":400,"code":"INVALID_INPUT"}
+PASS unknown mode envelope: true
+PASS punctuation-only fts: {"status":200,"books":[]}
+PASS first purchase: {"status":201,"code":null}
+PASS first receipt: {"bookId":1,"qty":1,"unitPriceCents":3900,"totalCents":3900}
+PASS replay status: 200
+PASS replay same order: 1
+PASS changed payload conflict: {"status":409,"code":"IDEMPOTENCY_CONFLICT"}
+PASS changed payload conflict envelope: true
+PASS sold out: {"status":409,"code":"INSUFFICIENT_STOCK"}
+PASS sold out envelope: true
+PASS invalid quantity: {"status":400,"code":"INVALID_INPUT"}
+PASS invalid quantity envelope: true
+PASS unknown customer: {"status":404,"code":"CUSTOMER_NOT_FOUND"}
+PASS unknown customer envelope: true
+PASS unknown book: {"status":404,"code":"BOOK_NOT_FOUND"}
+PASS unknown book envelope: true
+PASS stock after purchase: 4
+== D1 assertions after the Worker stopped ==
+PASS stock rows: [{"id":1,"stock":4},{"id":6,"stock":0}]
+PASS purchase rows: [{"request_key":"lab2-curl-001","orderId":1,"bookId":1,"qty":1,"unitPriceCents":3900,"eventType":"order.created"}]
+PASS writes-disabled key has no order: [{"n":0}]
+PASS rejected keys have no orders: [{"n":0}]
+RESULT: PASS

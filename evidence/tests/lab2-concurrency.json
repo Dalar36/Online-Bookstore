@@ -1,0 +1,9 @@
+{
+  "trials": 20,
+  "committed": 20,
+  "rejected": 20,
+  "replays": 20,
+  "soldOutBooks": 20,
+  "negativeStockBooks": 0,
+  "result": "PASS"
+}

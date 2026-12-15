@@ -1,0 +1,10 @@
+
+> online-bookstore-capstone@0.1.0 test:negative
+> node scripts/negative-control.mjs
+
+== Experiment A: unsafe purchase without CHECK (stock >= 0) ==
+== Experiment B: unsafe purchase with CHECK (stock >= 0) ==
+RESULT: PASS
+A oversell trials: 20/20
+B negative-stock trials: 0/20, orphan-order trials: 20/20
+C: 20/20 committed, 20/20 rejected

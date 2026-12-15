@@ -1,0 +1,38 @@
+== Apply 0001 to a fresh isolated D1 ==
+🚣 11 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+└──────────────────┴────────┘
+== Seed before 0002 (exercises backfill) ==
+PASS seed book count: 6
+== Apply 0002 (backfill) ==
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000002) from ./state\v3\d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌──────────────┬────────┐
+│ name         │ status │
+├──────────────┼────────┤
+│ 0002_fts.sql │ ✅     │
+└──────────────┴────────┘
+== Schema ==
+PASS books_fts is virtual: true
+PASS three sync triggers: ["books_fts_ad","books_fts_ai","books_fts_au"]
+== Backfill ==
+PASS backfill database: [1,2]
+PASS author token alex: [1,6]
+== INSERT synchronization ==
+PASS insert quantum: [200]
+== UPDATE synchronization ==
+PASS old token removed: []
+PASS new token present: [200]
+== Stock-only update keeps the index and reads current stock ==
+PASS stock from books: [{"stock":9}]
+== DELETE synchronization ==
+PASS deleted book removed: []
+== Rebuild is idempotent ==
+PASS index matches books: [{"books":6,"fts":6}]
+== No stemming ==
+PASS databases does not match database: []
+RESULT: PASS

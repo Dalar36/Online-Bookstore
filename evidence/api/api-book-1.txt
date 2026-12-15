@@ -1,0 +1,5 @@
+﻿HTTP/1.1 200 OK
+Content-Length: 152
+Content-Type: application/json
+
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}

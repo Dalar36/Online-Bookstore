@@ -1,0 +1,676 @@
+{
+  "generatedAt": "2026-12-15T07:17:06.523Z",
+  "faultExercise": true,
+  "trialsPerExperiment": 20,
+  "experimentA": {
+    "trials": [
+      {
+        "trial": 1,
+        "bookId": 200,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 2,
+        "bookId": 201,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 3,
+        "bookId": 202,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 4,
+        "bookId": 203,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 5,
+        "bookId": 204,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 6,
+        "bookId": 205,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 7,
+        "bookId": 206,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 8,
+        "bookId": 207,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 9,
+        "bookId": 208,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 10,
+        "bookId": 209,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 11,
+        "bookId": 210,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 12,
+        "bookId": 211,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 13,
+        "bookId": 212,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 14,
+        "bookId": 213,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 15,
+        "bookId": 214,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 16,
+        "bookId": 215,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 17,
+        "bookId": 216,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 18,
+        "bookId": 217,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 19,
+        "bookId": 218,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      },
+      {
+        "trial": 20,
+        "bookId": 219,
+        "statuses": [
+          201,
+          201
+        ],
+        "codes": [],
+        "stock": -1,
+        "orders": 2,
+        "items": 2,
+        "oversell": true,
+        "duplicateOrders": true,
+        "orphanOrder": false
+      }
+    ],
+    "oversellTrials": 20,
+    "negativeStockTrials": 20,
+    "duplicateOrderTrials": 20,
+    "orphanOrderTrials": 0,
+    "stockNeverNegative": false
+  },
+  "experimentB": {
+    "trials": [
+      {
+        "trial": 1,
+        "bookId": 200,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 2,
+        "bookId": 201,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 3,
+        "bookId": 202,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 4,
+        "bookId": 203,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 5,
+        "bookId": 204,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 6,
+        "bookId": 205,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 7,
+        "bookId": 206,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 8,
+        "bookId": 207,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 9,
+        "bookId": 208,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 10,
+        "bookId": 209,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 11,
+        "bookId": 210,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 12,
+        "bookId": 211,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 13,
+        "bookId": 212,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 14,
+        "bookId": 213,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 15,
+        "bookId": 214,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 16,
+        "bookId": 215,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 17,
+        "bookId": 216,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 18,
+        "bookId": 217,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 19,
+        "bookId": 218,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      },
+      {
+        "trial": 20,
+        "bookId": 219,
+        "statuses": [
+          500,
+          201
+        ],
+        "codes": [
+          "PURCHASE_FAILED"
+        ],
+        "stock": 0,
+        "orders": 2,
+        "items": 2,
+        "oversell": false,
+        "duplicateOrders": true,
+        "orphanOrder": true
+      }
+    ],
+    "oversellTrials": 20,
+    "negativeStockTrials": 0,
+    "duplicateOrderTrials": 20,
+    "orphanOrderTrials": 20,
+    "stockNeverNegative": true
+  },
+  "experimentC": {
+    "source": "POST /api/orders (tests/concurrency/purchase-concurrency.test.ts)",
+    "trials": 20,
+    "committed": 20,
+    "rejected": 20,
+    "replays": 20,
+    "oversellTrials": 0,
+    "orphanOrderTrials": 0,
+    "stockNeverNegative": true
+  },
+  "barrierTimeouts": 0,
+  "verdict": "PASS",
+  "note": "Experiments A and B use a deliberately unsafe test-only Worker. Experiment C uses the real endpoint."
+}
