@@ -121,3 +121,53 @@ normally; only a remote command would refuse it.
 **Decision.** Keep the placeholder until the student creates the real D1 and pastes
 the real `database_id`. `docs/deployment-report.md` states this explicitly so the
 value can never be mistaken for a real one.
+
+**Resolved 2026-12-15.** The student created the database and replaced the placeholder
+with `1039a2d8-bb77-47dc-b5e7-032948ed3511`; `d1-create.txt` records the printed value and
+the four remote migrations plus both seeds then applied.
+
+## 8. `wrangler queues create` rejected by the API (Wrangler 4.50.0)
+
+**Observation.** `npx wrangler queues create bookstore-2024077-order-events` printed only
+`The specified queue settings are invalid.` and exited 1. The log shows the raw request:
+`POST https://api.cloudflare.com/client/v4/accounts/…/queues` rejected by the API, before
+any queue was created (`wrangler queues list` is still empty).
+
+**Cause.** A known defect of this CLI version against the current Queues API on the Free
+plan; it is the same failure the sample project hit, so it is a property of the toolchain,
+not of our config.
+
+**Decision.** Do not change `wrangler.jsonc` to work around it, and do not "fix" it by
+removing the queue binding — the outbox needs the queue. Retry with a newer CLI
+(`npx wrangler@4.173.1 queues create …`) and, if that also fails, create the queue in the
+dashboard and record the screenshot. The failure output is kept in
+`evidence/deployments/queue-create.txt` rather than deleted.
+
+**Resolved 2026-12-15.** The retry with `npx -y wrangler@4.173.1` created the queue on the
+first try (`evidence/deployments/queue-create-retry.txt`), and the same CLI created both
+Vectorize indexes. The project's pinned Wrangler 4.50.0 stays in `package.json`; only the
+one-off resource creation used the newer CLI. The failed attempt stays in the evidence as
+the record of the defect.
+
+## 9. `wrangler deploy` uploaded but could not publish: no `workers.dev` subdomain
+
+**Observation.** `npx wrangler deploy` printed `Uploaded online-bookstore-2024077 (8.97 sec)`
+after uploading the script and four asset files, then warned
+`You need to register a workers.dev subdomain before publishing to workers.dev`. Because the
+command ran non-interactively it answered the "register now?" prompt with the fallback
+`no`, and the deploy exited 1 with a dashboard onboarding URL. Nothing became reachable.
+
+**Cause.** The Cloudflare account was new and had never chosen a `workers.dev` subdomain;
+that name is account-wide and is picked once in the dashboard, not by the CLI.
+
+**Decision.** Register the subdomain interactively: running plain `npx wrangler deploy` (not
+through `cmd /c`, which forces the non-interactive fallback `no`) makes Wrangler ask
+`Would you like to register a workers.dev subdomain now?`, then
+`What would you like your workers.dev subdomain to be?`, validates the name against
+`^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`, registers it and finishes the deploy. The
+onboarding URL printed in the error returned **404 — We can't find the page you're looking
+for** in the dashboard on 2026-12-15, so it is not a usable route. Keep the failed output
+as `evidence/deployments/deploy-attempt1-no-subdomain.txt`, and re-run
+`wrangler deploy` into `deploy.txt` once the subdomain exists. No route or custom-domain
+workaround is added to `wrangler.jsonc` — the `workers.dev` URL is what the submission's
+smoke evidence should use.

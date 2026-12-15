@@ -1,0 +1,16 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+🚧 Creating index: 'bookstore-2024077-books-dev'
+✅ Successfully created a new Vectorize index: 'bookstore-2024077-books-dev'
+To access your new Vectorize Index in your Worker, add the following snippet to your configuration file:
+{
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-2024077-books-dev"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf?
+🤖 Using fallback value in non-interactive context: no

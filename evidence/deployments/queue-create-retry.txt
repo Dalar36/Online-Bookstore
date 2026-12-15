@@ -1,0 +1,29 @@
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+🌀 Creating queue 'bookstore-2024077-order-events'
+✅ Created queue 'bookstore-2024077-order-events'
+
+Configure your Worker to send messages to this queue:
+
+{
+  "queues": {
+    "producers": [
+      {
+        "queue": "bookstore-2024077-order-events",
+        "binding": "bookstore_2024077_order_events"
+      }
+    ]
+  }
+}
+Configure your Worker to consume messages from this queue:
+
+{
+  "queues": {
+    "consumers": [
+      {
+        "queue": "bookstore-2024077-order-events"
+      }
+    ]
+  }
+}

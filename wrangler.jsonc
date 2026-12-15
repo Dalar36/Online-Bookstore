@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "bookstore-2024077-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1039a2d8-bb77-47dc-b5e7-032948ed3511",
       "migrations_dir": "migrations"
     }
   ],

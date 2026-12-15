@@ -81,21 +81,32 @@ fakes in phase C, because `wrangler dev --local` disables remote bindings. The b
 journey did use the real local Worker, the real local D1 and the local Queue simulator,
 but not the real AI services.
 
-## Not run (needs the student's deployment)
+## Deployed read-only checks (2026-12-15, `https://online-bookstore-2024077.2024077-f08.workers.dev`)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Worker version | `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, triggers `*/5 * * * *` and the order-events Queue producer + consumer | `evidence/deployments/deploy-history.txt` |
+| Read-only smoke | health `200 {"status":"ok","d1":1}`; 6 books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; static 3 × `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
+| Real Workers AI embedding + Vectorize semantic search | `200 {"books":[]}` — the real bindings answered; the demo index holds no vectors | `evidence/deployments/remote-semantic.txt`, `remote-rate-limit-clean.txt` |
+| Real recommendation | `200 {"answer":"No relevant verified books found.","books":[]}` — explicit no-match before any generation call | `evidence/deployments/remote-recommendation.txt` |
+| Real rate limiter | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (48–66 ms rejection vs ~425–627 ms allowed); configured `limit: 10`, observed 11 | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
+| Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
+
+## Not run (read-only deployment, empty demo index)
 
 | Check | Reason |
 |---|---|
-| Real Workers AI embedding + Vectorize semantic search | Remote binding only; local `wrangler dev` says "Binding AI needs to be run remotely" |
-| Real RAG answer cards | Same |
-| Real 10/60 burst (10 × 200 then 429) | Needs the deployed rate-limit binding |
-| Deployed `*/5` cron drain | `wrangler dev` does not trigger scheduled events |
-| Time Travel bookmark | Requires our own remote D1 |
-| Indexing job against the demo index | Requires the deployed Worker plus one deliberate write window |
+| Real ranked semantic answers / RAG answer cards / CHG-003 generation check | Demo index is empty: `AI_INDEXING_ENABLED=false` and `WRITES_ENABLED=false`; filling it needs one deliberate write window that the student has not opened |
+| Deployed `*/5` cron drain | Trigger is registered, but `scheduled()` returns immediately while writes are disabled — nothing to drain |
+| Forced remote queue retry | Needs a write on the deployed Worker |
+| Indexing job against the demo index | Same deliberate write window as above |
+| Time Travel restore | Irreversible; only the bookmark was read |
 
 The deprecated-model incident (Cloudflare error `5028`) and the CHG-003 parser change are
 recorded in `docs/ai-error-analysis.md` and `wiki/design-decisions.md` DD-022. That error
-was observed on the sample account; reproducing it on ours is part of the future
-deployment and is **Not run** here.
+was observed on the sample account; on our deployment the generation model was never
+called because the empty index returns the explicit no-match first, so reproducing or
+confirming it here is **Not run**.
 
 ## Review answer
 

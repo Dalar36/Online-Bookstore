@@ -81,19 +81,29 @@ without `.git`).
 |---|---|---|---|
 | LIKE / FTS5 latency | `npm run eval:search` | LIKE median 9.32 ms (n=30), FTS5 8.88 ms (n=30), `RESULT: PASS` | `evidence/search/search-eval.txt`, `.json` |
 | Query plans | same run | LIKE `SCAN books`; FTS5 virtual-table index + PK lookup | same file |
-| Vector mode | — | **Not run** — needs our own deployment (`SEARCH_EVAL_REMOTE` unset) | `docs/search-evaluation.md` §5 |
+| Vector mode | — | **Not run** — the deployed demo index is empty (read-only policy); `SEARCH_EVAL_REMOTE` unset | `docs/search-evaluation.md` §5 |
+
+## Deployment (2026-12-15, account `f0811a52…`, read-only)
+
+| Verification | Result | Evidence |
+|---|---|---|
+| Live URL / version | `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` | `evidence/deployments/deploy-history.txt` |
+| Remote smoke | health `200 {"status":"ok","d1":1}`; 6 books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; `/`, `/styles.css`, `/assets/app.js` `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
+| Real AI routes, empty index | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
+| Real rate limiter | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (48–66 ms rejection); configured `limit: 10`, observed 11 | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
+| Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
 
 ## Not run
 
 | Check | Reason |
 |---|---|
-| Remote `wrangler login`, `d1 create`, migrations `--remote`, queue/vectorize creation, `deploy`, remote smoke | Student-owned, account-level and irreversible actions |
-| Real Workers AI semantic search, RAG, real 10/60 burst | Require the deployment; locally 503 by design |
-| Deployed `*/5` cron drain | `wrangler dev` does not trigger scheduled events |
-| Time Travel bookmark / restore | Requires our own remote D1 |
+| Real ranked semantic answers, RAG answer cards, CHG-003 generation check | Deployment is read-only (`AI_INDEXING_ENABLED=false`, `WRITES_ENABLED=false`) and the demo index is empty; needs a deliberate write window |
+| Forced remote queue retry; deployed `*/5` cron drain observation | Writes disabled on the deployment; the cron trigger is registered but `scheduled()` returns without draining |
 | GitHub repository, push, Actions run | No repository yet; the student creates and pushes |
+| Search-evaluation vector column | Live index has no vectors; measurable relevance would be fictitious |
 | Mobile viewport, throttling, screen-reader output | Not attempted, not claimed |
 | `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
+| Time Travel restore | Irreversible; only the bookmark was read |
 
 ## Lessons learned
 
@@ -150,5 +160,6 @@ without `.git`).
 - `docs/proposal.md` is approved by the student (2026-12-15).
 - The spec task list now shows T302/T338/T342 as **pending** (sample-project identifiers
   removed with the student's approval); the requirements themselves are unchanged.
-- Remote deployment, real AI/Vectorize/429, deployed cron drain, Time Travel bookmark and
-  CI are **Not run**.
+- Remote deployment is live read-only; remote smoke, real 429 and the Time Travel bookmark
+  are recorded in `evidence/deployments/`. Real ranked AI answers, deployed cron drain,
+  forced retry and CI are **Not run**.

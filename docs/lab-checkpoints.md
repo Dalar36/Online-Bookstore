@@ -32,8 +32,10 @@ must stay Not run until the student does it.
 - [x] Inbox idempotency and `sales_daily` projection (`evidence/tests/lab3-db-assertions.txt`, `evidence/browser/lab3-browser-db.txt`).
 - [x] Scoped status endpoint: pending → processed; wrong/missing/unknown key → identical 404 (`evidence/api/lab3-local-checks.txt`).
 - [x] Semantic search, RAG and rate limit verified **against deterministic fakes** only (`evidence/api/lab3-api-check.txt`, 35 PASS).
-- [ ] Semantic search / RAG / 429 against real Workers AI + Vectorize — **Not run**: needs our own deployment.
-- [ ] Scheduled cron drain on a real account — **Not run**: `wrangler dev` does not trigger scheduled events (stated by Wrangler itself in `dev-server-8790.log`).
+- [x] Deployed read-only at `https://online-bookstore-2024077.2024077-f08.workers.dev` (version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`); remote smoke: health 200, 6 books stock `5/3/8/7/4/0`, `POST /api/orders` 403, static 3 × 200 (`evidence/deployments/smoke-read-only.txt`, `remote-static.txt`).
+- [x] Real Workers AI + Vectorize reached on the deployment, demo index empty: semantic `200 {"books":[]}`, recommendation explicit no-match (`evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt`). Real ranked answers and the CHG-003 generation check **Not run** — need a write window to populate the index.
+- [x] Real rate limiter on the deployment: 12-call burst → 11 × 200 then `429 RATE_LIMITED` from call 12; rejection 48–66 ms (configured `limit: 10`; observed 11) (`evidence/deployments/remote-rate-limit-clean.txt`).
+- [ ] Scheduled cron drain on a real account - **Not run**: the `*/5` trigger is registered, but `WRITES_ENABLED=false` makes `scheduled()` a no-op; observing a drain needs a write window.
 - [x] Extension API and UI: required vs `?all=true`, duplicate link, unknown course (`evidence/api/api-course-*.txt`, `evidence/browser/course-*.jpeg`).
 
 ## Lab 4 — regression, evaluation, release
@@ -44,8 +46,8 @@ must stay Not run until the student does it.
 - [x] AI error analysis from our own failures (`docs/ai-error-analysis.md`).
 - [x] Evidence index without inherited artifacts (`evidence/INDEX.md`).
 - [ ] GitHub repository, push and a green CI run — **Not run**: the student creates the repository and pushes.
-- [ ] Read-only deployment and remote smoke — **Not run**: student action.
-- [ ] Time Travel bookmark on our own D1 — **Not run**: student action.
+- [x] Read-only deployment and remote smoke — student deployed 2026-12-15; smoke captured in `evidence/deployments/`.
+- [x] Time Travel bookmark on our own D1 — `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`). Restore not attempted by design.
 
 ## Lab 5 — defense and release
 - [ ] Five-minute defense, feedback, final tag — the student runs it after review.

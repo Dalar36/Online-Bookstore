@@ -1,0 +1,18 @@
+Burst against the deployed Worker: 12 sequential GET /api/books/semantic?q=database
+URL: https://online-bookstore-2024077.2024077-f08.workers.dev
+Date: 2026-12-15 (local machine clock)
+req  1: HTTP 200  (613 ms)
+req  2: HTTP 200  (427 ms)
+req  3: HTTP 200  (487 ms)
+req  4: HTTP 200  (503 ms)
+req  5: HTTP 200  (481 ms)
+req  6: HTTP 200  (509 ms)
+req  7: HTTP 200  (477 ms)
+req  8: HTTP 200  (463 ms)
+req  9: HTTP 200  (472 ms)
+req 10: HTTP 429  (52 ms)
+req 11: HTTP 429  (48 ms)
+req 12: HTTP 429  (48 ms)
+
+Body of request 11: {"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}
+Body of request 12: {"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}

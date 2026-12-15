@@ -80,12 +80,15 @@ From `evidence/search/search-eval.txt`:
 
 ## 5. Not run
 
-- **Vector mode: Not run.** It needs our own deployment, and the script now requires
-  `SEARCH_EVAL_REMOTE` explicitly. It has no default URL: while re-running this
-  evaluation we found the sample script had the previous author's deployed Worker
-  hard-coded as a fallback, and a first run silently measured *that* Worker. That run
-  was discarded, the default was removed, and the script now prints
-  `vector: Not run - no deployment of our own` instead (see
-  `docs/ai-error-analysis.md`, entry 1).
-- Cold-start for vector, real Workers AI latency, real Vectorize scores and the
-  429 pacing: **Not run** until the student deploys.
+- **Vector mode: Not run.** The Worker is now deployed read-only
+  (`https://online-bookstore-2024077.2024077-f08.workers.dev`), but its demo Vectorize
+  index is empty because indexing is disabled by the read-only policy, so there are no
+  vectors to rank and no scores to report. The script still requires `SEARCH_EVAL_REMOTE`
+  explicitly and has no default URL: while re-running this evaluation we found the sample
+  script had the previous author's deployed Worker hard-coded as a fallback, and a first
+  run silently measured *that* Worker. That run was discarded, the default was removed,
+  and the script prints `vector: Not run - no deployment of our own` while the variable is
+  unset (see `docs/ai-error-analysis.md`, entry 1).
+- Cold-start for vector, real Workers AI latency, real Vectorize scores and search-route
+  429 pacing: **Not run**. The real rate limiter was measured on the deployed semantic
+  route instead (`evidence/deployments/remote-rate-limit-clean.txt`).

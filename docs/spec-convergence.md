@@ -37,13 +37,14 @@ Source of truth per acceptance criterion: `docs/traceability.md` (48 rows).
 |---|---|---|---|---|
 | `001-catalog-search` | Approved 2026-12-01, CHG-001 2026-12-02 | 11 | 11 | 0 |
 | `002-purchase` | Approved 2026-12-03 | 18 | 18 | 0 |
-| `003-events-recommendation` | Approved 2026-12-08 | 13 | 13 | 5 (`AC-UI-07` live AI cards, `AC-EVT-03` forced retry, `AC-EVT-04` deployed cron, `AC-SEM-01/02` real Workers AI + Vectorize, `AC-SEC-01` real burst) |
+| `003-events-recommendation` | Approved 2026-12-08 | 13 | 13 | remote caveats: `AC-UI-07` live AI cards, `AC-EVT-03` forced retry, `AC-EVT-04` deployed cron drain, `AC-SEM-01/02` ranked real-vector results, `AC-RAG-01/02` real generation answer (demo index empty, writes disabled). `AC-SEC-01` real burst executed on the deployment: 11 × 200 then 429 |
 | `004-individual-extension` | Approved 2026-12-08, CHG-002 | 6 | 6 | 0 |
-| **Total** | | **48** | **48** | **5 caveats, none of them a failed AC** |
+| **Total** | | **48** | **48** | **Remote Not run items are limited to live AI cards, forced retry, deployed cron drain and ranked/generated answers from a non-empty real index; none is a failed AC** |
 
 Every row names the spec section, the SQL object, the code path, the test and the
 actual result. Rows whose check ran against deterministic fakes say "local fakes";
-rows that need the deployment say **Not run** and never claim a remote result.
+rows whose check ran on the read-only deployment cite `evidence/deployments/`; anything
+not executable there still says **Not run** and never claims a remote result.
 
 Spot checks against the approved text (not only the matrix):
 
@@ -72,8 +73,8 @@ Spot checks against the approved text (not only the matrix):
 | ID | Gap | Impact | Owner |
 |---|---|---|---|
 | C-04 | No repository, no push, no GitHub Actions run | Lab 4 requires a real CI result; there is none yet | Student |
-| C-05 | No deployment: remote smoke, real Workers AI/Vectorize, real 429, deployed cron, Time Travel bookmark are **Not run** | The five AC caveats above stay open | Student |
-| C-06 | Time Travel bookmark | Cannot be read without our own remote D1 | Student |
+| C-05 | Deployment is live read-only (`online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8…`). Done: remote smoke, real 429, real semantic/recommendation no-match on the empty index, Time Travel bookmark (`evidence/deployments/`). **Not run**: real ranked semantic/RAG answers, CHG-003 generation check, forced remote retry, deployed cron drain | Read-only deployment with `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`; these need a deliberate write window the student has not opened | Student |
+| C-06 | Time Travel bookmark | Captured 2026-12-15: `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`); restore not attempted by design | Resolved |
 | C-07 | `wrangler dev --remote` not attempted | Not needed while local `dev` works; the real-account checks belong to the deployment | Student (optional) |
 | C-08 | Mobile viewport, slow network, screen-reader checks | Not executed | Student (optional, PDF deliverable) |
 

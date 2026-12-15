@@ -36,11 +36,11 @@ release".
 | 15 | | Explain SQL query plans | `EXPLAIN QUERY PLAN` in `evidence/search/search-eval.txt` | done |
 | 16 | | Complete the evaluation document | `docs/search-evaluation.md` | done |
 | 17 | GitHub | Final PR and a real CI result | **Not run** — no repository/push yet | open |
-| 18 | Deployment | Remote Time Travel restore point | **Not run** | open |
-| 19 | | Actual Cloudflare URL | **Not run** — `online-bookstore-2024077.<subdomain>.workers.dev` after deploy | open |
-| 20 | | Remote read-only smoke | **Not run** | open |
-| 21 | | 403 guard and 429 limit remotely | **Not run** (403 verified locally by the integration phase A) | open |
-| 22 | | Complete `docs/deployment-report.md` | written, with the commands the student runs | done as a plan |
+| 18 | Deployment | Remote Time Travel bookmark | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`) | done |
+| 19 | | Actual Cloudflare URL | `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` | done |
+| 20 | | Remote read-only smoke | health 200, 6 books, `POST /api/orders` 403, static 3 × 200 (`evidence/deployments/smoke-read-only.txt`, `remote-static.txt`) | done |
+| 21 | | 403 guard and 429 limit remotely | 403 `WRITES_DISABLED` remote; 12-call burst → 11 × 200 then `429 RATE_LIMITED` (configured 10, observed 11; `remote-rate-limit-clean.txt`) | done |
+| 22 | | Complete `docs/deployment-report.md` | written from the executed deployment results | done |
 | 23 | Knowledge | AI error analysis and changes | `docs/ai-error-analysis.md` (7 real entries), `docs/changes.md` | done |
 | 24 | | Spec convergence | `docs/spec-convergence.md` | done |
 | 25 | | Wiki | `wiki/`, rules in `wiki/WIKI-RULES.md` | done |
@@ -108,7 +108,8 @@ Evidence: `evidence/sql/schema.txt`, `evidence/browser/catalog-full.jpeg`.
    is absent, so the UI shows "Semantic search is unavailable. Try again later."
    (503 `DEPENDENCY_UNAVAILABLE`) — that is the failure state, not a hidden bug.
 4. Show the measured table: LIKE median **9.32 ms**, FTS5 median **8.88 ms** over
-   30 timed requests each; the vector path is **Not run** until we deploy.
+   30 timed requests each; the vector path is **Not run** because the deployed demo index
+   is empty (read-only policy), so there are no vectors to rank.
 
 **Say:** «Точный поиск — единицы миллисекунд, FTS5 чуть стабильнее: у LIKE полный
 скан таблицы, у FTS5 — виртуальный индекс. Семантика — отдельный режим: это
@@ -240,8 +241,8 @@ depends on the server staying up.
 
 > "Traceability has forty-eight acceptance criteria, each with a file that shows the
 > actual result. The search evaluation measured LIKE at 9.3 ms and FTS5 at 8.9 ms over
-> thirty requests each; the vector mode is not measured yet because it needs my own
-> deployment, and I left it marked Not run instead of borrowing someone else's numbers.
+> thirty requests each; the vector mode is not measured because the deployed demo index is
+> empty, and I left it marked Not run instead of borrowing someone else's numbers.
 > Spec convergence lists the remaining process items with owners. Typecheck is clean,
 > the build is 202.9 kb, and 157 local tests pass."
 
@@ -259,25 +260,28 @@ Answer from section 4.
 | Why is there no `status` column? | Status is derived from `order_events` + `processed_events`. A stored copy drifts whenever the consumer fails or retries. |
 | What if the consumer runs twice? | `processed_events.event_id` is the primary key, so the second insert is a no-op; the projection is recomputed from items. |
 | Same request key twice? | Same order id, `200`, identical receipt. Different body with the same key → `409 IDEMPOTENCY_CONFLICT`. |
-| Why is semantic search not measured? | It needs Workers AI and Vectorize on my account. Locally the endpoint fails closed with 503. I removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
+| Why is semantic search not measured? | The deployment is live read-only and its demo Vectorize index is empty (`AI_INDEXING_ENABLED=false`, writes disabled), so a real semantic query returns `{"books":[]}` and the recommendation route answers no-match. There are no vectors to rank, so the vector column stays Not run; the deployed routes themselves were checked with curl (`evidence/deployments/`). I also removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
 | How do you know nothing leaked on failure? | The 503 body is a constant message; provider text is logged server-side only. Captured in `lab3-ai-unavailable.txt`. |
 | Is CI green? | **Not run** — the repository is not pushed yet. I will not claim a run I did not execute. |
-| Is the deployed database writable? | The deployment is planned read-only (`WRITES_ENABLED=false`); locally the guard is proven by integration phase A (`403 WRITES_DISABLED`). |
-| What is not verified? | Deployment, CI, remote Time Travel, real Workers AI/Vectorize/429, deployed cron drain, mobile/throttling/a11y. All marked **Not run**, not passes. |
-| Why does the repo have an `evidence/_inherited/` folder? | It holds the sample project's material that came with the copy. It is explained in its README and never cited as ours. |
+| Is the deployed database writable? | No — `WRITES_ENABLED=false` on the live deployment: `POST /api/orders` returned `403 WRITES_DISABLED` (`evidence/deployments/smoke-read-only.txt`); locally the guard is proven by integration phase A. |
+| What is not verified? | CI/GitHub push, real ranked semantic/RAG answers and the CHG-003 generation check, forced remote retry, deployed cron drain, mobile/throttling/a11y. All marked **Not run**, not passes. |
+| Why is there an `evidence/_inherited/` folder on disk? | It is a local archive of the sample project's material that came with the copy, excluded from git (`.gitignore`), explained in its README and never cited as ours; the repository itself contains only our own evidence. |
 
 ---
 
 ## 5. Say the gaps first
 
 1. No repository, no push, no CI run yet: `Not run`.
-2. No deployment: semantic search, RAG, real 429, read-only smoke, Time Travel are
-   `Not run`.
+2. Ranked real AI answers are `Not run`: the deployed demo index is empty and writes are
+   disabled, so semantic search answers `{"books":[]}` and recommendation returns the
+   explicit no-match. The read-only smoke, real 429 and Time Travel bookmark were executed
+   on the deployment and are in `evidence/deployments/`.
 3. The vector column of the search evaluation is `Not run`; the numbers shown are LIKE
    and FTS5 only.
-4. The resource gate is genuinely pending: no Cloudflare account, D1, Queue or Vectorize
-   index exists yet, so T302/T338/T342 in the spec task list are unchecked and this
-   submission claims no remote result.
+4. The resource gate is complete: account, D1, Queue, both Vectorize indexes and the
+   read-only deployment exist. T338 (ranked real AI / generation check) and T342
+   (git, tag) remain open; the spec task list still shows T302 as pending only because
+   its checkbox was not edited without approval.
 5. `docs/proposal.md` was approved by the student on 2026-12-15; the approval is recorded in the file.
 6. `npm ci` reports 11 advisories (1 moderate, 6 high, 4 critical). They were not
    "fixed" with `npm audit fix --force`, because that would change the locked tree

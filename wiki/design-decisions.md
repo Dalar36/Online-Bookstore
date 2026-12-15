@@ -166,7 +166,11 @@ Status: implemented locally against a fake binding.
 call, so a rejected request performs no AI work and returns 429 `RATE_LIMITED`. Because
 `wrangler dev --local` cannot run the remote AI/Vectorize bindings, local evidence uses a
 test-only Worker with deterministic fakes; those results are labelled "local fakes".
-The real binding burst (10 × 200 then 429) is **Not run** — it needs the deployment.
+The real binding burst was measured on the deployed Worker: 12 sequential calls after
+125 s of no AI calls gave 11 × `200` and then `429 RATE_LIMITED` from call 12, the
+rejection arriving in 48–66 ms versus ~425–627 ms for allowed calls. The configured
+`limit: 10` per 60 s accepted 11 requests — recorded as observed
+(`evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt`).
 Rejected: limiting after generation (the cost is already paid); reporting fake output as
 real AI.
 Evidence: `src/services/rate-limit.ts`, `tests/workers/lab3-worker.ts`,
@@ -194,20 +198,26 @@ Rejected: 401/403 for a wrong key (confirms the order exists); echoing the key i
 Evidence: `src/services/status.ts`, `tests/integration/status.test.ts`,
 `evidence/api/lab3-local-checks.txt` (200 with the right key, three identical 404s).
 
-## DD-021 — Target deployment: read-only by default, demo index separate from dev
-Status: **planned, not executed**.
-The intended target is `online-bookstore-2024077.<student-subdomain>.workers.dev` with
-D1 `bookstore-2024077-db`, Queue `bookstore-2024077-order-events` and the Vectorize demo
-index `bookstore-2024077-books-demo`. Deployed vars keep `WRITES_ENABLED=false` and
-`AI_INDEXING_ENABLED=false`, so every write path and `/api/dev/reindex` answer 403/404
-on the public URL; the AI routes stay available and are bounded by `AI_LIMITER`
-(10/60, namespace `2024077`). The demo index will be filled from remote D1 inside one
-deliberate write window that is closed immediately afterwards.
+## DD-021 — Deployed read-only; demo index separate from dev
+Status: **executed, read-only** (2026-12-15).
+The live target is `https://online-bookstore-2024077.2024077-f08.workers.dev` (version
+`9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`) on account `f0811a52…`, with D1
+`bookstore-2024077-db`, Queue `bookstore-2024077-order-events` and the Vectorize demo
+index `bookstore-2024077-books-demo`; the `-dev` index exists but is not bound. Deployed
+vars keep `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`, so `POST /api/orders`
+answers 403 `WRITES_DISABLED`, `/api/dev/reindex` is refused, and the AI routes stay
+available and are bounded by `AI_LIMITER` (10/60, namespace `2024077`). The deliberate
+write window that would fill the demo index from remote D1 has **not** been opened, so
+the index is empty: semantic search answers `200 {"books":[]}` and recommendations return
+the explicit no-match answer without a generation call.
 Rejected: keeping writes enabled for the demo (public write surface); pointing the demo
 at the `-dev` index (experiments would change the demo); a permanent manual drain
 endpoint.
-Status of evidence: **Not run** — `wrangler login`, `d1 create`, `deploy` and the remote
-smoke are the student's actions (`docs/deployment-report.md`).
+Status of evidence: remote smoke, real 429 and the Time Travel bookmark
+(`00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`) are recorded in
+`evidence/deployments/` and `docs/deployment-report.md`. Real ranked semantic/RAG answers,
+the CHG-003 generation check, forced remote retry and a deployed cron drain remain
+**Not run** until a write window is deliberately opened.
 
 ## DD-022 — Generation model is replaceable; the parser must accept several envelopes
 Status: approved (CHG-003), implemented.

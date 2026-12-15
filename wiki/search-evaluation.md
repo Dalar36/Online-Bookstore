@@ -11,7 +11,7 @@ Derived knowledge page. Authoritative output: `docs/search-evaluation.md`,
 |---|---|---|---|
 | LIKE | 9.32 ms | 7.38–20.72 ms | title/author substring only |
 | FTS5 | 8.88 ms | 7.03–11.96 ms | title/author tokens, bm25 ranking |
-| vector | **Not run** | — | needs our own deployment |
+| vector | **Not run** | — | deployed demo index is empty (read-only policy) |
 
 - Q1 `database` → 1, 2 for both methods.
 - Q2 `alex kim` → 1, 6 for both.

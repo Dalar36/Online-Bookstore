@@ -69,7 +69,7 @@ Total of unit + UI + integration = **157 tests**, all green on this copy.
 | Measurement log | `evidence/search/search-eval.txt` (+ `console.txt`) | `npm run eval:search` | 6 queries × 5 trials × LIKE/FTS5; `RESULT: PASS` |
 | Machine-readable rows | `evidence/search/search-eval.json` | same run | ids, per-trial ms, P@3/P@5, recall |
 | Medians | same files | — | LIKE **9.32 ms** (n=30), FTS5 **8.88 ms** (n=30) |
-| Vector path | same files | — | **Not run** — no own deployment; `SEARCH_EVAL_REMOTE` unset, so the script skips it |
+| Vector path | same files | — | **Not run** — `SEARCH_EVAL_REMOTE` unset, and the deployed demo index is empty (read-only policy), so there are no vectors to measure |
 | Written analysis | `docs/search-evaluation.md` | — | ours, with the local numbers above |
 
 ## 6. Browser acceptance (local Worker at `127.0.0.1:8790`)
@@ -90,15 +90,26 @@ Captured 2026-12-15 with the in-app Chromium 152. `.dev.vars` had `WRITES_ENABLE
 | Semantic/RAG unavailable | `evidence/browser/semantic-503.jpeg` | UI error state, no provider text |
 | Extension required / all / empty | `evidence/browser/course-db301-required.jpeg`, `course-db301-all.jpeg`, `course-empty.jpeg` | 2 required, 3 with optional sold-out, empty state |
 
-## 7. Deployment
+## 7. Deployment (student's Cloudflare account `f0811a52…`, `2024077@miu.edu.mn`)
+
+Worker: `https://online-bookstore-2024077.2024077-f08.workers.dev`, version
+`9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, deployed read-only 2026-12-15. All files live in
+`evidence/deployments/`.
 
 | Check | Evidence | Result |
 |---|---|---|
-| Account identity | — | **Not run** — `wrangler login` and `whoami` are the student's action |
-| D1 / Queue / Vectorize provisioning | — | **Not run** — no Cloudflare resources created yet |
-| Remote migrations | — | **Not run** |
-| Deployment and read-only smoke | — | **Not run** |
-| Time Travel bookmark | — | **Not run** — requires our own remote D1 |
+| Account identity | `deployments/whoami.txt` | logged in as `2024077@miu.edu.mn`, account `f0811a52fb2cfbf978fedc9527335fd5` |
+| D1 | `deployments/d1-create.txt`, `d1-migrations-remote.txt`, `d1-seed.txt`, `d1-seed-lab3.txt` | `bookstore-2024077-db` id `1039a2d8-…` (APAC); `0001`–`0004` applied; seeds 27 + 11 changes; remote check: 6 books, 3 categories, 4 courses, 7 links, 6 FTS rows, stock sum 27 |
+| Queue | `deployments/queue-create.txt` (failed, Wrangler 4.50), `queue-create-retry.txt` (created) | `bookstore-2024077-order-events` created with `npx -y wrangler@4.173.1`; producer + consumer shown in deploy output |
+| Vectorize indexes | `deployments/vectorize-demo.txt`, `vectorize-dev.txt` | `bookstore-2024077-books-demo` and `-dev` created (384, cosine); demo index empty |
+| Deploy | `deployments/deploy.txt`, `deploy-attempt1-no-subdomain.txt`, `deploy-history.txt` | attempt 1 uploaded but could not publish (no `workers.dev` subdomain); interactive deploy registered `2024077-f08` and published version `9b4183b8…` (5.30 s) |
+| Read-only smoke | `deployments/smoke-read-only.txt`, `remote-static.txt` | health `200 {"status":"ok","d1":1}`; books `200` stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; `/`, `/styles.css`, `/assets/app.js` `200` |
+| Real AI routes (empty index) | `deployments/remote-semantic.txt`, `remote-recommendation.txt` | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` |
+| Real rate limiter | `deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` | 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED`; rejection 48–66 ms; configured `limit: 10` (observed 11) |
+| Time Travel bookmark | `deployments/time-travel.txt` | `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (restore not attempted by design) |
+| Real ranked semantic / RAG answers, CHG-003 generation | — | **Not run** — demo index empty (no write window opened); local fallback still 503 |
+
+Full narrative: `docs/deployment-report.md`.
 
 ## 8. CI
 
@@ -116,7 +127,7 @@ Captured 2026-12-15 with the in-app Chromium 152. `.dev.vars` had `WRITES_ENABLE
 | Traceability | `docs/traceability.md` | 48 AC rows, each mapped to our evidence or marked Not run |
 | Search evaluation | `docs/search-evaluation.md` | our medians |
 | Browser report | `docs/browser-test-report.md` | our journey |
-| Deployment report | `docs/deployment-report.md` | planned resources, remote steps Not run |
+| Deployment report | `docs/deployment-report.md` | live read-only resources, remote results and remaining Not run items |
 | AI error analysis | `docs/ai-error-analysis.md` | only errors we hit in this copy |
 | Spec convergence | `docs/spec-convergence.md` | our schema check |
 | Defense script | `docs/defense-script.md` | our numbers |

@@ -62,10 +62,12 @@ The Worker log confirms the queue step independently:
 
 ## Not run
 
-- Anything on a deployed URL (semantic search with real Workers AI, RAG cards with
-  real D1 stock, remote 403). **Not run** — no deployment yet.
+- Browser-level checks on the deployed URL: real AI cards rendered in the browser with real
+  D1 stock. **Not run** — the demo index is empty and the deployment is read-only; the
+  deployed API answers were checked with curl instead (`evidence/deployments/`).
 - Recommendation cards with a real model: locally the endpoint answers
-  `503 DEPENDENCY_UNAVAILABLE`, which is the error state we captured.
+  `503 DEPENDENCY_UNAVAILABLE`, which is the error state we captured; on the deployment
+  the empty index returns the explicit no-match answer before any generation call.
 - Mobile viewport, slow network and screen-reader checks: **Not run**.
 - The "uncertain outcome → retry reuses the key" branch of `PurchaseForm`:
   **Not run** — it needs a network failure between browser and Worker, which this

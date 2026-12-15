@@ -27,7 +27,14 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
 
 ## Not run
 - Spec Kit re-init (`.specify/` came with the copy).
-- `wrangler login`, resource creation, deployment: student actions.
+- Ranked real AI answers require an indexed demo Vectorize index; the deployment is
+  read-only and the index is empty (see `wiki/sources/lab3-events-recommendation.md`).
+
+## Done later the same day (student terminal, recorded in `evidence/deployments/`)
+- `wrangler login`, `whoami`, `d1 create`, remote migrations, seeds, queue create (newer
+  CLI), both Vectorize indexes, read-only deploy with subdomain `2024077-f08`, remote
+  smoke, real 429 burst, Time Travel bookmark. Live URL:
+  `https://online-bookstore-2024077.2024077-f08.workers.dev`.
 
 ## Links
 - [[test-results-and-lessons]]

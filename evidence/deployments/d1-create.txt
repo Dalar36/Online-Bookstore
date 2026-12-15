@@ -1,0 +1,18 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+✅ Successfully created DB 'bookstore-2024077-db' in region APAC
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+{
+  "d1_databases": [
+    {
+      "binding": "bookstore_2024077_db",
+      "database_name": "bookstore-2024077-db",
+      "database_id": "1039a2d8-bb77-47dc-b5e7-032948ed3511"
+    }
+  ]
+}
+? Would you like Wrangler to add it on your behalf?
+🤖 Using fallback value in non-interactive context: no

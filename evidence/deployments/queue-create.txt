@@ -1,0 +1,9 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+🌀 Creating queue 'bookstore-2024077-order-events'
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mThe specified queue settings are invalid.[0m
+
+
+🪵  Logs were written to "C:\Users\zhams\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_10-12-07_612.log"

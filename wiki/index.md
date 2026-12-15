@@ -24,6 +24,10 @@ change the spec to make the wiki right.
 
 - Local: 157 tests green (27 unit, 25 UI, 105 integration), FTS5 12 checks PASS,
   build 202.9 kb, typecheck 0 errors.
-- Not deployed, no repository, no CI run: every remote claim is `Not run` in
-  `docs/traceability.md` and `docs/deployment-report.md`.
+- Deployed read-only on 2026-12-15 at `https://online-bookstore-2024077.2024077-f08.workers.dev`
+  (version `9b4183b8…`): remote smoke, real rate limit (11 × 200 then 429 on a 12-call
+  burst) and the Time Travel bookmark are recorded in `evidence/deployments/`. Real ranked
+  semantic/RAG answers, CHG-003 generation, forced retry and deployed cron drain are
+  **Not run** — the demo index is empty and writes are disabled.
+- No repository and no CI run yet: GitHub Actions is `Not run` in `docs/traceability.md`.
 - Student: Zhamsaranov Aldar, ID `2024077`, GitHub `https://github.com/Dalar36/Online-Bookstore`.

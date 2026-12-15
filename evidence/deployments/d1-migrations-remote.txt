@@ -1,0 +1,76 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌────────────────────┐
+│ name               │
+├────────────────────┤
+│ 0001_initial.sql   │
+├────────────────────┤
+│ 0002_fts.sql       │
+├────────────────────┤
+│ 0003_events.sql    │
+├────────────────────┤
+│ 0004_extension.sql │
+└────────────────────┘
+? About to apply 4 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database DB (1039a2d8-bb77-47dc-b5e7-032948ed3511):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 11 commands in 1.30ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ 🕒️    │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_extension.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (1039a2d8-bb77-47dc-b5e7-032948ed3511):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 6 commands in 1.09ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ 🕒️    │
+├────────────────────┼────────┤
+│ 0004_extension.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (1039a2d8-bb77-47dc-b5e7-032948ed3511):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 5 commands in 0.41ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_extension.sql │ 🕒️    │
+└────────────────────┴────────┘
+🌀 Executing on remote database DB (1039a2d8-bb77-47dc-b5e7-032948ed3511):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 5 commands in 0.45ms
+┌────────────────────┬────────┐
+│ name               │ status │
+├────────────────────┼────────┤
+│ 0001_initial.sql   │ ✅     │
+├────────────────────┼────────┤
+│ 0002_fts.sql       │ ✅     │
+├────────────────────┼────────┤
+│ 0003_events.sql    │ ✅     │
+├────────────────────┼────────┤
+│ 0004_extension.sql │ ✅     │
+└────────────────────┴────────┘

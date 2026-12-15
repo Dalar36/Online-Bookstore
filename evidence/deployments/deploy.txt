@@ -1,0 +1,44 @@
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 5 files from the assets directory C:\Users\zhams\Ayusha\online-bookstore-STUDENT\public
+🌀 Starting asset upload...
+🌀 Found 4 new or modified static assets to upload. Proceeding with upload...
++ /index.html
++ /assets/app.js.map
++ /styles.css
++ /assets/app.js
+Uploaded 1 of 4 assets
+Uploaded 2 of 4 assets
+Uploaded 4 of 4 assets
+✨ Success! Uploaded 4 files (2.80 sec)
+
+Total Upload: 32.77 KiB / gzip: 8.10 KiB
+Your Worker has access to the following bindings:
+Binding                                                       Resource                  
+env.ORDER_QUEUE (bookstore-2024077-order-events)              Queue                     
+env.DB (bookstore-2024077-db)                                 D1 Database               
+env.VECTORIZE (bookstore-2024077-books-demo)                  Vectorize Index           
+env.AI                                                        AI                        
+env.AI_LIMITER (10 requests/60s)                              Rate Limit                
+env.ASSETS                                                    Assets                    
+env.WRITES_ENABLED ("false")                                  Environment Variable      
+env.AI_INDEXING_ENABLED ("false")                             Environment Variable      
+env.MIN_SEMANTIC_SCORE ("0.5")                                Environment Variable      
+
+Uploaded online-bookstore-2024077 (8.97 sec)
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mYou need to register a workers.dev subdomain before publishing to workers.dev[0m
+
+
+? Would you like to register a workers.dev subdomain now?
+🤖 Using fallback value in non-interactive context: no
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mYou can either deploy your worker to one or more routes by specifying them in your wrangler.json file, or register a workers.dev subdomain here:[0m
+
+  [4mhttps://dash.cloudflare.com/f0811a52fb2cfbf978fedc9527335fd5/workers/onboarding[0m
+
+
+🪵  Logs were written to "C:\Users\zhams\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-15_11-20-30_132.log"

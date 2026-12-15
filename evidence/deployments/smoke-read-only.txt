@@ -1,0 +1,36 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 11:37:20 GMT
+Content-Type: application/json
+Content-Length: 22
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2FPTKt1f5Q2ffTfuR%2BXEavp9%2FihyYdPNYxhX91wLQw2Vj1Efk3ibMj3A6VR6wz7Xj14i2p67zCPphBoj3oUyccI2k%2FypXYEBNAbARI%2Fv7p6%2FXBr93xeqUQ3o97T4l3WPOnAM0irMdQckpjp7IrH3sTdmWvRj5CqhYEvWIa3sjdpIaJ%2FHi0XvWe77Yp8cFsuk%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a527dc49ba78d9-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"status":"ok","d1":1}HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 11:37:20 GMT
+Content-Type: application/json
+Content-Length: 913
+Connection: keep-alive
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=k4W1wjpn2dt7BnafQ12p4L%2F2IloNSVuTQm9HSUwG1rezNC%2Bedc%2FBS03EXgmXsEmzjSGG8bUzZv9CjDar8xxfyKzrZE55DVN1Z%2BabJ8fotp4ztvNwRuromCMQjvH4OMIVIR89TaWtdCZXxgTKbp0Yz9iVI0GiVfet37jDMIdMBJ3qWwEZGcY20gnkHgZQwxQ%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a527ddf8ee89d2-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3},{"id":3,"categoryId":2,"title":"React Basics","author":"John Park","description":"Learn React components and state.","priceCents":2900,"stock":8},{"id":4,"categoryId":2,"title":"TypeScript Essentials","author":"Anna Smith","description":"Learn typed application development.","priceCents":3500,"stock":7},{"id":5,"categoryId":3,"title":"Introduction to AI","author":"David Brown","description":"Fundamentals of artificial intelligence.","priceCents":4500,"stock":4},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}]}HTTP/1.1 403 Forbidden
+Date: Tue, 15 Dec 2026 11:37:20 GMT
+Content-Type: application/json
+Content-Length: 89
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XInDW4EzUyyX0BUWeg5WQFOh9F7Tpt%2B%2BhsZEIQ2W2COV7D%2BVMj%2FB4wMy6pF%2B466z9KiajDb4hiaUmO53lLB13s431WIhTq%2BTa520qbuu6U0%2BN2SMl1mu8V6eVE2vq9TVKO80JL%2BEYfENHCfSB5XCeHDokB7CM3iULAHEtnquJjqQ7qxhhF1FoxpLlVJwk3o%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a527dec9c589d2-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}

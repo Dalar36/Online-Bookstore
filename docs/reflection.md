@@ -94,7 +94,7 @@ borrowed numbers.
 
 ## 6. AI error analysis
 
-`docs/ai-error-analysis.md` records seven entries from this working copy. The ones that
+`docs/ai-error-analysis.md` records nine entries from this working copy. The ones that
 taught me the most:
 
 1. **A fallback URL is a trap.** The evaluation script defaulted to the sample project's
@@ -113,13 +113,14 @@ taught me the most:
    `ORDER_QUEUE`, so the purchase path must check `hasOrderQueue()` and raise a
    controlled `DependencyError` rather than dereference `undefined`.
 
-The deprecated-model incident (error `5028`, CHG-003) happened on the sample account. The
-code carries the replacement and the multi-envelope parser, but reproducing it on my own
-account is **Not run** until I deploy.
+The deprecated-model incident (error `5028`, CHG-003) happened on the sample account. My
+deployment carries the replacement and the multi-envelope parser; its demo index is empty
+and read-only, so the generation model is never called and a real answer from it is
+**Not run** until the index is filled.
 
 ## 7. Verification evidence
 
-Executed on 2026-12-15 on this machine, locally only:
+Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/deployments/`:
 
 | Check | Actual result | Evidence |
 |---|---|---|
@@ -135,10 +136,15 @@ Executed on 2026-12-15 on this machine, locally only:
 | Browser journey | order #1, $39.00, stock 5 → 4, pending → processed | `evidence/browser/order-pending.jpeg`, `order-processed.jpeg` |
 | Search evaluation | 6 queries × 2 methods × 5 trials; medians 9.32 / 8.88 ms | `evidence/search/search-eval.txt` |
 | Schema convergence | `0001`–`0004` in order, all FKs resolve, no destructive SQL | `evidence/sql/schema.txt` |
+| Deployed read-only Worker | `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8…`; health 200, 6 books stock `5/3/8/7/4/0`, `POST /api/orders` 403 `WRITES_DISABLED`, static 3 × 200 | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt`, `deploy-history.txt` |
+| Deployed AI routes (empty index) | semantic `200 {"books":[]}`; recommendation `200` explicit no-match | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
+| Deployed rate limiter | 12-call burst: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11) | `evidence/deployments/remote-rate-limit-clean.txt` |
+| Deployed Time Travel | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
 
-Not run: deployment, remote smoke, real Workers AI/Vectorize, real 429, deployed cron
-drain, Time Travel bookmark, GitHub push and CI. Those are my own next actions, and they
-stay **Not run** until I execute them and paste the output into `evidence/deployments/`.
+Not run: real ranked semantic/RAG answers and the CHG-003 generation check (the demo index
+is empty and the deployment is read-only), forced remote queue retry, a deployed cron
+drain observation, GitHub push and CI. Those stay **Not run** until they are executed and
+their output is recorded.
 
 ## 8. Living specification
 
@@ -159,7 +165,7 @@ stay **Not run** until I execute them and paste the output into `evidence/deploy
 `wiki/` is a derived knowledge base, not a second specification.
 `design-decisions.md` records 22 decisions with the rejected alternatives (D1 as the
 source of truth, one batch as the stock guard, external-content FTS5, the inbox pattern,
-the read-only deployment plan, the replaceable generation model).
+the read-only deployment, the replaceable generation model).
 `test-results-and-lessons.md` records the executed results per lab and 14 lessons,
 including the ones I paid for: a tool cannot write its own evidence file while its stdout
 is redirected there, and an evaluation script with a foreign default produces
@@ -169,17 +175,23 @@ points at a repo path, an AC and an actual result.
 
 ## 10. Limitations and future work
 
-- **Coverage gaps.** Local verification is complete; the remote half is **Not run**:
-  deployment, read-only smoke, real semantic/RAG/429, deployed cron drain, Time Travel,
-  CI. Not attempted and not claimed: mobile viewport, throttling, screen-reader output.
+- **Coverage gaps.** Local verification is complete and the read-only deployment was
+  smoke-tested (health, catalog, 403 write guard, static assets, real 429, Time Travel
+  bookmark). **Not run**: real ranked semantic/RAG answers and the CHG-003 generation
+  check (demo index empty, writes disabled), forced remote queue retry, a deployed cron
+  drain observation, and CI. Not attempted and not claimed: mobile viewport, throttling,
+  screen-reader output.
 - **Semantic threshold.** A fixed 0.5 cosine threshold is not domain-independent. The
-  decision needs real scores from my own index, which I do not have yet.
+  decision needs real scores from my own index, which I do not have yet — the deployed
+  index is empty.
 - **Scale.** Search timings come from a six-row local database; they are not load tests.
   FTS5 over a large book table and Vectorize latency under concurrency are unmeasured.
 - **Security model.** The request key is a capability, not authentication; there are no
-  user accounts. The rate limiter is per IP and intentionally simple.
+  user accounts. The rate limiter is per IP and intentionally simple; on the deployment a
+  12-call burst was rejected from call 12 (`limit: 10`, observed 11).
 - **Operations.** There is no dead-letter queue, no alerting, and the consumer retry
   policy is Wrangler's default. Cron drains at most 50 events per tick by design.
-- **Next steps.** Create the Cloudflare resources and deploy read-only, push the
-  repository and get a real CI run, record the Time Travel bookmark, then re-run the
-  search evaluation with `SEARCH_EVAL_REMOTE` set and decide CHG-004 from those numbers.
+- **Next steps.** Push the repository and get a real CI run; open one deliberate write
+  window to index the demo books, then re-run the search evaluation with
+  `SEARCH_EVAL_REMOTE` set, decide CHG-004 from those scores, verify the CHG-003
+  generation answer, and close the window again.

@@ -1,13 +1,16 @@
 # Traceability matrix
 
-Every row below was executed **in this working copy** on 2026-12-15 (local D1 + local
-Worker), unless the "Last actual result" column says **Not run**. Nothing is marked
-PASS from reading code. Paths are relative to the repository root and every cited
-file exists here; `evidence/_inherited/` is never cited.
+Every local row below was executed **in this working copy** on 2026-12-15 (local D1 +
+local Worker); deployment rows were executed against the deployed read-only Worker,
+unless the "Last actual result" column says **Not run**. Nothing is marked PASS from
+reading code. Paths are relative to the repository root and every cited file exists here;
+`evidence/_inherited/` is never cited.
 
-Rows about *remote* behaviour (deployed Worker, real Workers AI, real Vectorize,
-real 429, cron on a real account) are marked **Not run** with the reason — this
-repository has not been deployed yet.
+The Worker is deployed at `https://online-bookstore-2024077.2024077-f08.workers.dev`
+(version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, `WRITES_ENABLED=false`,
+`AI_INDEXING_ENABLED=false`, demo Vectorize index empty). Rows that need the deployment
+cite `evidence/deployments/`; anything that could not be exercised on a read-only,
+empty-index deployment still says **Not run** with the reason.
 
 | AC | Spec | Migration / SQL | Worker / UI | Test / evidence | Last actual result |
 |---|---|---|---|---|---|
@@ -45,14 +48,14 @@ repository has not been deployed yet.
 | AC-EVT-01 | `specs/003-events-recommendation/spec.md` US-1, FR-EVT-02/03/04 | `0003_events.sql`; existing `order_events` | `src/services/outbox.ts` `publishOrderEvent`; `src/services/purchase.ts` post-commit publish | `tests/integration/events.test.ts`; `evidence/api/lab3-api-check.txt`; `evidence/tests/lab3-db-assertions.txt`; `evidence/browser/dev-server-8790.log` | **PASS (local simulator)** — message `{eventId}` equals `order_events.id`; `published_at` set only after send; `QUEUE bookstore-2024077-order-events 1/1` on the real browser purchase |
 | AC-EVT-02 | US-2, FR-EVT-06/07 | `0003_events.sql` (`processed_events`, `sales_daily`) | `src/queue/consumer.ts` three-statement batch | `tests/integration/events.test.ts`; `tests/unit/consumer.test.ts`; `scripts/assert-lab3-db.mjs`; `evidence/tests/lab3-db-assertions.txt`; `evidence/browser/lab3-browser-db.txt` | **PASS (local simulator)** — duplicate is a no-op; projection equals processed `order_items` sum; `processed_events.event_id 1` and `sales_daily 2026-12-15 / book 1 / qty 1` from the browser purchase |
 | AC-EVT-03 | US-1/2, FR-EVT-02/05/07 | `order_events.published_at` | `src/services/outbox.ts` catch-and-retry; `hasOrderQueue` guard; `src/queue/consumer.ts` retry decision | `tests/integration/events.test.ts` (failed send → 201, drain); `tests/unit/consumer.test.ts`; `tests/unit/outbox.test.ts` | **PASS (local fakes)** — committed event never lost; missing binding is a controlled `DependencyError`; forced retry on a real account **Not run** |
-| AC-EVT-04 | US-1, FR-EVT-05/10 | partial index `idx_order_events_unpublished` | `drainOutbox` bounded 50; `scheduled()` in `src/index.ts` | `tests/integration/events.test.ts` (pending, empty, scheduled hook); `evidence/tests/lab3-db-assertions.txt`; `evidence/sql/schema.txt` | **PASS (local fake Queue)** — pending published, empty drain sends nothing; deployed `*/5` cron **Not run** (Wrangler does not trigger it in `dev`) |
+| AC-EVT-04 | US-1, FR-EVT-05/10 | partial index `idx_order_events_unpublished` | `drainOutbox` bounded 50; `scheduled()` in `src/index.ts` | `tests/integration/events.test.ts` (pending, empty, scheduled hook); `evidence/tests/lab3-db-assertions.txt`; `evidence/sql/schema.txt` | **PASS (local fake Queue)** - pending published, empty drain sends nothing; deployed `*/5` cron trigger is registered (`evidence/deployments/deploy-history.txt`) but `WRITES_ENABLED=false` makes `scheduled()` a no-op, so observing a real cron drain is **Not run** |
 | AC-EVT-05 | US-3, FR-EVT-09 | `orders.request_key UNIQUE`; event/inbox join | `src/services/status.ts`, `src/routes/orders.ts` `handleOrderStatus` | `tests/integration/status.test.ts`; `evidence/api/lab3-api-check.txt`; `evidence/api/lab3-local-checks.txt` | **PASS** — `200 {"status":"processed"}` with the right key; wrong, missing, unknown and malformed key → byte-identical 404 `ORDER_NOT_FOUND` |
-| AC-SEM-01 | US-4, FR-SEM-01…05 | `books`; vector ID = `String(book.id)` | `src/services/embeddings.ts`, `retrieval.ts`, `src/routes/semantic.ts` | `tests/integration/semantic.test.ts`; `tests/unit/retrieval.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fakes)** — ranked D1 records, stale/malformed ids dropped, threshold 0.5; real Workers AI + Vectorize **Not run** (`503` locally, `evidence/api/lab3-ai-unavailable.txt`) |
-| AC-SEM-02 | US-4, FR-SEM-04/07 | current D1 rows | `hydrateBooks` parameterized `IN`; `src/services/indexing.ts` reindex | `tests/integration/semantic.test.ts` (changed price, stock 0, 503); `tests/unit/retrieval.test.ts` | **PASS (local fakes)** — current D1 price/stock returned without re-indexing; real index verification **Not run** |
-| AC-RAG-01 | US-5, FR-RAG-01…06 | D1 `books` | `src/services/recommendation.ts` `validateRecommendations`, `extractModelOutput`; `src/routes/recommendations.ts` | `tests/integration/rag.test.ts`; `tests/unit/recommendation.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fakes)** — unknown ids removed, duplicates collapsed; real model **Not run** |
-| AC-RAG-02 | US-5, FR-RAG-06/08 | current D1 rows | `recommendBooks` post-validation hydration; `RecommendationPanel.tsx` | `tests/integration/rag.test.ts` (changed price, stock 0); `tests/ui/lab3.test.tsx` | **PASS (local fakes)** — displayed price/stock come from D1, never from the model; real answer cards **Not run** |
-| AC-RAG-03 | US-5, FR-RAG-03/05 | threshold `MIN_SEMANTIC_SCORE=0.5` | `recommendBooks` early return; defensive JSON parse (`extractModelOutput`) | `tests/integration/rag.test.ts`; `tests/unit/recommendation.test.ts` | **PASS (local fakes)** — explicit no-match, `books: []`, generation not called |
-| AC-SEC-01 | US-6, FR-SEC-01 | — | `src/services/rate-limit.ts`; applied before AI routes in `src/index.ts` | `tests/integration/rag.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fake binding)** — 429 `RATE_LIMITED`, no AI call after rejection; real 10/60 burst **Not run** |
+| AC-SEM-01 | US-4, FR-SEM-01…05 | `books`; vector ID = `String(book.id)` | `src/services/embeddings.ts`, `retrieval.ts`, `src/routes/semantic.ts` | `tests/integration/semantic.test.ts`; `tests/unit/retrieval.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fakes)** - ranked D1 records, stale/malformed ids dropped, threshold 0.5; deployed real Workers AI embedding + Vectorize query answered `200 {"books":[]}` (`evidence/deployments/remote-semantic.txt`, `remote-rate-limit-clean.txt`) because the demo index holds no vectors; ranked real-vector results **Not run** (indexing write window not opened) |
+| AC-SEM-02 | US-4, FR-SEM-04/07 | current D1 rows | `hydrateBooks` parameterized `IN`; `src/services/indexing.ts` reindex | `tests/integration/semantic.test.ts` (changed price, stock 0, 503); `tests/unit/retrieval.test.ts` | **PASS (local fakes)** - current D1 price/stock returned without re-indexing; real-index price re-read **Not run** (demo index empty) |
+| AC-RAG-01 | US-5, FR-RAG-01…06 | D1 `books` | `src/services/recommendation.ts` `validateRecommendations`, `extractModelOutput`; `src/routes/recommendations.ts` | `tests/integration/rag.test.ts`; `tests/unit/recommendation.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fakes)** - unknown ids removed, duplicates collapsed; deployed real Workers AI + Vectorize returned the explicit no-match answer (`evidence/deployments/remote-recommendation.txt`); real generation-model answer **Not run** (empty index returns no-match before the model call) |
+| AC-RAG-02 | US-5, FR-RAG-06/08 | current D1 rows | `recommendBooks` post-validation hydration; `RecommendationPanel.tsx` | `tests/integration/rag.test.ts` (changed price, stock 0); `tests/ui/lab3.test.tsx` | **PASS (local fakes)** - displayed price/stock come from D1, never from the model; real answer cards **Not run** (demo index empty, generation path not reached) |
+| AC-RAG-03 | US-5, FR-RAG-03/05 | threshold `MIN_SEMANTIC_SCORE=0.5` | `recommendBooks` early return; defensive JSON parse (`extractModelOutput`) | `tests/integration/rag.test.ts`; `tests/unit/recommendation.test.ts` | **PASS (local fakes)** - explicit no-match, `books: []`, generation not called; observed on the deployed Worker: `200 {"answer":"No relevant verified books found.","books":[]}` (`evidence/deployments/remote-recommendation.txt`) |
+| AC-SEC-01 | US-6, FR-SEC-01 | — | `src/services/rate-limit.ts`; applied before AI routes in `src/index.ts` | `tests/integration/rag.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS (local fake + deployed)** - 429 `RATE_LIMITED`, no AI call after rejection; on the deployed Worker a 12-request burst after 125 s idle gave 11 × `200` then `429` from request 12, rejected in 48–66 ms vs ~425–627 ms for allowed calls (`evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt`) — configured `limit: 10` allowed 11 requests, one more than the documented number |
 | AC-EXT-01 | `specs/004-individual-extension/spec.md` (Approved CHG-002) | `0004_extension.sql` (`courses`, `course_books`) | `src/services/courses.ts`; `src/routes/courses.ts` | `tests/integration/extension.test.ts`; `evidence/api/api-courses.txt`, `api-course-1-books.txt`, `api-course-1-books-all.txt` | **PASS** — course 1 required `[1,2]`, all `[1,2,6]` |
 | AC-EXT-02 | extension spec | M:N composite PK | course-book join | `tests/integration/extension.test.ts`; `scripts/assert-lab3-db.mjs`; `evidence/sql/schema.txt` | **PASS** — book 2 appears in DB301 and CS201; FKs to both tables present |
 | AC-EXT-03 | extension spec | `PRIMARY KEY (course_id, book_id)` | `createCourseLink` post-rollback diagnosis | `tests/integration/extension.test.ts`; `evidence/api/lab3-api-check.txt` | **PASS** — duplicate link → 409 `DUPLICATE_LINK`, no second row |
@@ -83,15 +86,20 @@ Row count: 48 data rows.
 | Idempotency + status + sold out | `curl` against `127.0.0.1:8790` | 200 replay, 409 conflict, 3 × 404, 409 sold out | `evidence/api/lab3-local-checks.txt` |
 | Search evaluation | `npm run eval:search` | LIKE median 9.32 ms (n=30), FTS5 8.88 ms (n=30), vector Not run | `evidence/search/search-eval.txt`, `.json` |
 | Browser journey | local Worker `127.0.0.1:8790` | catalog → FTS search → detail → purchase → pending → processed, sold-out rejection, extension panel | `evidence/browser/*.jpeg`, `network-local.txt`, `lab3-browser-db.txt`, `dev-server-8790.log` |
-| Schema | `wrangler d1 execute --local` | migrations `0001`–`0004` applied, FKs resolved | `evidence/sql/schema.txt` |
+| Schema | `wrangler d1 execute --local` | migrations `0001`-`0004` applied, FKs resolved | `evidence/sql/schema.txt` |
+| Remote provisioning | student terminal, 2026-12-15 | account `f0811a52…`, D1 `1039a2d8…` (APAC), migrations `0001`–`0004`, seeds 27 + 11 changes, Queue, both Vectorize indexes | `evidence/deployments/whoami.txt`, `d1-create.txt`, `d1-migrations-remote.txt`, `d1-seed.txt`, `d1-seed-lab3.txt`, `queue-create-retry.txt`, `vectorize-demo.txt`, `vectorize-dev.txt` |
+| Deploy + history | `npx wrangler deploy`; `wrangler deployments list` | live at `https://online-bookstore-2024077.2024077-f08.workers.dev`, version `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`, trigger `*/5 * * * *`, Queue producer + consumer | `evidence/deployments/deploy-history.txt`, `deploy.txt` (attempt 1), `deploy-attempt1-no-subdomain.txt` |
+| Remote smoke | `curl.exe -s -i` | health `200 {"status":"ok","d1":1}`; books `200` six books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; `/`, `/styles.css`, `/assets/app.js` `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
+| Real semantic + recommendation | deployed `GET /api/books/semantic?q=…`, `POST /api/recommendations` | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}` — real bindings answered, demo index empty | `evidence/deployments/remote-semantic.txt`, `remote-recommendation.txt` |
+| Real rate limit | 12-request burst on the deployed Worker | 11 × `200`, then `429 RATE_LIMITED`; rejection 48–66 ms | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
+| Time Travel | `wrangler d1 time-travel info DB` | bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` | `evidence/deployments/time-travel.txt` |
 
 ## Not run (and why)
 
 | Check | Why |
 |---|---|
-| `wrangler whoami`, `d1 create`, remote migrations, queue/vectorize creation, `deploy`, remote smoke, Time Travel bookmark | Account-level and irreversible actions: they must be executed by the student on their own Cloudflare account |
-| Real Workers AI semantic search, RAG answer cards, real 10/60 rate limit | Require the deployment; locally the endpoints return `503 DEPENDENCY_UNAVAILABLE` (`evidence/api/lab3-ai-unavailable.txt`, `evidence/browser/semantic-503.jpeg`) |
-| Deployed `*/5` cron drain | `wrangler dev` does not trigger scheduled events; needs a real account |
+| Demo-index population and real ranked semantic / RAG answers | The deployment is read-only (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`) and `bookstore-2024077-books-demo` holds no vectors; filling it needs a deliberate write window the student has not opened |
+| Forced remote queue retry (AC-EVT-03) | Needs a write on the deployed Worker; writes are disabled |
+| Deployed `*/5` cron drain observation (AC-EVT-04) | Trigger is registered, but `scheduled()` returns immediately while writes are disabled — nothing to drain |
 | GitHub Actions run | No repository and no push yet |
-| Time Travel bookmark | Requires our own remote D1 |
 | Mobile, slow-network and screen-reader checks | Not executed in this pass |

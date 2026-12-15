@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 11:40:06 GMT
+Content-Type: application/json
+Content-Length: 57
+Connection: keep-alive
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=NKFqQc%2BvxN5rXAJ%2BFzI4R%2Bmeha0l6FUQLMz5SVH6zymsYlC6Dxw7eahvs3mXJXuvx%2FWK%2FWQJuf%2F8V4Eals9cWizoqB%2FSAQFNWVgK%2BO9cCMMtRLzE0jnmWZHVtRhDAmK92lHcuYKVZ51LF91Yhh0z11ojaUuU5vZjXnVTc2Yroi2GTxk7wpS4Q6ZTqzW%2F6GU%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a6a52beb2de0154e-ULN
+alt-svc: h3=":443"; ma=86400
+
+{"answer":"No relevant verified books found.","books":[]}

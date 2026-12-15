@@ -28,3 +28,22 @@ history is not imported.
 - Rule applied: no foreign identifier and no borrowed PASS survives in `wiki/`.
 - Outstanding: none in the wiki itself. Remote facts cannot be ingested before the
   student deploys.
+
+## 2026-12-15 — deployment ingest (read-only deployment live)
+
+- Action: ingest of the student's Cloudflare provisioning and the deployed checks.
+- Sources: `evidence/deployments/` (`whoami.txt`, `d1-create.txt`,
+  `d1-migrations-remote.txt`, `d1-seed*.txt`, `queue-create-retry.txt`,
+  `vectorize-demo.txt`, `vectorize-dev.txt`, `deploy-history.txt`, `deploy.txt`,
+  `smoke-read-only.txt`, `remote-static.txt`, `remote-semantic.txt`,
+  `remote-recommendation.txt`, `remote-rate-limit*.txt`, `time-travel.txt`),
+  `docs/deployment-report.md`.
+- Pages changed: `index.md`, `log.md`, `design-decisions.md` (DD-018, DD-021),
+  `test-results-and-lessons.md`, `search-evaluation.md`.
+- Facts added: live URL `https://online-bookstore-2024077.2024077-f08.workers.dev`,
+  version `9b4183b8…`, remote smoke results, real rate-limit burst (11 × 200 then 429),
+  Time Travel bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`,
+  real semantic/recommendation answers on an empty demo index.
+- Outstanding: real ranked AI answers / CHG-003 generation check / forced remote retry /
+  deployed cron drain (all need a deliberate write window; deployment is read-only),
+  GitHub repository + push + CI, CHG-004 threshold decision.

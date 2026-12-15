@@ -104,9 +104,10 @@
   negative-control query `zzznomatch` returned five books with scores 0.5149–0.5444, and
   a 0.6 threshold would have kept every relevant hit while removing those five.
 - **Why it is still pending here**: our search evaluation measured LIKE and FTS5 only.
-  The vector column is **Not run** because there is no deployment of ours, so there is no
-  measured score distribution to justify a new default. Changing the threshold on borrowed
-  numbers would be exactly the kind of claim this submission avoids.
+  The vector column is **Not run**: the deployment is live read-only
+  (`online-bookstore-2024077.2024077-f08.workers.dev`) and its demo Vectorize index is
+  empty, so there is no measured score distribution to justify a new default. Changing the
+  threshold on borrowed numbers would be exactly the kind of claim this submission avoids.
 - **Proposed change (to evaluate after deployment)**: raise the default
   `MIN_SEMANTIC_SCORE` to `0.6` for the demo deployment (an environment variable, no code
   constant) and record in the spec that the default is index-specific and must be
