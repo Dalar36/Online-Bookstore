@@ -4,12 +4,15 @@ Derived page. Authoritative outputs live in `evidence/setup/`.
 
 ## Repository
 - Absolute path: `C:\Users\zhams\Ayusha\online-bookstore-STUDENT`
-- Remote: `https://github.com/Dalar36/Online-Bookstore`; `main` at `b6a6964`
-  (`6047237`, `87b27f4`, `b6a6964`) at the 13:31:31Z snapshot, 277 tracked files, 0
-  tracked under `evidence/_inherited/`, annotated tag `v1.0.0` still at `87b27f4`.
-- CI: runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`) and
-  `49538942278` (`main` @ `b6a6964`) all `success`
-  (`evidence/deployments/github-ci-current.txt`, earlier `github-ci.txt`).
+- Remote: `https://github.com/Dalar36/Online-Bookstore`; `main` at `12fb457`
+  (`6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457`) at the 2026-12-16T01:23:47Z
+  snapshot, clean working tree at capture, 299 tracked files, 0 tracked under
+  `evidence/_inherited/`, annotated tag `v1.0.0` still at `87b27f4`.
+- CI: runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`),
+  `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`) and
+  `49692033962` (`main` @ `12fb457`) all `success`
+  (`evidence/deployments/github-ci-push-12fb457.txt`, earlier `github-ci-push-0d5e7f8.txt`
+  and `github-ci.txt`).
 
 ## Toolchain (actual, 2026-12-15)
 - Node **v22.23.5**, npm **10.9.9**, Git **2.56.1**

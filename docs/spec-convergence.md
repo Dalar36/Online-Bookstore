@@ -74,7 +74,7 @@ Spot checks against the approved text (not only the matrix):
 
 | ID | Gap | Impact | Owner |
 |---|---|---|---|
-| C-04 | GitHub repository, push and CI | Resolved 2026-12-15: `https://github.com/Dalar36/Online-Bookstore`, `main` at `0d5e7f8484188bd488fbd2f83ef0ef8740bbd02a` at the 14:17:01Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0` @ `87b27f4`), `49538942278` (`main` @ `b6a6964`) and `49559741648` (`main` @ `0d5e7f8`, the write-window evidence + docs push) all `completed`/`success`, tag `v1.0.0` pushed and unchanged; 296 tracked files at the latest snapshot, 0 under `evidence/_inherited/` (`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt`). No PR opened per approved decision; commits on `main` rather than a feature branch | Resolved |
+| C-04 | GitHub repository, push and CI | Resolved 2026-12-16: `https://github.com/Dalar36/Online-Bookstore`, `main` at `12fb4575b22ac024b7bf05d5a25f54634ad3165c` at the 01:23:47Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0` @ `87b27f4`), `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`, write-window evidence + docs push) and `49692033962` (`main` @ `12fb457`, CI-recording docs) all `completed`/`success`, tag `v1.0.0` pushed and unchanged; 299 tracked files at the latest snapshot, 0 under `evidence/_inherited/` (`evidence/deployments/github-ci-push-12fb457.txt`, earlier `github-ci-push-0d5e7f8.txt` and `github-ci-current.txt`). No PR opened per approved decision; commits on `main` rather than a feature branch | Resolved |
 | C-05 | Deployment and remote checks | Resolved 2026-12-15: deliberate write window (version `213cfb54-44ee-4c94-9d9f-e08f15df6599`) populated the demo index (`{"indexed":6}`, 6 vectors) and executed a real order #1 with Queue round-trip (`pending` → `processed`), remote D1 proof and a controlled deployed `*/5` cron drain; student restored read-only (version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`, `WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`) and the restored smoke, real semantic/recommendation answers, remote search evaluation and populated rate-limit burst are recorded in `evidence/deployments/` and `evidence/search/`. **Still Not run**: forced remote queue retry, deployed browser rendering of real AI cards. The limiter allowed 11 requests vs configured 10 (recorded as observed) | Resolved except remaining Not-run items listed in traceability |
 | C-06 | Time Travel bookmark | Captured 2026-12-15: pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`) and final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78` (`evidence/deployments/time-travel-final.txt`); restore not attempted by design | Resolved |
 | C-07 | `wrangler dev --remote` not attempted | Not needed while local `dev` works; the real-account checks belong to the deployment | Student (optional) |
@@ -110,8 +110,8 @@ to the student. The deployed config remains `0.5` (`restore-read-only-deploy.txt
 - **Submission readiness** now depends on student items only: ratify the constitution
   (C-02), confirm the `T408` checkbox and tag decision (T342 `v1.0.0` still points at
   `87b27f4`; the write-window/restored-deployment evidence and docs updates were committed
-  and pushed as `0d5e7f8` and CI run `49559741648` is `completed`/`success`; the snapshot
-  files and docs edits recording that run are uncommitted after the 14:17:01Z capture), and
-  decide CHG-004 (threshold `0.6` or keep `0.5`). Optional/not attempted: `wrangler dev
-  --remote`, mobile/slow-network/screen-reader checks, Time Travel restore, Spec Kit
-  re-init, forced remote retry.
+  and pushed as `0d5e7f8` (CI `49559741648` green) and the CI-recording docs as `12fb457`
+  (CI `49692033962` green); the snapshot files for that run are uncommitted after the
+  2026-12-16T01:23:47Z capture), and decide CHG-004 (threshold `0.6` or keep `0.5`).
+  Optional/not attempted: `wrangler dev --remote`, mobile/slow-network/screen-reader
+  checks, Time Travel restore, Spec Kit re-init, forced remote retry.

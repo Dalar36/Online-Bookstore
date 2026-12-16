@@ -105,3 +105,23 @@ history is not imported.
 - Outstanding: student commit/push and verification of the next CI run; CHG-004 threshold
   decision (0.6 measured to clear `zzznomatch` while keeping relevant Q1–Q5 hits; not
   implemented); C-02 constitution ratification; T408 checkbox confirmation.
+
+## 2026-12-16 — CI re-verification after evidence pushes
+
+- Action: verified the two pushes that carried the write-window evidence/docs and the
+  CI-recording docs, through local git and the public GitHub REST API.
+- Sources: `evidence/deployments/github-ci-push-0d5e7f8.txt`,
+  `github-ci-push-12fb457.txt`, `github-ci-runs-12fb457.json`,
+  `github-ci-run-49692033962.json`, `github-ci-jobs-49692033962.json`.
+- Pages changed: `index.md`, `log.md`, `test-results-and-lessons.md`,
+  `sources/lab0-setup.md`.
+- Facts added: `main` at `0d5e7f8` (write-window evidence + docs, 296 tracked files, clean)
+  with CI run `49559741648` `completed`/`success`; then `main` at `12fb457`
+  (CI-recording docs, 299 tracked files, clean at the 2026-12-16T01:23:47Z capture) with
+  CI run `49692033962` `completed`/`success` (created 01:21:41Z, updated 01:22:54Z; every
+  `verify` step success). Tag `v1.0.0` still points at `87b27f4`.
+- Notes: the snapshot files for run `49692033962` were written after the capture and are
+  uncommitted; a final docs commit would itself trigger one more CI run. No product code
+  changed, so no local suite was re-run.
+- Outstanding: commit/push the snapshot files and (optionally) verify the resulting final
+  run in chat; CHG-004, C-02 and T408 decisions remain with the student.

@@ -80,5 +80,8 @@ and remaining unexecuted parts are still labelled **Not run** (forced remote que
 AC-EVT-03, deployed browser rendering of real AI cards, out-of-domain recommendation on
 the populated index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y).
 Draft CHG-004 (threshold 0.6 from measured scores) remains pending and unimplemented.
-The L-01…L-10 findings and the first two sections describe the earlier rewrites, not the
-current wiki state.
+A short fourth pass on 2026-12-16 re-checked the wiki after the CI-recording pushes:
+`main` at `12fb457`, five green CI runs (`49534519859`, `49534878053`, `49538942278`,
+`49559741648`, `49692033962`), tag `v1.0.0` still at `87b27f4`, 299 tracked files and zero
+foreign identifiers. The L-01…L-10 findings and the first two sections describe the
+earlier rewrites, not the current wiki state.

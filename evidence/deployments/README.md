@@ -84,6 +84,13 @@ write-window deploy was active and after the student's restore deploy.
 | `github-ci-current.txt` | local git + public GitHub REST API, captured 2026-12-15T13:31:31Z | `main` at `b6a696440f09ee44331247c70c276d61c3665c7c` (commits `6047237`, `87b27f4`, `b6a6964`), 277 tracked files / 0 under `evidence/_inherited/`, CI runs `49534519859`, `49534878053` and `49538942278` (`main` @ `b6a6964`) all `completed`/`success` with every `verify` step success, tag `v1.0.0` object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4`; working tree carried the uncommitted write-window evidence/docs at capture |
 | `github-ci-runs-current.json` | GET `.../actions/runs?per_page=10` at 13:31:31Z | raw API response including run `49538942278` |
 | `github-ci-jobs-49538942278.json` | GET `.../actions/runs/49538942278/jobs` | raw API response with per-step conclusions for that run's `verify` job |
+| `github-ci-push-0d5e7f8.txt` | local git + public GitHub REST API, captured 2026-12-15T14:17:01Z | `main` at `0d5e7f8` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs), clean working tree at capture, 296 tracked files / 0 under `evidence/_inherited/`, CI run `49559741648` (`main` @ `0d5e7f8`) `completed`/`success`, tag `v1.0.0` still at `87b27f4` |
+| `github-ci-runs-after-push.json` | GET `.../actions/runs?per_page=10` at 14:17:01Z | raw API response including run `49559741648` |
+| `github-ci-jobs-49559741648.json` | GET `.../actions/runs/49559741648/jobs` | raw API response with per-step conclusions for that run's `verify` job |
+| `github-ci-push-12fb457.txt` | local git + public GitHub REST API, captured 2026-12-16T01:23:47Z | `main` at `12fb4575b22ac024b7bf05d5a25f54634ad3165c` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457` = CI-recording docs), clean working tree at capture, 299 tracked files / 0 under `evidence/_inherited/`, CI run `49692033962` (`main` @ `12fb457`) `completed`/`success`, tag `v1.0.0` still at `87b27f4`; snapshot files written after capture are uncommitted |
+| `github-ci-runs-12fb457.json` | GET `.../actions/runs?per_page=10` at 01:23:47Z | raw API response including runs `49692033962`, `49559741648`, `49538942278`, `49534878053`, `49534519859` |
+| `github-ci-run-49692033962.json` | GET `.../actions/runs/49692033962` at 01:23:47Z | raw API response for the CI-recording docs push run (`completed`/`success`) |
+| `github-ci-jobs-49692033962.json` | GET `.../actions/runs/49692033962/jobs` | raw API response with per-step conclusions for that run's `verify` job |
 
 The GitHub/CI files were captured by the agent from local git and the public,
 unauthenticated GitHub REST API; the student performed the init/commit/push/tag commands.
