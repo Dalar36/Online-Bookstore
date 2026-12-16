@@ -150,7 +150,7 @@ history is not imported.
   into specs, docs, wiki and evidence index.
 - Decisions: CHG-004 accepted (`MIN_SEMANTIC_SCORE=0.6`); constitution `C-02` ratified by
   Zhamsaranov Aldar (2024077); `T408` closed with a local browser pass; tag `v1.0.0` kept
-  at `87b27f4` (optional `core-b` not created).
+  at `87b27f4`; the optional `core-b` tag was added later on `d4a09d0`.
 - Code/config: `wrangler.jsonc` and `src/services/retrieval.ts` default `0.6`;
   `tests/unit/retrieval.test.ts` boundary cases 0.55/0.59 dropped and 0.6/0.657 kept,
   invalid env → 0.6; `tests/integration/semantic.test.ts`, `tests/helpers/lab3.ts`,
@@ -175,4 +175,5 @@ history is not imported.
   `failures: []`, `RESULT: PASS`, Q6 empty on 5/5 trials)
   (`evidence/deployments/redeploy-06-*`, `evidence/search/search-eval-06.*`).
 - Outstanding: forced remote retry and deployed browser AI-card rendering remain
-  **Not run**; optional `core-b` tag not created.
+  **Not run**; `core-b` tags `d4a09d0` (tag-push CI run `49711399483` green, recorded in
+  chat).

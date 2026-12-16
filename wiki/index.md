@@ -66,6 +66,6 @@ change the spec to make the wiki right.
   mobile/slow-network/screen-reader checks, Spec Kit re-init.
 - Decisions taken 2026-12-16: CHG-004 approved (`0.6`), constitution `C-02` ratified,
   `T408` closed. CI run `49701325441` on `85506c9` is `success`; the redeploy re-check at
-  `0.6` is recorded (§ deployment above). Optional: add a
-  `core-b` tag on the final commit; `v1.0.0` stays at `87b27f4`.
+  `0.6` is recorded (§ deployment above). `core-b` tags `d4a09d0` (tag-push CI run
+  `49711399483` green); `v1.0.0` stays at `87b27f4`.
 - Student: Zhamsaranov Aldar, ID `2024077`, GitHub `https://github.com/Dalar36/Online-Bookstore`.

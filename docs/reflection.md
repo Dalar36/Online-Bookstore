@@ -226,8 +226,8 @@ points at a repo path, an AC and an actual result.
   policy is Wrangler's default. Cron drains at most 50 events per tick by design; the
   deployed cron observation used a controlled `published_at = NULL` reset on an
   already-processed event, not a natural crash.
-- **Next steps.** `main` is at `85506c9` with eight green CI runs; the `0.6` default is
-  live on version `ecbc87c3…`, and the remote Q6/recommendation/search re-check is
-  recorded. Remaining decisions: whether to add a `core-b` tag on this documentation
-  update commit, and keep `v1.0.0` at `87b27f4` unless the course requires otherwise. A
-  forced remote retry and a deployed browser AI-card capture remain optional/Not run.
+- **Next steps.** `v1.0.0` stays at `87b27f4` and `core-b` tags the documentation commit
+  `d4a09d0`; ten CI runs are green (eight on `main`, one on each of the two tags). The
+  `0.6` default is live on version `ecbc87c3…`, and the remote
+  Q6/recommendation/search re-check is recorded. A forced remote retry and a deployed
+  browser AI-card capture remain optional/**Not run**.
