@@ -5,30 +5,30 @@
 
 [1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mC:/Users/zhams/Ayusha/online-bookstore-STUDENT[39m
 
+[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
+[22m[39mInvalid order event message
+
+[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
+[22m[39mInvalid order event message
+
+[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
+[22m[39mInvalid order event message
+
  [32m✓[39m [30m[42m unit [49m[39m tests/unit/http.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
-[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
-[22m[39mInvalid order event message
-
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/search.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
-[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
-[22m[39mInvalid order event message
-
-[90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges a malformed message without touching D1
-[22m[39mInvalid order event message
-
 [90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2macknowledges an unknown event ID
 [22m[39mUnknown order event message [33m101[39m
 
 [90mstderr[2m | tests/unit/consumer.test.ts[2m > [22m[2mqueue consumer decisions[2m > [22m[2mretries when the batch fails and no inbox row exists
 [22m[39mOrder event processing failed [33m101[39m simulated batch failure
 
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/consumer.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/outbox.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/retrieval.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
- [32m✓[39m [30m[42m unit [49m[39m tests/unit/recommendation.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/consumer.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/search.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/outbox.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/retrieval.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/recommendation.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
-[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
-[2m   Start at [22m 15:12:45
-[2m   Duration [22m 870ms[2m (transform 293ms, setup 0ms, collect 706ms, tests 65ms, environment 2ms, prepare 1.37s)[22m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 10:05:15
+[2m   Duration [22m 909ms[2m (transform 491ms, setup 0ms, collect 799ms, tests 53ms, environment 2ms, prepare 1.40s)[22m
 

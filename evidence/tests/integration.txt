@@ -9,7 +9,7 @@
 
   public\assets\app.js  202.9kb
 
-Done in 70ms
+Done in 54ms
 
  ⛅️ wrangler 4.50.0 (update available 4.173.1)
 ──────────────────────────────────────────────
@@ -103,7 +103,7 @@ Use --remote if you want to access the remote instance.
     "results": [],
     "success": true,
     "meta": {
-      "duration": 2
+      "duration": 0
     }
   },
   {
@@ -118,32 +118,6 @@ Use --remote if you want to access the remote instance.
     "success": true,
     "meta": {
       "duration": 0
-    }
-  }
-]
-
- ⛅️ wrangler 4.50.0 (update available 4.173.1)
-──────────────────────────────────────────────
-Resource location: local 
-
-Use --remote if you want to access the remote instance.
-
-🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state\v3\d1:
-🌀 To execute on your remote database, add a --remote flag to your wrangler command.
-🚣 2 commands executed successfully.
-[
-  {
-    "results": [],
-    "success": true,
-    "meta": {
-      "duration": 2
-    }
-  },
-  {
-    "results": [],
-    "success": true,
-    "meta": {
-      "duration": 1
     }
   }
 ]
@@ -195,7 +169,7 @@ Use --remote if you want to access the remote instance.
     "results": [],
     "success": true,
     "meta": {
-      "duration": 1
+      "duration": 0
     }
   }
 ]
@@ -215,6 +189,32 @@ Use --remote if you want to access the remote instance.
     "success": true,
     "meta": {
       "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.173.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state\v3\d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
     }
   },
   {
@@ -236,51 +236,51 @@ env.ASSETS                               Assets                    local
 env.WRITES_ENABLED ("false")             Environment Variable      local
 
 ⎔ Starting local server...
-[wrangler:info] Ready on http://127.0.0.1:57596
-[wrangler:info] GET /api/health 200 OK (212ms)
+[wrangler:info] Ready on http://127.0.0.1:53851
+[wrangler:info] GET /api/health 200 OK (674ms)
 
 [1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mC:/Users/zhams/Ayusha/online-bookstore-STUDENT[39m
 
-[wrangler:info] GET /api/books/search 200 OK (51ms)
+[wrangler:info] GET /api/books/search 200 OK (48ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
 [wrangler:info] GET /api/books/search 200 OK (7ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (11ms)
-[wrangler:info] GET /api/books/search 200 OK (11ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (5ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (5ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (5ms)
-[wrangler:info] GET /api/books/search 200 OK (9ms)
-[wrangler:info] GET /api/books/search 200 OK (10ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (7ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
 [wrangler:info] GET /api/books/search 200 OK (7ms)
-[wrangler:info] GET /api/books/search 200 OK (7ms)
-[wrangler:info] GET /api/categories 200 OK (11ms)
-[wrangler:info] GET /api/books 200 OK (10ms)
-[wrangler:info] GET /api/books/1 200 OK (8ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (5ms)
+[wrangler:info] GET /api/books/search 200 OK (5ms)
+[wrangler:info] GET /api/categories 200 OK (6ms)
+[wrangler:info] GET /api/books 200 OK (6ms)
+[wrangler:info] GET /api/books/1 200 OK (6ms)
 [wrangler:info] GET /api/books/99999 404 Not Found (6ms)
-[wrangler:info] GET /api/books/abc 400 Bad Request (3ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
- [32m✓[39m tests/integration/catalog.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 361[2mms[22m[39m
-[wrangler:info] POST /api/orders 403 Forbidden (5ms)
-[wrangler:info] POST /api/orders 403 Forbidden (2ms)
-[wrangler:info] GET /api/books/140 200 OK (6ms)
-[wrangler:info] GET /api/books/search 200 OK (9ms)
- [32m✓[39m tests/integration/write-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 84[2mms[22m[39m
-[wrangler:info] GET /api/health 200 OK (9ms)
-[wrangler:info] GET / 200 OK (18ms)
-[wrangler:info] GET /assets/app.js 200 OK (8ms)
-[wrangler:info] GET /api/does-not-exist 404 Not Found (8ms)
+[wrangler:info] GET /api/books/abc 400 Bad Request (2ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+ [32m✓[39m tests/integration/catalog.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+[wrangler:info] GET /api/health 200 OK (5ms)
+[wrangler:info] GET / 200 OK (33ms)
+[wrangler:info] GET /assets/app.js 200 OK (5ms)
+[wrangler:info] GET /api/does-not-exist 404 Not Found (6ms)
 [wrangler:info] POST /api/orders 403 Forbidden (6ms)
- [32m✓[39m tests/integration/starter.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m tests/integration/starter.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+[wrangler:info] POST /api/orders 403 Forbidden (3ms)
+[wrangler:info] POST /api/orders 403 Forbidden (3ms)
+[wrangler:info] GET /api/books/140 200 OK (45ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+ [32m✓[39m tests/integration/write-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 120[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
 [2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
-[2m   Start at [22m 15:15:04
-[2m   Duration [22m 1.97s[2m (transform 105ms, setup 0ms, collect 167ms, tests 600ms, environment 1ms, prepare 462ms)[22m
+[2m   Start at [22m 10:06:27
+[2m   Duration [22m 1.81s[2m (transform 88ms, setup 0ms, collect 137ms, tests 522ms, environment 1ms, prepare 456ms)[22m
 
 == Phase B: WRITES_ENABLED=true ==
 
@@ -293,377 +293,377 @@ env.ASSETS                               Assets                    local
 env.WRITES_ENABLED ("true")              Environment Variable      local
 
 ⎔ Starting local server...
-[wrangler:info] Ready on http://127.0.0.1:57654
-[wrangler:info] GET /api/health 200 OK (548ms)
+[wrangler:info] Ready on http://127.0.0.1:53912
+[wrangler:info] GET /api/health 200 OK (692ms)
 
 [1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mC:/Users/zhams/Ayusha/online-bookstore-STUDENT[39m
 
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 1 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (41ms)
-[wrangler:info] GET /api/books/140 200 OK (9ms)
+[wrangler:info] POST /api/orders 201 Created (40ms)
+[wrangler:info] POST /api/orders 409 Conflict (97ms)
+[wrangler:info] GET /api/books/150 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/150 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 2 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 200 OK (8ms)
-[wrangler:info] GET /api/books/140 200 OK (10ms)
-[wrangler:info] POST /api/orders 201 Created (21ms)
-[wrangler:info] GET /api/books/147 200 OK (10ms)
-[wrangler:info] GET /api/books/147 200 OK (10ms)
+[wrangler:info] POST /api/orders 201 Created (14ms)
+[wrangler:info] POST /api/orders 409 Conflict (25ms)
+[wrangler:info] GET /api/books/151 200 OK (7ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/151 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 3 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (20ms)
-[wrangler:info] POST /api/orders 409 Conflict (11ms)
-[wrangler:info] POST /api/orders 404 Not Found (84ms)
-[wrangler:info] GET /api/books/144 200 OK (11ms)
-[wrangler:info] POST /api/orders 404 Not Found (20ms)
-[wrangler:info] POST /api/orders 409 Conflict (26ms)
-[wrangler:info] GET /api/books/143 200 OK (10ms)
-[wrangler:info] POST /api/orders 409 Conflict (28ms)
-[wrangler:info] GET /api/books/142 200 OK (7ms)
-[wrangler:info] POST /api/orders 400 Bad Request (6ms)
-[wrangler:info] POST /api/orders 400 Bad Request (9ms)
-[wrangler:info] POST /api/orders 400 Bad Request (6ms)
-[wrangler:info] POST /api/orders 400 Bad Request (5ms)
-[wrangler:info] POST /api/orders 400 Bad Request (4ms)
-[wrangler:info] POST /api/orders 400 Bad Request (6ms)
-[wrangler:info] POST /api/orders 400 Bad Request (5ms)
-[wrangler:info] POST /api/orders 400 Bad Request (5ms)
-[wrangler:info] POST /api/orders 400 Bad Request (5ms)
-[wrangler:info] POST /api/orders 400 Bad Request (7ms)
- [32m✓[39m tests/integration/orders.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 586[2mms[22m[39m
-[wrangler:info] GET /api/books/search 200 OK (11ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (10ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (8ms)
-[wrangler:info] GET /api/books/search 200 OK (4ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (5ms)
-[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 201 Created (14ms)
+[wrangler:info] POST /api/orders 409 Conflict (24ms)
+[wrangler:info] GET /api/books/152 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/152 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 4 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (22ms)
-[wrangler:info] GET /api/books/search 200 OK (13ms)
- [32m✓[39m tests/integration/search-fts.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+[wrangler:info] POST /api/orders 201 Created (12ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/153 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/153 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 5 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (55ms)
-[wrangler:info] POST /api/orders 409 Conflict (67ms)
-[wrangler:info] GET /api/books/150 200 OK (9ms)
-[wrangler:info] POST /api/orders 200 OK (8ms)
-[wrangler:info] GET /api/books/150 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (14ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/154 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/154 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 6 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/151 200 OK (8ms)
-[wrangler:info] POST /api/orders 200 OK (10ms)
-[wrangler:info] GET /api/books/151 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (14ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/155 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/155 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 7 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/152 200 OK (7ms)
-[wrangler:info] POST /api/orders 200 OK (7ms)
-[wrangler:info] GET /api/books/152 200 OK (9ms)
+[wrangler:info] POST /api/orders 201 Created (16ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/156 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/156 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 8 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (21ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/153 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (7ms)
-[wrangler:info] GET /api/books/153 200 OK (12ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/157 200 OK (8ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/157 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 9 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (16ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/154 200 OK (9ms)
-[wrangler:info] POST /api/orders 200 OK (8ms)
-[wrangler:info] GET /api/books/154 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (12ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/158 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/158 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 10 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (25ms)
-[wrangler:info] POST /api/orders 409 Conflict (41ms)
-[wrangler:info] GET /api/books/155 200 OK (11ms)
-[wrangler:info] POST /api/orders 200 OK (9ms)
-[wrangler:info] GET /api/books/155 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/159 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/159 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 11 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (18ms)
-[wrangler:info] POST /api/orders 409 Conflict (32ms)
-[wrangler:info] GET /api/books/156 200 OK (10ms)
-[wrangler:info] POST /api/orders 200 OK (7ms)
-[wrangler:info] GET /api/books/156 200 OK (5ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/160 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/160 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 12 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (21ms)
-[wrangler:info] POST /api/orders 409 Conflict (35ms)
-[wrangler:info] GET /api/books/157 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (16ms)
+[wrangler:info] POST /api/orders 409 Conflict (25ms)
+[wrangler:info] GET /api/books/161 200 OK (5ms)
 [wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/157 200 OK (8ms)
+[wrangler:info] GET /api/books/161 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 13 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (15ms)
-[wrangler:info] POST /api/orders 409 Conflict (25ms)
-[wrangler:info] GET /api/books/158 200 OK (5ms)
-[wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/158 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/162 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/162 200 OK (7ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 14 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (18ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/159 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/159 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (15ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/163 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (7ms)
+[wrangler:info] GET /api/books/163 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 15 Order queue is unavailable.[0m
 
 
 [wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (28ms)
-[wrangler:info] GET /api/books/160 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (10ms)
-[wrangler:info] GET /api/books/160 200 OK (6ms)
+[wrangler:info] POST /api/orders 409 Conflict (27ms)
+[wrangler:info] GET /api/books/164 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (7ms)
+[wrangler:info] GET /api/books/164 200 OK (6ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 16 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/161 200 OK (15ms)
-[wrangler:info] POST /api/orders 200 OK (5ms)
-[wrangler:info] GET /api/books/161 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/165 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/165 200 OK (10ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 17 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (22ms)
-[wrangler:info] POST /api/orders 409 Conflict (32ms)
-[wrangler:info] GET /api/books/162 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (9ms)
-[wrangler:info] GET /api/books/162 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/166 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/166 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 18 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (18ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/163 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/163 200 OK (6ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (22ms)
+[wrangler:info] GET /api/books/167 200 OK (5ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/167 200 OK (7ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 19 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (30ms)
-[wrangler:info] GET /api/books/164 200 OK (8ms)
-[wrangler:info] POST /api/orders 200 OK (8ms)
-[wrangler:info] GET /api/books/164 200 OK (7ms)
+[wrangler:info] POST /api/orders 201 Created (12ms)
+[wrangler:info] POST /api/orders 409 Conflict (21ms)
+[wrangler:info] GET /api/books/168 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/168 200 OK (7ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 20 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (22ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/165 200 OK (7ms)
-[wrangler:info] POST /api/orders 200 OK (8ms)
-[wrangler:info] GET /api/books/165 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] POST /api/orders 409 Conflict (23ms)
+[wrangler:info] GET /api/books/169 200 OK (6ms)
+[wrangler:info] POST /api/orders 200 OK (6ms)
+[wrangler:info] GET /api/books/169 200 OK (5ms)
+ [32m✓[39m tests/concurrency/purchase-concurrency.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1172[2mms[22m[39m
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 21 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (20ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/166 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (7ms)
-[wrangler:info] GET /api/books/166 200 OK (5ms)
+[wrangler:info] POST /api/orders 201 Created (53ms)
+[wrangler:info] GET /api/books/140 200 OK (7ms)
+[wrangler:info] POST /api/orders 200 OK (5ms)
+[wrangler:info] GET /api/books/140 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 22 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (28ms)
-[wrangler:info] GET /api/books/167 200 OK (9ms)
-[wrangler:info] POST /api/orders 200 OK (9ms)
-[wrangler:info] GET /api/books/167 200 OK (9ms)
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] GET /api/books/147 200 OK (5ms)
+[wrangler:info] POST /api/orders 409 Conflict (5ms)
+[wrangler:info] GET /api/books/147 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 23 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (18ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/168 200 OK (6ms)
-[wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/168 200 OK (8ms)
+[wrangler:info] POST /api/orders 201 Created (14ms)
+[wrangler:info] POST /api/orders 404 Not Found (16ms)
+[wrangler:info] GET /api/books/144 200 OK (6ms)
+[wrangler:info] POST /api/orders 404 Not Found (12ms)
+[wrangler:info] POST /api/orders 409 Conflict (13ms)
+[wrangler:info] GET /api/books/143 200 OK (7ms)
+[wrangler:info] POST /api/orders 409 Conflict (13ms)
+[wrangler:info] GET /api/books/142 200 OK (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (2ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (7ms)
+ [32m✓[39m tests/integration/orders.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 349[2mms[22m[39m
+[wrangler:info] GET /api/books/search 200 OK (51ms)
+[wrangler:info] GET /api/books/search 200 OK (5ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (6ms)
+[wrangler:info] GET /api/books/search 200 OK (5ms)
+[wrangler:info] GET /api/books/search 200 OK (2ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 24 Order queue is unavailable.[0m
 
 
-[wrangler:info] POST /api/orders 201 Created (17ms)
-[wrangler:info] POST /api/orders 409 Conflict (31ms)
-[wrangler:info] GET /api/books/169 200 OK (8ms)
-[wrangler:info] POST /api/orders 200 OK (6ms)
-[wrangler:info] GET /api/books/169 200 OK (8ms)
- [32m✓[39m tests/concurrency/purchase-concurrency.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 1489[2mms[22m[39m
+[wrangler:info] POST /api/orders 201 Created (13ms)
+[wrangler:info] GET /api/books/search 200 OK (5ms)
+ [32m✓[39m tests/integration/search-fts.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 194[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
 [2m      Tests [22m [1m[32m45 passed[39m[22m[90m (45)[39m
-[2m   Start at [22m 15:15:10
-[2m   Duration [22m 4.22s[2m (transform 146ms, setup 0ms, collect 247ms, tests 2.29s, environment 1ms, prepare 715ms)[22m
+[2m   Start at [22m 10:06:32
+[2m   Duration [22m 3.05s[2m (transform 93ms, setup 0ms, collect 173ms, tests 1.72s, environment 1ms, prepare 458ms)[22m
 
 == D1 assertions after the Lab 1/2 Workers stopped ==
 == Records: 82 ==
 PASS one item and one outbox event per order: {"orders":24,"items":24,"events":24}
 PASS committed keys equal stored orders: 24
-PASS order orders-success-3fdcf8e6-39ef-49b3-b683-9a360268e580 book/qty: {"bookId":140,"qty":2}
-PASS order orders-success-3fdcf8e6-39ef-49b3-b683-9a360268e580 outbox: 1
-PASS order orders-success-3fdcf8e6-39ef-49b3-b683-9a360268e580 id: 1
-PASS order orders-conflict-f7f614e3-bb44-42bf-a2ef-0d6940f2dd1e book/qty: {"bookId":147,"qty":1}
-PASS order orders-conflict-f7f614e3-bb44-42bf-a2ef-0d6940f2dd1e outbox: 1
-PASS order orders-conflict-f7f614e3-bb44-42bf-a2ef-0d6940f2dd1e id: 2
-PASS order orders-price-a93e60fe-a271-4061-8829-317acbbee9fb book/qty: {"bookId":141,"qty":1}
-PASS order orders-price-a93e60fe-a271-4061-8829-317acbbee9fb outbox: 1
-PASS order orders-price-a93e60fe-a271-4061-8829-317acbbee9fb id: 3
-PASS order fts-stock-deaab093-513d-4e23-9219-ba4671d08175 book/qty: {"bookId":1,"qty":1}
-PASS order fts-stock-deaab093-513d-4e23-9219-ba4671d08175 outbox: 1
-PASS order fts-stock-deaab093-513d-4e23-9219-ba4671d08175 id: 4
-PASS order concurrency-0-a-f2802d25-a89f-49d1-8ed0-c0aab8e5b8ca book/qty: {"bookId":150,"qty":1}
-PASS order concurrency-0-a-f2802d25-a89f-49d1-8ed0-c0aab8e5b8ca outbox: 1
-PASS order concurrency-0-a-f2802d25-a89f-49d1-8ed0-c0aab8e5b8ca id: 5
-PASS order concurrency-1-a-3c85c2af-5169-4a4b-abf1-7f64e2b36b03 book/qty: {"bookId":151,"qty":1}
-PASS order concurrency-1-a-3c85c2af-5169-4a4b-abf1-7f64e2b36b03 outbox: 1
-PASS order concurrency-1-a-3c85c2af-5169-4a4b-abf1-7f64e2b36b03 id: 6
-PASS order concurrency-2-a-2672b9b1-f87e-4aee-8fc4-5cbdf7a572f9 book/qty: {"bookId":152,"qty":1}
-PASS order concurrency-2-a-2672b9b1-f87e-4aee-8fc4-5cbdf7a572f9 outbox: 1
-PASS order concurrency-2-a-2672b9b1-f87e-4aee-8fc4-5cbdf7a572f9 id: 7
-PASS order concurrency-3-a-caa5837c-b597-4f14-9467-c1e274bd8e99 book/qty: {"bookId":153,"qty":1}
-PASS order concurrency-3-a-caa5837c-b597-4f14-9467-c1e274bd8e99 outbox: 1
-PASS order concurrency-3-a-caa5837c-b597-4f14-9467-c1e274bd8e99 id: 8
-PASS order concurrency-4-a-894b97e7-8f7c-464f-9a7c-7626ebd603a6 book/qty: {"bookId":154,"qty":1}
-PASS order concurrency-4-a-894b97e7-8f7c-464f-9a7c-7626ebd603a6 outbox: 1
-PASS order concurrency-4-a-894b97e7-8f7c-464f-9a7c-7626ebd603a6 id: 9
-PASS order concurrency-5-a-c96db22c-1fca-4106-a51f-a4e15eb788ea book/qty: {"bookId":155,"qty":1}
-PASS order concurrency-5-a-c96db22c-1fca-4106-a51f-a4e15eb788ea outbox: 1
-PASS order concurrency-5-a-c96db22c-1fca-4106-a51f-a4e15eb788ea id: 10
-PASS order concurrency-6-a-e2a93cff-d9db-47c8-b197-59dddfe7fffd book/qty: {"bookId":156,"qty":1}
-PASS order concurrency-6-a-e2a93cff-d9db-47c8-b197-59dddfe7fffd outbox: 1
-PASS order concurrency-6-a-e2a93cff-d9db-47c8-b197-59dddfe7fffd id: 11
-PASS order concurrency-7-a-0dcd066b-7671-4bab-8dc2-dccbcfe803c4 book/qty: {"bookId":157,"qty":1}
-PASS order concurrency-7-a-0dcd066b-7671-4bab-8dc2-dccbcfe803c4 outbox: 1
-PASS order concurrency-7-a-0dcd066b-7671-4bab-8dc2-dccbcfe803c4 id: 12
-PASS order concurrency-8-a-b899413a-3888-4922-92a0-df77b9a3d77e book/qty: {"bookId":158,"qty":1}
-PASS order concurrency-8-a-b899413a-3888-4922-92a0-df77b9a3d77e outbox: 1
-PASS order concurrency-8-a-b899413a-3888-4922-92a0-df77b9a3d77e id: 13
-PASS order concurrency-9-a-1a1bad2d-c65f-43ca-8d0a-8e8a1a58fc0a book/qty: {"bookId":159,"qty":1}
-PASS order concurrency-9-a-1a1bad2d-c65f-43ca-8d0a-8e8a1a58fc0a outbox: 1
-PASS order concurrency-9-a-1a1bad2d-c65f-43ca-8d0a-8e8a1a58fc0a id: 14
-PASS order concurrency-10-a-c0be2521-6d7c-430c-aca1-a969561f950a book/qty: {"bookId":160,"qty":1}
-PASS order concurrency-10-a-c0be2521-6d7c-430c-aca1-a969561f950a outbox: 1
-PASS order concurrency-10-a-c0be2521-6d7c-430c-aca1-a969561f950a id: 15
-PASS order concurrency-11-a-dd29e609-718a-4047-9c77-3cd452935690 book/qty: {"bookId":161,"qty":1}
-PASS order concurrency-11-a-dd29e609-718a-4047-9c77-3cd452935690 outbox: 1
-PASS order concurrency-11-a-dd29e609-718a-4047-9c77-3cd452935690 id: 16
-PASS order concurrency-12-a-4bf32764-a126-4d5b-8094-fc54c4905e6c book/qty: {"bookId":162,"qty":1}
-PASS order concurrency-12-a-4bf32764-a126-4d5b-8094-fc54c4905e6c outbox: 1
-PASS order concurrency-12-a-4bf32764-a126-4d5b-8094-fc54c4905e6c id: 17
-PASS order concurrency-13-a-6ef7de8b-7b2e-4f67-9de8-178fc7a7b106 book/qty: {"bookId":163,"qty":1}
-PASS order concurrency-13-a-6ef7de8b-7b2e-4f67-9de8-178fc7a7b106 outbox: 1
-PASS order concurrency-13-a-6ef7de8b-7b2e-4f67-9de8-178fc7a7b106 id: 18
-PASS order concurrency-14-a-2eb4440f-5d20-4b45-93f4-582fccb0fe09 book/qty: {"bookId":164,"qty":1}
-PASS order concurrency-14-a-2eb4440f-5d20-4b45-93f4-582fccb0fe09 outbox: 1
-PASS order concurrency-14-a-2eb4440f-5d20-4b45-93f4-582fccb0fe09 id: 19
-PASS order concurrency-15-a-b3474fa7-e520-4402-b858-b69ca0f9511a book/qty: {"bookId":165,"qty":1}
-PASS order concurrency-15-a-b3474fa7-e520-4402-b858-b69ca0f9511a outbox: 1
-PASS order concurrency-15-a-b3474fa7-e520-4402-b858-b69ca0f9511a id: 20
-PASS order concurrency-16-a-e40f0a1d-b396-43f3-93b6-d9079119a434 book/qty: {"bookId":166,"qty":1}
-PASS order concurrency-16-a-e40f0a1d-b396-43f3-93b6-d9079119a434 outbox: 1
-PASS order concurrency-16-a-e40f0a1d-b396-43f3-93b6-d9079119a434 id: 21
-PASS order concurrency-17-a-247b8b9e-a4f4-4ca6-b71c-df7bab901a61 book/qty: {"bookId":167,"qty":1}
-PASS order concurrency-17-a-247b8b9e-a4f4-4ca6-b71c-df7bab901a61 outbox: 1
-PASS order concurrency-17-a-247b8b9e-a4f4-4ca6-b71c-df7bab901a61 id: 22
-PASS order concurrency-18-a-28237038-2905-4484-8884-92d4c9cd9e46 book/qty: {"bookId":168,"qty":1}
-PASS order concurrency-18-a-28237038-2905-4484-8884-92d4c9cd9e46 outbox: 1
-PASS order concurrency-18-a-28237038-2905-4484-8884-92d4c9cd9e46 id: 23
-PASS order concurrency-19-a-196fd215-9196-4e86-b444-0b85de1ade71 book/qty: {"bookId":169,"qty":1}
-PASS order concurrency-19-a-196fd215-9196-4e86-b444-0b85de1ade71 outbox: 1
-PASS order concurrency-19-a-196fd215-9196-4e86-b444-0b85de1ade71 id: 24
-PASS rejected guard-valid-eee8f2c8-1eb9-49e7-aa8a-bf86b45dcdfc has no order: false
-INFO guard-valid-eee8f2c8-1eb9-49e7-aa8a-bf86b45dcdfc: 403 WRITES_DISABLED
-PASS rejected guard-invalid-5c98db3c-4c82-4b37-8dff-638ba178f9ad has no order: false
-INFO guard-invalid-5c98db3c-4c82-4b37-8dff-638ba178f9ad: 403 WRITES_DISABLED
-PASS rejected orders-customer-63b9e367-df93-4295-abba-b97a7ba83ee2 has no order: false
-INFO orders-customer-63b9e367-df93-4295-abba-b97a7ba83ee2: 404 CUSTOMER_NOT_FOUND
-PASS rejected orders-book-9e2fd747-86b0-43b4-bac7-4a86b0421e5d has no order: false
-INFO orders-book-9e2fd747-86b0-43b4-bac7-4a86b0421e5d: 404 BOOK_NOT_FOUND
-PASS rejected orders-insufficient-1afb6452-e954-4b8b-bf37-f429f89d5d1f has no order: false
-INFO orders-insufficient-1afb6452-e954-4b8b-bf37-f429f89d5d1f: 409 INSUFFICIENT_STOCK
-PASS rejected orders-soldout-7977dfd1-f864-430a-8b18-525454c570e1 has no order: false
-INFO orders-soldout-7977dfd1-f864-430a-8b18-525454c570e1: 409 INSUFFICIENT_STOCK
-PASS rejected orders-qty0-bc6e7d09-293e-4ed7-8bdf-15b0110be011 has no order: false
-INFO orders-qty0-bc6e7d09-293e-4ed7-8bdf-15b0110be011: 400 INVALID_INPUT
-PASS rejected orders-qtyneg-adc984e5-e9ec-4ca1-a1ec-a69c896f25ad has no order: false
-INFO orders-qtyneg-adc984e5-e9ec-4ca1-a1ec-a69c896f25ad: 400 INVALID_INPUT
-PASS rejected orders-qtyfloat-ec398a62-99ad-44db-96da-833d4e41a0ce has no order: false
-INFO orders-qtyfloat-ec398a62-99ad-44db-96da-833d4e41a0ce: 400 INVALID_INPUT
-PASS rejected orders-custr-a892be21-841a-484a-a6e9-e2e73168edc6 has no order: false
-INFO orders-custr-a892be21-841a-484a-a6e9-e2e73168edc6: 400 INVALID_INPUT
-PASS rejected orders-book0-b7ba4e03-a182-4b37-be7d-07fdbd5cabc5 has no order: false
-INFO orders-book0-b7ba4e03-a182-4b37-be7d-07fdbd5cabc5: 400 INVALID_INPUT
-PASS rejected orders-invalid-ec24c84a-2d99-4270-bb57-6451e7f16c29 has no order: false
-INFO orders-invalid-ec24c84a-2d99-4270-bb57-6451e7f16c29: 400 INVALID_INPUT
+PASS order concurrency-0-a-3a23bd98-da8c-4dcb-9cb8-0e313c70baf2 book/qty: {"bookId":150,"qty":1}
+PASS order concurrency-0-a-3a23bd98-da8c-4dcb-9cb8-0e313c70baf2 outbox: 1
+PASS order concurrency-0-a-3a23bd98-da8c-4dcb-9cb8-0e313c70baf2 id: 1
+PASS order concurrency-1-a-19f0ef84-261f-4c8f-9f07-3cce3c7abebb book/qty: {"bookId":151,"qty":1}
+PASS order concurrency-1-a-19f0ef84-261f-4c8f-9f07-3cce3c7abebb outbox: 1
+PASS order concurrency-1-a-19f0ef84-261f-4c8f-9f07-3cce3c7abebb id: 2
+PASS order concurrency-2-a-a3f73e42-5a30-421a-9813-c181bd283726 book/qty: {"bookId":152,"qty":1}
+PASS order concurrency-2-a-a3f73e42-5a30-421a-9813-c181bd283726 outbox: 1
+PASS order concurrency-2-a-a3f73e42-5a30-421a-9813-c181bd283726 id: 3
+PASS order concurrency-3-a-6c0edd01-3a53-408f-8f29-7568d0a7e25a book/qty: {"bookId":153,"qty":1}
+PASS order concurrency-3-a-6c0edd01-3a53-408f-8f29-7568d0a7e25a outbox: 1
+PASS order concurrency-3-a-6c0edd01-3a53-408f-8f29-7568d0a7e25a id: 4
+PASS order concurrency-4-a-1d3cf218-dfcd-454e-a4a9-f480f935eeaf book/qty: {"bookId":154,"qty":1}
+PASS order concurrency-4-a-1d3cf218-dfcd-454e-a4a9-f480f935eeaf outbox: 1
+PASS order concurrency-4-a-1d3cf218-dfcd-454e-a4a9-f480f935eeaf id: 5
+PASS order concurrency-5-a-ad51150b-1512-4f11-870c-7dd01e364123 book/qty: {"bookId":155,"qty":1}
+PASS order concurrency-5-a-ad51150b-1512-4f11-870c-7dd01e364123 outbox: 1
+PASS order concurrency-5-a-ad51150b-1512-4f11-870c-7dd01e364123 id: 6
+PASS order concurrency-6-a-451b4ce8-f699-44c8-a040-c54fcf368118 book/qty: {"bookId":156,"qty":1}
+PASS order concurrency-6-a-451b4ce8-f699-44c8-a040-c54fcf368118 outbox: 1
+PASS order concurrency-6-a-451b4ce8-f699-44c8-a040-c54fcf368118 id: 7
+PASS order concurrency-7-a-fbf464f7-24bc-41b3-b140-bf927d1244a4 book/qty: {"bookId":157,"qty":1}
+PASS order concurrency-7-a-fbf464f7-24bc-41b3-b140-bf927d1244a4 outbox: 1
+PASS order concurrency-7-a-fbf464f7-24bc-41b3-b140-bf927d1244a4 id: 8
+PASS order concurrency-8-a-921a055c-bf20-4cc9-b307-61574270c1f9 book/qty: {"bookId":158,"qty":1}
+PASS order concurrency-8-a-921a055c-bf20-4cc9-b307-61574270c1f9 outbox: 1
+PASS order concurrency-8-a-921a055c-bf20-4cc9-b307-61574270c1f9 id: 9
+PASS order concurrency-9-a-736680a2-5f9c-4696-b696-835e675f5753 book/qty: {"bookId":159,"qty":1}
+PASS order concurrency-9-a-736680a2-5f9c-4696-b696-835e675f5753 outbox: 1
+PASS order concurrency-9-a-736680a2-5f9c-4696-b696-835e675f5753 id: 10
+PASS order concurrency-10-a-62bcdc20-4d73-4a56-af2e-3bafbdca1b16 book/qty: {"bookId":160,"qty":1}
+PASS order concurrency-10-a-62bcdc20-4d73-4a56-af2e-3bafbdca1b16 outbox: 1
+PASS order concurrency-10-a-62bcdc20-4d73-4a56-af2e-3bafbdca1b16 id: 11
+PASS order concurrency-11-a-df29e589-0947-40fa-9dc6-43096f9c9399 book/qty: {"bookId":161,"qty":1}
+PASS order concurrency-11-a-df29e589-0947-40fa-9dc6-43096f9c9399 outbox: 1
+PASS order concurrency-11-a-df29e589-0947-40fa-9dc6-43096f9c9399 id: 12
+PASS order concurrency-12-a-66941cc9-33c1-4d37-9528-735d45037d18 book/qty: {"bookId":162,"qty":1}
+PASS order concurrency-12-a-66941cc9-33c1-4d37-9528-735d45037d18 outbox: 1
+PASS order concurrency-12-a-66941cc9-33c1-4d37-9528-735d45037d18 id: 13
+PASS order concurrency-13-a-909a5d9c-54c7-4110-8016-d79c91023ef8 book/qty: {"bookId":163,"qty":1}
+PASS order concurrency-13-a-909a5d9c-54c7-4110-8016-d79c91023ef8 outbox: 1
+PASS order concurrency-13-a-909a5d9c-54c7-4110-8016-d79c91023ef8 id: 14
+PASS order concurrency-14-a-ccdc1b52-15bb-4636-bd4c-ae0fc9628151 book/qty: {"bookId":164,"qty":1}
+PASS order concurrency-14-a-ccdc1b52-15bb-4636-bd4c-ae0fc9628151 outbox: 1
+PASS order concurrency-14-a-ccdc1b52-15bb-4636-bd4c-ae0fc9628151 id: 15
+PASS order concurrency-15-a-c3d779e4-122f-40e6-a8e9-d642381961ed book/qty: {"bookId":165,"qty":1}
+PASS order concurrency-15-a-c3d779e4-122f-40e6-a8e9-d642381961ed outbox: 1
+PASS order concurrency-15-a-c3d779e4-122f-40e6-a8e9-d642381961ed id: 16
+PASS order concurrency-16-a-a446d8d7-a308-4b13-a3f1-14f020949a60 book/qty: {"bookId":166,"qty":1}
+PASS order concurrency-16-a-a446d8d7-a308-4b13-a3f1-14f020949a60 outbox: 1
+PASS order concurrency-16-a-a446d8d7-a308-4b13-a3f1-14f020949a60 id: 17
+PASS order concurrency-17-a-48ebf917-024f-4c5e-a8b2-b8e0cc7ffde4 book/qty: {"bookId":167,"qty":1}
+PASS order concurrency-17-a-48ebf917-024f-4c5e-a8b2-b8e0cc7ffde4 outbox: 1
+PASS order concurrency-17-a-48ebf917-024f-4c5e-a8b2-b8e0cc7ffde4 id: 18
+PASS order concurrency-18-a-7ef1dd6d-fa21-477e-9ea8-f4638d90df67 book/qty: {"bookId":168,"qty":1}
+PASS order concurrency-18-a-7ef1dd6d-fa21-477e-9ea8-f4638d90df67 outbox: 1
+PASS order concurrency-18-a-7ef1dd6d-fa21-477e-9ea8-f4638d90df67 id: 19
+PASS order concurrency-19-a-647e9d8f-84c2-46cf-b03a-7af87dec8a77 book/qty: {"bookId":169,"qty":1}
+PASS order concurrency-19-a-647e9d8f-84c2-46cf-b03a-7af87dec8a77 outbox: 1
+PASS order concurrency-19-a-647e9d8f-84c2-46cf-b03a-7af87dec8a77 id: 20
+PASS order orders-success-d9efbc58-2268-43a6-a60d-fb2d232ca1a2 book/qty: {"bookId":140,"qty":2}
+PASS order orders-success-d9efbc58-2268-43a6-a60d-fb2d232ca1a2 outbox: 1
+PASS order orders-success-d9efbc58-2268-43a6-a60d-fb2d232ca1a2 id: 21
+PASS order orders-conflict-7555cd2d-f2ff-49da-a0cb-c8bd2cbffaac book/qty: {"bookId":147,"qty":1}
+PASS order orders-conflict-7555cd2d-f2ff-49da-a0cb-c8bd2cbffaac outbox: 1
+PASS order orders-conflict-7555cd2d-f2ff-49da-a0cb-c8bd2cbffaac id: 22
+PASS order orders-price-9e70b038-ff52-4745-9ebd-c80c43ea94db book/qty: {"bookId":141,"qty":1}
+PASS order orders-price-9e70b038-ff52-4745-9ebd-c80c43ea94db outbox: 1
+PASS order orders-price-9e70b038-ff52-4745-9ebd-c80c43ea94db id: 23
+PASS order fts-stock-277c847f-26d7-476e-b65d-db32fd559233 book/qty: {"bookId":1,"qty":1}
+PASS order fts-stock-277c847f-26d7-476e-b65d-db32fd559233 outbox: 1
+PASS order fts-stock-277c847f-26d7-476e-b65d-db32fd559233 id: 24
+PASS rejected guard-valid-3b647210-1b10-46e7-9204-6ac0883c5410 has no order: false
+INFO guard-valid-3b647210-1b10-46e7-9204-6ac0883c5410: 403 WRITES_DISABLED
+PASS rejected guard-invalid-4a699a50-654f-44e7-9368-65e75db50833 has no order: false
+INFO guard-invalid-4a699a50-654f-44e7-9368-65e75db50833: 403 WRITES_DISABLED
+PASS rejected concurrency-0-b-8e5d4f60-cdcf-47af-89c1-4653ddaf804f has no order: false
+INFO concurrency-0-b-8e5d4f60-cdcf-47af-89c1-4653ddaf804f: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-1-b-75be1d74-66bc-4c0d-919e-5aac3191b143 has no order: false
+INFO concurrency-1-b-75be1d74-66bc-4c0d-919e-5aac3191b143: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-2-b-e4e6f998-d91c-4669-a817-39d6989d13bf has no order: false
+INFO concurrency-2-b-e4e6f998-d91c-4669-a817-39d6989d13bf: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-3-b-eb3c684c-cc95-4de7-9cfd-5a51ad455ef8 has no order: false
+INFO concurrency-3-b-eb3c684c-cc95-4de7-9cfd-5a51ad455ef8: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-4-b-d7016bf5-5aef-4015-b05c-fcf372dbf418 has no order: false
+INFO concurrency-4-b-d7016bf5-5aef-4015-b05c-fcf372dbf418: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-5-b-106a93e4-83d9-4ee4-a5fb-ee15cf4c89f5 has no order: false
+INFO concurrency-5-b-106a93e4-83d9-4ee4-a5fb-ee15cf4c89f5: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-6-b-254924e7-b293-43ff-9c01-352fee3ce9fe has no order: false
+INFO concurrency-6-b-254924e7-b293-43ff-9c01-352fee3ce9fe: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-7-b-4853874d-4d24-4374-9de5-810bdbc47278 has no order: false
+INFO concurrency-7-b-4853874d-4d24-4374-9de5-810bdbc47278: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-8-b-697e3395-cb4e-449d-9951-414dc3938fe8 has no order: false
+INFO concurrency-8-b-697e3395-cb4e-449d-9951-414dc3938fe8: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-9-b-e45f740c-0981-4f41-b2dc-383b607efe6a has no order: false
+INFO concurrency-9-b-e45f740c-0981-4f41-b2dc-383b607efe6a: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-10-b-4e0aae83-5894-4f39-ad21-f40d96d09a58 has no order: false
+INFO concurrency-10-b-4e0aae83-5894-4f39-ad21-f40d96d09a58: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-11-b-d7fb37f1-d6e2-429c-8186-11c03ced92d0 has no order: false
+INFO concurrency-11-b-d7fb37f1-d6e2-429c-8186-11c03ced92d0: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-12-b-5e23ac6a-a6d4-47a2-8309-ca0c3861c4ba has no order: false
+INFO concurrency-12-b-5e23ac6a-a6d4-47a2-8309-ca0c3861c4ba: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-13-b-a3271692-220b-4fae-9d11-ec64a13d4896 has no order: false
+INFO concurrency-13-b-a3271692-220b-4fae-9d11-ec64a13d4896: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-14-b-a6752772-4dfc-4bb3-87f5-941dc78e16ff has no order: false
+INFO concurrency-14-b-a6752772-4dfc-4bb3-87f5-941dc78e16ff: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-15-b-49995e39-5843-43d5-b95c-6f394940a0bf has no order: false
+INFO concurrency-15-b-49995e39-5843-43d5-b95c-6f394940a0bf: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-16-b-f8ce1de6-5167-4cc4-9e64-6219f4a5ad56 has no order: false
+INFO concurrency-16-b-f8ce1de6-5167-4cc4-9e64-6219f4a5ad56: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-17-b-5d635bb6-e4fc-42b3-897b-954878a73c17 has no order: false
+INFO concurrency-17-b-5d635bb6-e4fc-42b3-897b-954878a73c17: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-18-b-8467139b-4b89-464d-86c7-8e25afbccc06 has no order: false
+INFO concurrency-18-b-8467139b-4b89-464d-86c7-8e25afbccc06: 409 INSUFFICIENT_STOCK
+PASS rejected concurrency-19-b-fe3133b3-ed70-4ab7-a9cc-4ecd198d4490 has no order: false
+INFO concurrency-19-b-fe3133b3-ed70-4ab7-a9cc-4ecd198d4490: 409 INSUFFICIENT_STOCK
+PASS rejected orders-customer-aedfaa3d-8dea-4c2a-8ac5-aaff137ea9ba has no order: false
+INFO orders-customer-aedfaa3d-8dea-4c2a-8ac5-aaff137ea9ba: 404 CUSTOMER_NOT_FOUND
+PASS rejected orders-book-0a8dadba-b673-444b-b8f0-f8b41d476ea0 has no order: false
+INFO orders-book-0a8dadba-b673-444b-b8f0-f8b41d476ea0: 404 BOOK_NOT_FOUND
+PASS rejected orders-insufficient-0b7a9120-2c52-4e6e-b0b6-2a5fd66d69f5 has no order: false
+INFO orders-insufficient-0b7a9120-2c52-4e6e-b0b6-2a5fd66d69f5: 409 INSUFFICIENT_STOCK
+PASS rejected orders-soldout-33256e9e-0947-40c5-8c62-e2be616a67fd has no order: false
+INFO orders-soldout-33256e9e-0947-40c5-8c62-e2be616a67fd: 409 INSUFFICIENT_STOCK
+PASS rejected orders-qty0-ca3d880c-a441-4f09-96f4-313383ad6c7a has no order: false
+INFO orders-qty0-ca3d880c-a441-4f09-96f4-313383ad6c7a: 400 INVALID_INPUT
+PASS rejected orders-qtyneg-359a58b4-a41f-4d21-a4bf-fcbdbf497164 has no order: false
+INFO orders-qtyneg-359a58b4-a41f-4d21-a4bf-fcbdbf497164: 400 INVALID_INPUT
+PASS rejected orders-qtyfloat-74c994aa-5dcd-4ad6-acb1-8c8f742f5a78 has no order: false
+INFO orders-qtyfloat-74c994aa-5dcd-4ad6-acb1-8c8f742f5a78: 400 INVALID_INPUT
+PASS rejected orders-custr-8855c74c-4e3c-4254-b2a2-cfddbeac0678 has no order: false
+INFO orders-custr-8855c74c-4e3c-4254-b2a2-cfddbeac0678: 400 INVALID_INPUT
+PASS rejected orders-book0-c774a786-ca57-441d-9e24-0bc544fe5e8f has no order: false
+INFO orders-book0-c774a786-ca57-441d-9e24-0bc544fe5e8f: 400 INVALID_INPUT
+PASS rejected orders-invalid-88d8407e-5607-42af-998f-a41a3057e6d5 has no order: false
+INFO orders-invalid-88d8407e-5607-42af-998f-a41a3057e6d5: 400 INVALID_INPUT
 PASS rejected  has no order: false
 INFO : 400 INVALID_INPUT
 PASS rejected   padded   has no order: false
 INFO   padded  : 400 INVALID_INPUT
 PASS rejected aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has no order: false
 INFO aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 400 INVALID_INPUT
-PASS rejected orders-invalid-json-5a76772f-5991-444e-a44a-46b870feb6be has no order: false
-INFO orders-invalid-json-5a76772f-5991-444e-a44a-46b870feb6be: 400 INVALID_INPUT
-PASS rejected concurrency-0-b-aad44c29-2cd9-49c3-8afc-a08770e5f4d0 has no order: false
-INFO concurrency-0-b-aad44c29-2cd9-49c3-8afc-a08770e5f4d0: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-1-b-c1dfe507-3420-4c76-af6a-5e53d7e24245 has no order: false
-INFO concurrency-1-b-c1dfe507-3420-4c76-af6a-5e53d7e24245: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-2-b-d6d4a619-08f7-4e0b-9893-a70a4e18cd5e has no order: false
-INFO concurrency-2-b-d6d4a619-08f7-4e0b-9893-a70a4e18cd5e: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-3-b-3f62805b-8da2-42c0-b12f-ccfb9cb63c79 has no order: false
-INFO concurrency-3-b-3f62805b-8da2-42c0-b12f-ccfb9cb63c79: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-4-b-2135972d-259f-4497-bcad-b94ac97df728 has no order: false
-INFO concurrency-4-b-2135972d-259f-4497-bcad-b94ac97df728: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-5-b-e976f18c-1910-45be-abee-939e3fd5e57f has no order: false
-INFO concurrency-5-b-e976f18c-1910-45be-abee-939e3fd5e57f: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-6-b-15f24347-cb98-477b-9359-463226f69b3e has no order: false
-INFO concurrency-6-b-15f24347-cb98-477b-9359-463226f69b3e: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-7-b-3dfb8279-b8d4-4f8f-bda0-e7b110ecedcd has no order: false
-INFO concurrency-7-b-3dfb8279-b8d4-4f8f-bda0-e7b110ecedcd: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-8-b-680c6e83-b0db-4076-a9aa-cc605e6bc660 has no order: false
-INFO concurrency-8-b-680c6e83-b0db-4076-a9aa-cc605e6bc660: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-9-b-305b85ec-cc03-47a8-926e-e5b71fdf7d97 has no order: false
-INFO concurrency-9-b-305b85ec-cc03-47a8-926e-e5b71fdf7d97: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-10-b-bf932e50-64f3-4a82-aa45-f37c497f0385 has no order: false
-INFO concurrency-10-b-bf932e50-64f3-4a82-aa45-f37c497f0385: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-11-b-aad85575-9e56-412f-a371-7460d4d71325 has no order: false
-INFO concurrency-11-b-aad85575-9e56-412f-a371-7460d4d71325: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-12-b-29319320-b7e7-4a8a-a8e5-0b237cb637ca has no order: false
-INFO concurrency-12-b-29319320-b7e7-4a8a-a8e5-0b237cb637ca: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-13-b-95e3dd2e-1381-428b-92e8-ad0e050a78ad has no order: false
-INFO concurrency-13-b-95e3dd2e-1381-428b-92e8-ad0e050a78ad: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-14-b-0e79671d-9e74-486f-8e8e-ba29cca97a22 has no order: false
-INFO concurrency-14-b-0e79671d-9e74-486f-8e8e-ba29cca97a22: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-15-b-77b259b8-7446-48e1-b7a7-094e40923b96 has no order: false
-INFO concurrency-15-b-77b259b8-7446-48e1-b7a7-094e40923b96: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-16-b-6cc5d435-23e7-4629-a27d-3fbc6603b2c4 has no order: false
-INFO concurrency-16-b-6cc5d435-23e7-4629-a27d-3fbc6603b2c4: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-17-b-327e9c78-f395-4bae-9e3b-9bc505486764 has no order: false
-INFO concurrency-17-b-327e9c78-f395-4bae-9e3b-9bc505486764: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-18-b-b4d231b4-0a1d-4efb-ba6a-67a42749d93b has no order: false
-INFO concurrency-18-b-b4d231b4-0a1d-4efb-ba6a-67a42749d93b: 409 INSUFFICIENT_STOCK
-PASS rejected concurrency-19-b-4f358262-91b8-4b1d-a749-c97730ec0c95 has no order: false
-INFO concurrency-19-b-4f358262-91b8-4b1d-a749-c97730ec0c95: 409 INSUFFICIENT_STOCK
+PASS rejected orders-invalid-json-d97dd51d-07cb-4a1d-96f9-82da86db4a04 has no order: false
+INFO orders-invalid-json-d97dd51d-07cb-4a1d-96f9-82da86db4a04: 400 INVALID_INPUT
 PASS 20 concurrency books exist: 20
 PASS concurrency books are sold out: []
 RESULT: PASS
@@ -682,21 +682,21 @@ Use --remote if you want to access the remote instance.
     "results": [],
     "success": true,
     "meta": {
-      "duration": 0
-    }
-  },
-  {
-    "results": [],
-    "success": true,
-    "meta": {
-      "duration": 0
-    }
-  },
-  {
-    "results": [],
-    "success": true,
-    "meta": {
       "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
     }
   },
   {
@@ -724,7 +724,7 @@ env.DB (bookstore-test)                       D1 Database               local
 env.ASSETS                                    Assets                    local
 env.WRITES_ENABLED ("true")                   Environment Variable      local
 env.AI_INDEXING_ENABLED ("true")              Environment Variable      local
-env.MIN_SEMANTIC_SCORE ("0.5")                Environment Variable      local
+env.MIN_SEMANTIC_SCORE ("0.6")                Environment Variable      local
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mCannot find base config file "../tsconfig.base.json"[0m [tsconfig.json]
 
@@ -734,213 +734,213 @@ env.MIN_SEMANTIC_SCORE ("0.5")                Environment Variable      local
 
 
 ⎔ Starting local server...
-[wrangler:info] Ready on http://127.0.0.1:57805
-[wrangler:info] GET /api/health 200 OK (484ms)
+[wrangler:info] Ready on http://127.0.0.1:54034
+[wrangler:info] GET /api/health 200 OK (807ms)
 
 [1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mC:/Users/zhams/Ayusha/online-bookstore-STUDENT[39m
 
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/order 200 OK (9ms)
+[wrangler:info] POST /api/test/publish 200 OK (6ms)
+[wrangler:info] GET /api/test/events 200 OK (47ms)
+[wrangler:info] GET /api/test/state 200 OK (4ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 1250622 fake queue failure[0m
+
+
+[wrangler:info] POST /api/orders 201 Created (28ms)
+[wrangler:info] GET /api/test/events 200 OK (6ms)
+[wrangler:info] POST /api/test/drain 200 OK (60ms)
+[wrangler:info] POST /api/test/drain 200 OK (6ms)
+[wrangler:info] GET /api/test/events 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/drain 200 OK (5ms)
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/order 200 OK (7ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mOutbox publication failed 1250625 fake queue failure[0m
+
+
+[wrangler:info] POST /api/test/drain 200 OK (7ms)
+[wrangler:info] GET /api/test/events 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/drain 200 OK (8ms)
+[wrangler:info] GET /api/test/events 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/drain 200 OK (5ms)
+[wrangler:info] GET /api/test/state 200 OK (3ms)
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/drain 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/order 200 OK (6ms)
+[wrangler:info] POST /api/test/scheduled 200 OK (10ms)
+[wrangler:info] GET /api/test/events 200 OK (5ms)
+[wrangler:info] GET /api/test/state 200 OK (3ms)
 [wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (2ms)
-[wrangler:info] POST /api/recommendations 200 OK (12ms)
-[wrangler:info] GET /api/books/1 200 OK (8ms)
+[wrangler:info] POST /api/test/drain 200 OK (5ms)
+[wrangler:info] POST /api/test/order 200 OK (6ms)
+[wrangler:info] GET /api/test/sales 200 OK (6ms)
+[wrangler:info] POST /api/test/process 200 OK (6ms)
+[wrangler:info] POST /api/test/process 200 OK (10ms)
+[wrangler:info] GET /api/test/sales 200 OK (6ms)
+[wrangler:info] GET /api/test/events 200 OK (7ms)
 [wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (2ms)
-[wrangler:info] POST /api/test/price 200 OK (6ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
-[wrangler:info] POST /api/recommendations 200 OK (9ms)
-[wrangler:info] POST /api/test/price 200 OK (11ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
-[wrangler:info] POST /api/recommendations 200 OK (11ms)
+[wrangler:info] POST /api/test/drain 200 OK (7ms)
+[wrangler:info] POST /api/test/drain 200 OK (6ms)
+[wrangler:info] POST /api/test/order 200 OK (6ms)
+[wrangler:info] POST /api/test/publish 200 OK (6ms)
+[wrangler:info] GET /api/test/sales 200 OK (5ms)
+[wrangler:info] POST /api/test/deliver 200 OK (8ms)
+[wrangler:info] POST /api/test/deliver 200 OK (10ms)
+[wrangler:info] GET /api/test/sales 200 OK (5ms)
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mUnknown order event message 1250632[0m
+
+
+[wrangler:info] POST /api/test/deliver 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (2ms)
+[wrangler:info] GET /api/test/events 200 OK (7ms)
+[wrangler:info] GET /api/test/sales 200 OK (5ms)
+ [32m✓[39m tests/integration/events.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 603[2mms[22m[39m
 [wrangler:info] POST /api/test/reset 200 OK (3ms)
 [wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (4ms)
+[wrangler:info] POST /api/recommendations 200 OK (53ms)
+[wrangler:info] GET /api/books/1 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
 [wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/recommendations 200 OK (2ms)
-[wrangler:info] GET /api/test/state 200 OK (42ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/price 200 OK (5ms)
 [wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (2ms)
 [wrangler:info] POST /api/recommendations 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
+[wrangler:info] POST /api/test/price 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/recommendations 200 OK (8ms)
+[wrangler:info] POST /api/test/reset 200 OK (2ms)
+[wrangler:info] POST /api/test/config 200 OK (5ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/recommendations 200 OK (3ms)
+[wrangler:info] GET /api/test/state 200 OK (3ms)
+[wrangler:info] POST /api/test/reset 200 OK (5ms)
 [wrangler:info] POST /api/test/config 200 OK (2ms)
-[wrangler:info] POST /api/recommendations 200 OK (7ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/test/config 200 OK (2ms)
+[wrangler:info] POST /api/recommendations 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/recommendations 200 OK (5ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
 [wrangler:info] POST /api/test/config 200 OK (2ms)
 [wrangler:info] POST /api/recommendations 400 Bad Request (3ms)
-[wrangler:info] POST /api/recommendations 400 Bad Request (4ms)
+[wrangler:info] POST /api/recommendations 400 Bad Request (2ms)
 [wrangler:info] POST /api/recommendations 400 Bad Request (3ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (2ms)
+[wrangler:info] POST /api/test/reset 200 OK (2ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mRecommendation generation failed fake generation failure[0m
 
 
-[wrangler:info] POST /api/recommendations 503 Service Unavailable (19ms)
-[wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mEmbedding call failed fake embedding failure[0m
-
-
 [wrangler:info] POST /api/recommendations 503 Service Unavailable (6ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
 [wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
 [wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] GET /api/books/semantic 200 OK (7ms)
-[wrangler:info] GET /api/test/state 200 OK (2ms)
-[wrangler:info] POST /api/recommendations 429 Too Many Requests (3ms)
-[wrangler:info] GET /api/test/state 200 OK (3ms)
- [32m✓[39m tests/integration/rag.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 459[2mms[22m[39m
-[wrangler:info] GET /api/courses 200 OK (49ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (9ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (13ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (10ms)
-[wrangler:info] GET /api/courses/2/books 200 OK (8ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (9ms)
-[wrangler:info] GET /api/books/6 200 OK (8ms)
-[wrangler:info] GET /api/courses/4/books 200 OK (13ms)
-[wrangler:info] GET /api/courses/98/books 200 OK (10ms)
-[wrangler:info] GET /api/courses/98/books 200 OK (12ms)
-[wrangler:info] GET /api/courses/99999/books 404 Not Found (8ms)
-[wrangler:info] GET /api/courses/1/books 400 Bad Request (3ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (9ms)
-[wrangler:info] POST /api/courses/1/books 409 Conflict (11ms)
-[wrangler:info] GET /api/courses/1/books 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/courses/4/books 201 Created (6ms)
-[wrangler:info] POST /api/courses/4/books 201 Created (6ms)
-[wrangler:info] GET /api/courses/4/books 200 OK (7ms)
-[wrangler:info] GET /api/courses/4/books 200 OK (10ms)
-[wrangler:info] POST /api/courses/99999/books 404 Not Found (11ms)
-[wrangler:info] POST /api/courses/1/books 404 Not Found (14ms)
-[wrangler:info] POST /api/courses/1/books 400 Bad Request (4ms)
- [32m✓[39m tests/integration/extension.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 393[2mms[22m[39m
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/order 200 OK (53ms)
-[wrangler:info] POST /api/test/publish 200 OK (7ms)
-[wrangler:info] GET /api/test/events 200 OK (6ms)
-[wrangler:info] GET /api/test/state 200 OK (4ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mOrder event publication failed 942432 fake queue failure[0m
-
-
-[wrangler:info] POST /api/orders 201 Created (18ms)
-[wrangler:info] GET /api/test/events 200 OK (9ms)
-[wrangler:info] POST /api/test/drain 200 OK (68ms)
-[wrangler:info] GET /api/test/events 200 OK (5ms)
-[wrangler:info] POST /api/test/drain 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/drain 200 OK (6ms)
-[wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/order 200 OK (9ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mOutbox publication failed 942435 fake queue failure[0m
-
-
-[wrangler:info] POST /api/test/drain 200 OK (9ms)
-[wrangler:info] GET /api/test/events 200 OK (11ms)
-[wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/drain 200 OK (12ms)
-[wrangler:info] GET /api/test/events 200 OK (7ms)
-[wrangler:info] POST /api/test/reset 200 OK (6ms)
-[wrangler:info] POST /api/test/drain 200 OK (8ms)
-[wrangler:info] GET /api/test/state 200 OK (6ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/drain 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/order 200 OK (7ms)
-[wrangler:info] POST /api/test/scheduled 200 OK (10ms)
-[wrangler:info] GET /api/test/events 200 OK (6ms)
-[wrangler:info] GET /api/test/state 200 OK (5ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/drain 200 OK (8ms)
-[wrangler:info] POST /api/test/order 200 OK (6ms)
-[wrangler:info] GET /api/test/sales 200 OK (6ms)
-[wrangler:info] POST /api/test/process 200 OK (8ms)
-[wrangler:info] POST /api/test/process 200 OK (11ms)
-[wrangler:info] GET /api/test/sales 200 OK (8ms)
-[wrangler:info] GET /api/test/events 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/drain 200 OK (11ms)
-[wrangler:info] POST /api/test/drain 200 OK (9ms)
-[wrangler:info] POST /api/test/order 200 OK (8ms)
-[wrangler:info] POST /api/test/publish 200 OK (7ms)
-[wrangler:info] GET /api/test/sales 200 OK (6ms)
-[wrangler:info] POST /api/test/deliver 200 OK (11ms)
-[wrangler:info] POST /api/test/deliver 200 OK (12ms)
-[wrangler:info] GET /api/test/sales 200 OK (6ms)
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mUnknown order event message 942442[0m
-
-
-[wrangler:info] POST /api/test/deliver 200 OK (9ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] GET /api/test/events 200 OK (7ms)
-[wrangler:info] GET /api/test/sales 200 OK (8ms)
- [32m✓[39m tests/integration/events.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 708[2mms[22m[39m
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
-[wrangler:info] GET /api/books/semantic 200 OK (48ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] GET /api/books/semantic 200 OK (8ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
-[wrangler:info] POST /api/test/price 200 OK (8ms)
-[wrangler:info] GET /api/books/semantic 200 OK (6ms)
-[wrangler:info] GET /api/books/2 200 OK (8ms)
-[wrangler:info] POST /api/test/price 200 OK (7ms)
-[wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/test/config 200 OK (3ms)
-[wrangler:info] GET /api/books/semantic 400 Bad Request (4ms)
-[wrangler:info] GET /api/books/semantic 400 Bad Request (4ms)
-[wrangler:info] GET /api/books/semantic 400 Bad Request (4ms)
-[wrangler:info] POST /api/test/reset 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
-[wrangler:info] POST /api/test/config 200 OK (5ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mEmbedding call failed fake embedding failure[0m
 
 
-[wrangler:info] GET /api/books/semantic 503 Service Unavailable (5ms)
-[wrangler:info] POST /api/test/reset 200 OK (6ms)
-[wrangler:info] POST /api/test/config 200 OK (6ms)
-[wrangler:info] POST /api/test/config 200 OK (6ms)
+[wrangler:info] POST /api/recommendations 503 Service Unavailable (4ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] GET /api/books/semantic 200 OK (6ms)
+[wrangler:info] GET /api/test/state 200 OK (2ms)
+[wrangler:info] POST /api/recommendations 429 Too Many Requests (4ms)
+[wrangler:info] GET /api/test/state 200 OK (3ms)
+ [32m✓[39m tests/integration/rag.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 401[2mms[22m[39m
+[wrangler:info] GET /api/courses 200 OK (49ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (8ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (7ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (8ms)
+[wrangler:info] GET /api/courses/2/books 200 OK (7ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (8ms)
+[wrangler:info] GET /api/books/6 200 OK (5ms)
+[wrangler:info] GET /api/courses/4/books 200 OK (7ms)
+[wrangler:info] GET /api/courses/98/books 200 OK (7ms)
+[wrangler:info] GET /api/courses/98/books 200 OK (7ms)
+[wrangler:info] GET /api/courses/99999/books 404 Not Found (4ms)
+[wrangler:info] GET /api/courses/1/books 400 Bad Request (3ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (7ms)
+[wrangler:info] POST /api/courses/1/books 409 Conflict (8ms)
+[wrangler:info] GET /api/courses/1/books 200 OK (7ms)
+[wrangler:info] POST /api/test/reset 200 OK (4ms)
+[wrangler:info] POST /api/courses/4/books 201 Created (5ms)
+[wrangler:info] POST /api/courses/4/books 201 Created (5ms)
+[wrangler:info] GET /api/courses/4/books 200 OK (6ms)
+[wrangler:info] GET /api/courses/4/books 200 OK (7ms)
+[wrangler:info] POST /api/courses/99999/books 404 Not Found (10ms)
+[wrangler:info] POST /api/courses/1/books 404 Not Found (11ms)
+[wrangler:info] POST /api/courses/1/books 400 Bad Request (3ms)
+ [32m✓[39m tests/integration/extension.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (5ms)
+[wrangler:info] GET /api/books/semantic 200 OK (46ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] GET /api/books/semantic 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (2ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/price 200 OK (7ms)
+[wrangler:info] GET /api/books/semantic 200 OK (5ms)
+[wrangler:info] GET /api/books/2 200 OK (5ms)
+[wrangler:info] POST /api/test/price 200 OK (5ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] GET /api/books/semantic 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/semantic 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/semantic 400 Bad Request (2ms)
+[wrangler:info] POST /api/test/reset 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mEmbedding call failed fake embedding failure[0m
+
+
+[wrangler:info] GET /api/books/semantic 503 Service Unavailable (3ms)
+[wrangler:info] POST /api/test/reset 200 OK (5ms)
+[wrangler:info] POST /api/test/config 200 OK (3ms)
+[wrangler:info] POST /api/test/config 200 OK (2ms)
 [31mX [41;31m[[41;97mERROR[41;31m][0m [1mVectorize query failed fake vectorize failure[0m
 
 
-[wrangler:info] GET /api/books/semantic 503 Service Unavailable (5ms)
-[wrangler:info] POST /api/test/reset 200 OK (5ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
-[wrangler:info] POST /api/test/config 200 OK (4ms)
-[wrangler:info] GET /api/books/semantic 200 OK (9ms)
- [32m✓[39m tests/integration/semantic.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 370[2mms[22m[39m
-[wrangler:info] GET /api/orders/900/status 200 OK (50ms)
-[wrangler:info] GET /api/orders/901/status 200 OK (6ms)
+[wrangler:info] GET /api/books/semantic 503 Service Unavailable (3ms)
 [wrangler:info] POST /api/test/reset 200 OK (3ms)
-[wrangler:info] POST /api/orders 201 Created (19ms)
-[wrangler:info] GET /api/orders/942441/status 200 OK (8ms)
-[wrangler:info] GET /api/test/events 200 OK (7ms)
-[wrangler:info] POST /api/test/deliver 200 OK (12ms)
-[wrangler:info] GET /api/orders/942441/status 200 OK (7ms)
-[wrangler:info] GET /api/orders/900/status 404 Not Found (9ms)
-[wrangler:info] GET /api/orders/900/status 404 Not Found (2ms)
-[wrangler:info] GET /api/orders/99999/status 404 Not Found (7ms)
+[wrangler:info] POST /api/test/config 200 OK (2ms)
+[wrangler:info] POST /api/test/config 200 OK (2ms)
+[wrangler:info] GET /api/books/semantic 200 OK (5ms)
+ [32m✓[39m tests/integration/semantic.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+[wrangler:info] GET /api/orders/900/status 200 OK (48ms)
+[wrangler:info] GET /api/orders/901/status 200 OK (6ms)
+[wrangler:info] POST /api/test/reset 200 OK (2ms)
+[wrangler:info] POST /api/orders 201 Created (16ms)
+[wrangler:info] GET /api/orders/1250631/status 200 OK (8ms)
+[wrangler:info] GET /api/test/events 200 OK (6ms)
+[wrangler:info] POST /api/test/deliver 200 OK (11ms)
+[wrangler:info] GET /api/orders/1250631/status 200 OK (5ms)
+[wrangler:info] GET /api/orders/900/status 404 Not Found (6ms)
+[wrangler:info] GET /api/orders/900/status 404 Not Found (3ms)
+[wrangler:info] GET /api/orders/99999/status 404 Not Found (6ms)
 [wrangler:info] GET /api/orders/abc/status 404 Not Found (3ms)
- [32m✓[39m tests/integration/status.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 242[2mms[22m[39m
+ [32m✓[39m tests/integration/status.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 206[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
 [2m      Tests [22m [1m[32m38 passed[39m[22m[90m (38)[39m
-[2m   Start at [22m 15:15:25
-[2m   Duration [22m 4.53s[2m (transform 131ms, setup 0ms, collect 227ms, tests 2.17s, environment 2ms, prepare 834ms)[22m
+[2m   Start at [22m 10:06:46
+[2m   Duration [22m 3.93s[2m (transform 117ms, setup 0ms, collect 232ms, tests 1.80s, environment 2ms, prepare 764ms)[22m
 
 == D1 assertions after all Workers stopped ==
 PASS inbox is consistent with processed events: {"orphanInbox":0,"missingInbox":0,"duplicateInbox":0}
 PASS one inbox row per processed event: 4
-PASS sales_daily equals the processed order_items sum: [{"day":"2026-12-08","bookId":2,"qty":1},{"day":"2026-12-08","bookId":3,"qty":2},{"day":"2026-12-08","bookId":4,"qty":1},{"day":"2026-12-15","bookId":2,"qty":1}]
+PASS sales_daily equals the processed order_items sum: [{"day":"2026-12-08","bookId":2,"qty":1},{"day":"2026-12-08","bookId":3,"qty":2},{"day":"2026-12-08","bookId":4,"qty":1},{"day":"2026-12-16","bookId":2,"qty":1}]
 PASS sales_daily has no negative quantity: []
 PASS status fixtures: [{"id":900,"requestKey":"lab3-status-pending","status":"pending"},{"id":901,"requestKey":"lab3-status-processed","status":"processed"}]
 PASS book 2 belongs to two courses: [1,2]

@@ -1,7 +1,3 @@
-
-> online-bookstore-capstone@0.1.0 test:fts
-> node scripts/test-fts.mjs
-
 == Apply 0001 to a fresh isolated D1 ==
 🚣 11 commands executed successfully.
 ┌──────────────────┬────────┐

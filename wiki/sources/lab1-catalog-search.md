@@ -39,7 +39,7 @@ request clears the list so stale results are never shown as current.
 
 ## Actual results (2026-12-15)
 
-- Typecheck 0 errors; build 202.9 kb; unit 27/27; UI 25/25; integration 22/22 + 45/45 +
+- Typecheck 0 errors; build 202.9 kb; unit 28/28; UI 25/25; integration 22/22 + 45/45 +
   38/38.
 - Schema: `0001`–`0004` applied; all foreign keys resolve (`evidence/sql/schema.txt`).
 - Search: `database` → ids `[1,2]` in both `like` and `fts`; `DATABASE` → identical body;

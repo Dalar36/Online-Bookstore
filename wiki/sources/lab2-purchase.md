@@ -61,7 +61,7 @@ not unmounted).
 |---|---|---|
 | Typecheck | exit 0 (src, client, tests) | `evidence/setup/typecheck.txt` |
 | Build | `app.js` 202.9 kb | `evidence/setup/build.txt` |
-| Unit | 27/27 (6 files) | `evidence/tests/unit.txt` |
+| Unit | 28/28 (6 files) | `evidence/tests/unit.txt` |
 | UI | 25/25 (4 files) | `evidence/tests/ui.txt` |
 | FTS5 | 12 checks PASS: backfill, insert, rename, delete, stock-only update, rebuild, no stemming | `evidence/tests/lab2-fts.txt` |
 | Integration | phase A 22/22 (`WRITES_ENABLED=false`), phase B 45/45 (`true`) | `evidence/tests/integration.txt` |

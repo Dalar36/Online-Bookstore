@@ -95,12 +95,13 @@ write-window deploy was active and after the student's restore deploy.
 | `github-ci-runs-d803bf6.json` | GET `.../actions/runs?per_page=10` at 01:39:25Z | raw API response including all six runs `49694174277`, `49692033962`, `49559741648`, `49538942278`, `49534878053`, `49534519859` |
 | `github-ci-run-49694174277.json` | GET `.../actions/runs/49694174277` at 01:39:25Z | raw API response for the CI-run-snapshot commit (`completed`/`success`) |
 | `github-ci-jobs-49694174277.json` | GET `.../actions/runs/49694174277/jobs` | raw API response with per-step conclusions for that run's `verify` job |
+| (no file — verified in chat) | local git + public GitHub REST API, checked 2026-12-16T01:47:21Z | `main` at `2cb8088f6a3206549900b32a8bc653bb9f9d28b8` (CI-run-49694174277 snapshot docs), clean working tree, 307 tracked files / 0 under `evidence/_inherited/`, CI run `49695764370` `completed`/`success` with every `verify` step success, tag `v1.0.0` still at `87b27f4` |
 
 The GitHub/CI files were captured by the agent from local git and the public,
 unauthenticated GitHub REST API; the student performed the init/commit/push/tag commands.
-No PR was opened. Documentation is frozen at the 2026-12-16T01:39:25Z snapshot: later
-docs-only commits run the same `verify` job and are reported in chat rather than
-re-recorded.
+No PR was opened. The `2cb8088` snapshot and run `49695764370` were verified in chat at
+the 2026-12-16T01:47:21Z capture and are not stored as files; the final change commit
+(CHG-004/C-02/T408) triggers one more identical `verify` run, also reported in chat.
 
 Not in this folder because they were **Not run**: forced remote queue retry (AC-EVT-03),
 deployed browser rendering of real AI cards (HTTP/API checks ran), an out-of-domain

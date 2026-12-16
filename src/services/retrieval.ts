@@ -6,7 +6,7 @@ export type VectorMatch = {id: string; score: number};
 export type RankedBook = BookRow & {score: number};
 
 export const TOP_K = 10;
-export const DEFAULT_MIN_SCORE = 0.5;
+export const DEFAULT_MIN_SCORE = 0.6;
 
 // Pure filter used by unit tests: score threshold, positive integer ID, and
 // original Vectorize order preserved.

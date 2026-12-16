@@ -1,0 +1,19 @@
+# T408 - browser Network capture for the university-textbook panel (extension)
+# Captured: 2026-12-16T02:09:46Z UTC in the in-app browser (Chromium) against our local Worker
+# Tab: http://127.0.0.1:8790/ ; Worker log: evidence/browser/dev-server-8790-t408.log
+# Screenshots: course-db301-required-t408.jpeg, course-db301-all-t408.jpeg
+# Data below is copied from the browser Network responses; no value was retyped from memory.
+
+## GET /api/courses -> 200
+{"courses":[{"id":1,"code":"DB301","title":"Database Theory"},{"id":2,"code":"CS201","title":"Application Development"},{"id":3,"code":"AI401","title":"Applied AI"},{"id":4,"code":"EMPTY","title":"No Textbooks Yet"}]}
+
+## GET /api/courses/1/books (default scope, UI shows two "Required" cards) -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true}]}
+
+## GET /api/courses/1/books?all=true (checkbox "Show all textbooks" checked, UI shows Required/Required/Optional) -> 200
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":5,"required":true},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"required":true},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"required":false}]}
+
+## UI observation (from the captured screenshots)
+- Default scope: book 1 "$39.00 / In stock: 5", book 2 "$32.00 / In stock: 3", both labelled Required.
+- `?all=true`: adds book 6 "$42.00 / Sold out", labelled Optional.
+- The rendered price and stock equal the API and D1 values; the client did not compute them.

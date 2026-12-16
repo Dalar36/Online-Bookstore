@@ -16,6 +16,7 @@ const matches = [
   {id: '999', score: 0.88},
   {id: '1', score: 0.85},
   {id: 'invalid', score: 0.80},
+  {id: '4', score: 0.55},
   {id: '3', score: 0.40}
 ];
 
@@ -35,9 +36,10 @@ describe('AC-SEM-01 — ranked D1 hydration', () => {
     expect(response.body.books.every(book => book.title.length > 0)).toBe(true);
   });
 
-  it('drops matches below the approved 0.5 threshold', async () => {
+  it('drops matches below the approved 0.6 threshold', async () => {
     const ids = (await search('relational database design')).body.books.map(book => book.id);
     expect(ids).not.toContain(3);
+    expect(ids).not.toContain(4);
   });
 
   it('returns current D1 price and stock instead of indexed metadata', async () => {

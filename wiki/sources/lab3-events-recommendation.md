@@ -63,7 +63,7 @@ required textbooks and sends `?all=true` only when the checkbox is on.
 |---|---|---|
 | Typecheck | exit 0 (src, client, tests) | `evidence/setup/typecheck.txt` |
 | Build | `app.js` 202.9 kb | `evidence/setup/build.txt` |
-| Unit | 27/27 across 6 files | `evidence/tests/unit.txt` |
+| Unit | 28/28 across 6 files | `evidence/tests/unit.txt` |
 | UI | 25/25 across 4 files | `evidence/tests/ui.txt` |
 | FTS5 regression | 12 checks PASS, Lab 2 behaviour unchanged | `evidence/tests/lab2-fts.txt` |
 | Integration | phase A 22/22, phase B 45/45, phase C 38/38 | `evidence/tests/integration.txt` |
@@ -75,6 +75,7 @@ required textbooks and sends `?all=true` only when the checkbox is on.
 | Idempotency | 200 replay / 409 conflict / 3 × 404 / 409 sold out | `evidence/api/lab3-local-checks.txt` |
 | Semantic + RAG | 503 `DEPENDENCY_UNAVAILABLE` locally, constant message | `evidence/api/lab3-ai-unavailable.txt`, `semantic-503.jpeg` |
 | Extension UI | DB301 required 2, all 3 (optional sold out), `EMPTY` message | `evidence/browser/course-*.jpeg` |
+| T408 browser pass (2026-12-16) | default `GET /api/courses/1/books` ids `[1,2]`, `?all=true` ids `[1,2,6]`; rendered `$39.00/5`, `$32.00/3`, `$42.00/Sold out`; direct SQL matches both scopes | `evidence/browser/network-courses-t408.txt`, `lab3-courses-t408.txt`, `lab3-courses-t408.sql`, `course-db301-*-t408.jpeg` |
 
 Evidence boundary: AI, Vectorize, Queue and the rate limiter are deterministic local
 fakes in phase C, because `wrangler dev --local` disables remote bindings. The browser
@@ -112,7 +113,7 @@ deliberate write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z,
 |---|---|
 | Forced remote queue retry (AC-EVT-03) | No safe failure injection was executed; local fakes prove committed-event, `DependencyError` and retry paths. Real Queue round-trip and controlled cron drain ran without forcing a consumer failure |
 | Deployed browser rendering of real AI cards | Deployed AI routes were checked at HTTP/API level (`remote-ai-real.txt`); deployed browser session rendering the cards was not captured |
-| Out-of-domain recommendation on populated index | Not separately executed; semantic negative control Q6 at threshold 0.5 returned five irrelevant books (0.5149–0.5444), basis of draft CHG-004 (not implemented) |
+| Out-of-domain recommendation on populated index | Not separately executed; semantic negative control Q6 at the old threshold 0.5 returned five irrelevant books (0.5149–0.5444), which led to approved CHG-004 (`0.6`, implemented locally; redeploy and remote re-check pending) |
 | `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
 | Time Travel restore | Irreversible; only the bookmarks were read |
 | Mobile viewport, throttling, screen-reader output; concurrent/load tests | Not attempted, not claimed |

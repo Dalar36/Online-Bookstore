@@ -1,7 +1,7 @@
 # Online Bookstore Constitution
 
 Project: Database Theory and Application capstone — Online Bookstore (React + TypeScript Worker + Cloudflare D1).
-Status: **Proposed — awaiting student approval.** Ratified date is set only after approval.
+Status: **Ratified 2026-12-16 by Zhamsaranov Aldar (2024077).**
 
 ## Core Principles
 
@@ -56,4 +56,6 @@ Only synthetic customers, books and simulated purchases are used. Remote migrati
 
 The constitution supersedes local habits and generated suggestions. Amendments require a documented change record and student approval, and must state which existing work is affected. Any conflict between this constitution and an approved feature specification is resolved in favour of the constitution until the student decides otherwise. Compliance is reviewed at each lab checkpoint.
 
-**Version**: 1.0.0 | **Ratified**: pending student approval | **Last Amended**: 2026-12-01
+**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-01
+
+**Ratification log**: 1.0.0 — 2026-12-16, ratified by Zhamsaranov Aldar (student ID 2024077) without amendments.

@@ -53,7 +53,7 @@ try {
     vars: {
       WRITES_ENABLED: 'true',
       AI_INDEXING_ENABLED: 'true',
-      MIN_SEMANTIC_SCORE: '0.5'
+      MIN_SEMANTIC_SCORE: '0.6'
     }
   };
   await writeFile(join(temp, 'wrangler.false.json'), JSON.stringify(configFalse));

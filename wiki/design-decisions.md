@@ -249,9 +249,10 @@ Status of evidence: Time Travel bookmarks are captured pre-window
 attempted by design. **Still Not run on the deployment**: forced remote queue retry
 (AC-EVT-03; local fakes remain the evidence), deployed browser rendering of real AI cards
 (API-level checks ran), an out-of-domain recommendation on the populated index.
-Threshold observation: Q6 `zzznomatch` returns five books at 0.5149–0.5444 under
-`MIN_SEMANTIC_SCORE=0.5`; draft CHG-004 proposes 0.6 based on these measured scores but
-is not implemented.
+Threshold observation: Q6 `zzznomatch` returned five books at 0.5149–0.5444 under
+the deployed `MIN_SEMANTIC_SCORE=0.5`; that measurement led to CHG-004, approved
+2026-12-16, which sets the default to 0.6 in config, code, spec and tests. The deployed
+Worker still runs 0.5 until the student redeploys; the remote Q6 re-check is pending.
 
 ## DD-022 — Generation model is replaceable; the parser must accept several envelopes
 Status: approved (CHG-003), implemented.

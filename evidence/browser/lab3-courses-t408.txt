@@ -1,0 +1,108 @@
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "code": "DB301",
+        "title": "Database Theory",
+        "book_id": 1,
+        "required": 1
+      },
+      {
+        "id": 1,
+        "code": "DB301",
+        "title": "Database Theory",
+        "book_id": 2,
+        "required": 1
+      },
+      {
+        "id": 1,
+        "code": "DB301",
+        "title": "Database Theory",
+        "book_id": 6,
+        "required": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Systems",
+        "price_cents": 3900,
+        "stock": 5
+      },
+      {
+        "id": 2,
+        "title": "Database Design",
+        "price_cents": 3200,
+        "stock": 3
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Systems",
+        "price_cents": 3900,
+        "stock": 5,
+        "required": 1
+      },
+      {
+        "id": 2,
+        "title": "Database Design",
+        "price_cents": 3200,
+        "stock": 3,
+        "required": 1
+      },
+      {
+        "id": 6,
+        "title": "Advanced SQL",
+        "price_cents": 4200,
+        "stock": 0,
+        "required": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 1,
+        "code": "DB301",
+        "linked_books": 3
+      },
+      {
+        "id": 2,
+        "code": "CS201",
+        "linked_books": 3
+      },
+      {
+        "id": 3,
+        "code": "AI401",
+        "linked_books": 1
+      },
+      {
+        "id": 4,
+        "code": "EMPTY",
+        "linked_books": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

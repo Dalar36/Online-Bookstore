@@ -177,7 +177,7 @@ await env.DB.batch([
   - hydrate with one parameterized `IN (?,…)` query, preserve Vectorize order via a `Map`;
   - drop IDs absent from D1;
   - return current `priceCents` and `stock`.
-- `MIN_SEMANTIC_SCORE` comes from `env.MIN_SEMANTIC_SCORE`, parsed as a finite number in `[0,1]`; invalid → 0.5.
+- `MIN_SEMANTIC_SCORE` comes from `env.MIN_SEMANTIC_SCORE`, parsed as a finite number in `[0,1]`; invalid → 0.6 (CHG-004).
 - `GET /api/books/semantic` validates `q` (trim, 1–500) and returns `{books:[RankedBook]}`.
 - AI/Vectorize exceptions map to 503 `DEPENDENCY_UNAVAILABLE`; provider text never reaches the client.
 

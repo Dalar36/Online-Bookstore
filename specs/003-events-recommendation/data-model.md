@@ -197,7 +197,7 @@ No row → the route returns the same 404 as a missing order, regardless of whet
 | `id` | `String(books.id)` | Vectorize IDs are strings; parse with `^[1-9]\d*$` + safe integer |
 | `values` | 384 floats | `@cf/baai/bge-small-en-v1.5`; verify dimension before creating an index |
 | metadata | none required | Do not store price/stock as authoritative metadata |
-| `score` | query-time cosine similarity | Filtered by `MIN_SEMANTIC_SCORE` (default 0.5) |
+| `score` | query-time cosine similarity | Filtered by `MIN_SEMANTIC_SCORE` (default 0.6, CHG-004) |
 
 Lifecycle:
 

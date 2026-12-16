@@ -119,13 +119,13 @@ try {
   const base = {name: 'bookstore-lab3-api', compatibility_date: '2025-11-15', assets, d1_databases: d1};
   await writeFile(join(temp, 'wrangler.false.json'), JSON.stringify({
     ...base, main: 'src/index.ts',
-    vars: {WRITES_ENABLED: 'false', AI_INDEXING_ENABLED: 'false', MIN_SEMANTIC_SCORE: '0.5'}
+    vars: {WRITES_ENABLED: 'false', AI_INDEXING_ENABLED: 'false', MIN_SEMANTIC_SCORE: '0.6'}
   }));
   await writeFile(join(temp, 'wrangler.lab3.json'), JSON.stringify({
     ...base,
     name: 'bookstore-lab3-api-fake',
     main: 'tests/workers/lab3-worker.ts',
-    vars: {WRITES_ENABLED: 'true', AI_INDEXING_ENABLED: 'true', MIN_SEMANTIC_SCORE: '0.5'}
+    vars: {WRITES_ENABLED: 'true', AI_INDEXING_ENABLED: 'true', MIN_SEMANTIC_SCORE: '0.6'}
   }));
 
   log('== Prepare isolated D1 ==');

@@ -160,6 +160,7 @@ The 13 common criteria are preserved exactly in intent. Local evidence and deplo
 | AC-EVT-05 | `GET /api/orders/:id/status` with key | matching key → status; missing/wrong/unknown → identical 404 |
 | AC-SEM-01 | natural-language query | ranked, existing D1 book records only |
 | AC-SEM-02 | stale/missing vector ID; changed D1 row | stale IDs filtered; price/stock from current D1 |
+| AC-SEM-03 | negative-control query below the approved `0.6` threshold | HTTP 200 with an empty `books` array; no unrelated book is returned |
 | AC-RAG-01 | model recommends IDs | only IDs from verified retrieved D1 records survive |
 | AC-RAG-02 | model output and rendered card | displayed price/stock come from current D1, never the model |
 | AC-RAG-03 | no verified book passes threshold | explicit no-match response, no generation call |
@@ -192,7 +193,7 @@ The 13 common criteria are preserved exactly in intent. Local evidence and deplo
 
 - **FR-SEM-01**: `GET /api/books/semantic?q=<text>` MUST trim `q`, require 1–500 characters, and return 400 `INVALID_INPUT` otherwise.
 - **FR-SEM-02**: The query MUST be embedded with `@cf/baai/bge-small-en-v1.5` (384 dimensions) or another student-approved model whose dimension matches the index.
-- **FR-SEM-03**: Vectorize MUST be queried with `topK: 10`; results below `MIN_SEMANTIC_SCORE` (default `0.5`, configurable) MUST be dropped.
+- **FR-SEM-03**: Vectorize MUST be queried with `topK: 10`; results below `MIN_SEMANTIC_SCORE` (default `0.6`, configurable) MUST be dropped. The `0.6` default is CHG-004, approved by the student on 2026-12-16 after the measured negative control returned unrelated books at `0.5`.
 - **FR-SEM-04**: Vector IDs MUST match `^[1-9]\d*$`, be `Number.isSafeInteger`, and hydrate from D1 with parameterized SQL. Missing IDs MUST be dropped; Vectorize ranking MUST be preserved.
 - **FR-SEM-05**: The response MUST be `{"books":[{id,title,author,description,priceCents,stock,score}]}` with current D1 `priceCents`/`stock`.
 - **FR-SEM-06**: AI/Vectorize failures MUST return 503 `DEPENDENCY_UNAVAILABLE`; provider payloads and stack traces MUST NOT reach the client.
@@ -274,7 +275,7 @@ If approved, `specs/004-individual-extension/spec.md` is updated to Approved and
 1. **Extension (CHG-002) approved**: add `required`, return only required textbooks by default, `?all=true` returns every linked textbook, add AC-EXT-06 and a write-guarded link endpoint. `specs/004-individual-extension/spec.md` is updated and approved with this change.
 2. **AI/Vectorize path**: the student is providing access to a Cloudflare account; the Queue and the two Vectorize indexes are created only after the student confirms the exact names and runs/authorizes the commands. Local deterministic fakes cover the ordinary test suite; the real-account test is a separate opt-in check.
 3. **Out-of-stock books**: included in semantic and RAG results with the real `stock: 0` and a visible out-of-stock label.
-4. **Relevance threshold**: `MIN_SEMANTIC_SCORE = 0.5`, configurable by environment variable; real calibration is recorded only after the real-account run.
+4. **Relevance threshold**: `MIN_SEMANTIC_SCORE = 0.6` (CHG-004, approved 2026-12-16), configurable by environment variable; the calibration used the real-account scores recorded in `docs/search-evaluation.md`.
 5. **Rate limiting**: Cloudflare Rate Limiting binding `AI_LIMITER`, 10 requests per 60 seconds per client key, before any AI call; 429 `RATE_LIMITED` on excess.
 6. **Generation model**: `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (CHG-003), subject to the real-account availability check. The originally planned `@cf/meta/llama-3.1-8b-instruct` was deprecated by Cloudflare on 2026-05-30 and returned error 5028 on the real account.
 7. **No public manual drain endpoint**: the scheduled trigger is the production mechanism; deterministic duplicate/failure tests use a test-only Worker that is never deployed.

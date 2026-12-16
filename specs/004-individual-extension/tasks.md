@@ -2,7 +2,7 @@
 
 **Feature**: `004-individual-extension`
 
-**Status (2026-12-08)**: CHG-002 approved; T401–T407 and T409 executed locally. T408 (browser journey) was not captured and `core-b` remains untagged; remote rows are `Not run`.
+**Status (2026-12-16)**: CHG-002 approved; T401–T407 and T409 executed locally. T408 is **closed** on 2026-12-16 with a local browser pass: DB301 default scope returned books 1,2 and `?all=true` returned 1,2,6, the rendered cards matched direct SQL price/stock, and the Network responses and screenshots are recorded in `evidence/browser/`. `core-b` remains untagged; remote rows are `Not run` except where the Lab 3 deployment evidence applies.
 
 The extension is implemented inside the Lab 3 branch. Shared runner, config and evidence tasks are in `specs/003-events-recommendation/tasks.md`; the mapping is noted per task.
 
@@ -13,7 +13,7 @@ The extension is implemented inside the Lab 3 branch. Shared runner, config and 
 - [x] **T405** — Implement `client/components/ExtensionPanel.tsx` and wire it in `App.tsx`/styles (T323–T324): course list, required default, `all=true` checkbox, loading/empty/error, D1 price/stock, detail navigation.
 - [x] **T406** — Add `tests/integration/extension.test.ts` (T328) and extension UI tests (T332): AC-EXT-01…06, duplicate 409, unknown 404, empty boundary, required/all, write-disabled 403.
 - [x] **T407** — Extend `scripts/assert-lab3-db.mjs` and `scripts/lab3-api-check.mjs` (T334–T335) with junction uniqueness, cross-course membership and extension API responses; save evidence.
-- [ ] **T408** — Browser journey (T336): select courses, verify required/all IDs and price/stock against direct SQL; capture screenshots and Network.
+- [x] **T408** — Browser journey (T336): select courses, verify required/all IDs and price/stock against direct SQL; capture screenshots and Network. Executed locally 2026-12-16 on the in-app browser: `GET /api/courses/1/books` → ids `[1,2]`, `?all=true` → ids `[1,2,6]`; UI cards `39.00/5`, `32.00/3`, `42.00/sold out`; SQL agrees (`evidence/browser/network-courses-t408.txt`, `lab3-courses-t408.txt`, `lab3-courses-t408.sql`, `course-db301-required-t408.jpeg`, `course-db301-all-t408.jpeg`, Worker log `dev-server-8790-t408.log`).
 - [x] **T409** — Update traceability AC-EXT-01…06 and wiki only from executed evidence (T340–T341); mark remote rows `Not run`.
 
 ## AC map

@@ -16,7 +16,7 @@ demo index, paced so the real `AI_LIMITER` was not tripped.
 |---|---|---|---|---|
 | LIKE | 30 | 5.72 ms | 4.64–15.15 ms | title/author substring only |
 | FTS5 | 30 | 5.62 ms | 4.28–11.29 ms | title/author tokens, bm25 ranking |
-| vector | 30 | 543.64 ms | 455.26–671.89 ms | real Workers AI embedding + Vectorize + D1 hydration; threshold 0.5 |
+| vector | 30 | 543.64 ms | 455.26–671.89 ms | real Workers AI embedding + Vectorize + D1 hydration; this run used the then-default threshold 0.5 (CHG-004 later set 0.6) |
 
 - Q1 `database` → 1, 2 for lexical modes; vector `1,2,6,5,3` (scores 0.7660 … 0.5024).
 - Q2 `alex kim` → 1, 6 for lexical modes; vector `6,1,2,5` (0.7220, 0.6570, 0.5120, 0.5108).
@@ -41,11 +41,12 @@ are not scalability evidence.
    answers Q4/Q5 — that gap is why the semantic path exists; the vector path answered
    both with the relevant book(s) at the top, at roughly two orders of magnitude more
    latency (network + embedding + Vectorize).
-2. **Threshold question is now measured:** at default `MIN_SEMANTIC_SCORE=0.5` the
-   negative control returned five irrelevant books. A `0.6` cutoff would make Q6 empty
-   while keeping every relevant expected id for Q1–Q5 (lowest relevant score is book 1
-   in Q2 at `0.6570`). Draft CHG-004 records this basis; **no config/spec/code change was
-   made** — the student decides, and the deployed default stays `0.5`.
+2. **Threshold question is measured and decided:** at the run's default
+   `MIN_SEMANTIC_SCORE=0.5` the negative control returned five irrelevant books. A `0.6`
+   cutoff makes Q6 empty while keeping every relevant expected id for Q1–Q5 (lowest
+   relevant score is book 1 in Q2 at `0.6570`). CHG-004 was approved on 2026-12-16; the
+   config, code default, spec and tests now use `0.6`, and the local boundary tests pass.
+   The deployed default is still `0.5` until the student redeploys.
 3. Prices and stock in any semantic result come from D1 after hydration, never from the
    vector index (`design-decisions.md` DD-017, DD-021); the deployed AI check confirmed
    16/16 hydrated cards matched `/api/books/:id` (`evidence/deployments/remote-ai-real.txt`).

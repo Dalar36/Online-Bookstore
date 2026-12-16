@@ -6,7 +6,7 @@
 const BASE = process.env.TEST_BASE_URL;
 if (!BASE) throw new Error('Run npm run test:integration (isolated local Worker).');
 
-export const THRESHOLD = 0.5;
+export const THRESHOLD = 0.6;
 
 export type BookJson = {
   id: number;

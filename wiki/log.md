@@ -143,3 +143,28 @@ history is not imported.
   `verify` job and are reported in chat. No product code changed, so no local suite was
   re-run.
 - Outstanding: CHG-004, C-02 and T408 decisions remain with the student.
+
+## 2026-12-16 — Student decisions: CHG-004 `0.6`, ratified constitution, T408 closed
+
+- Action: implemented the student's four approved decisions and propagated the results
+  into specs, docs, wiki and evidence index.
+- Decisions: CHG-004 accepted (`MIN_SEMANTIC_SCORE=0.6`); constitution `C-02` ratified by
+  Zhamsaranov Aldar (2024077); `T408` closed with a local browser pass; tag `v1.0.0` kept
+  at `87b27f4` (optional `core-b` not created).
+- Code/config: `wrangler.jsonc` and `src/services/retrieval.ts` default `0.6`;
+  `tests/unit/retrieval.test.ts` boundary cases 0.55/0.59 dropped and 0.6/0.657 kept,
+  invalid env → 0.6; `tests/integration/semantic.test.ts`, `tests/helpers/lab3.ts`,
+  `scripts/test-integration.mjs`, `scripts/search-eval.mjs` and
+  `scripts/lab3-api-check.mjs` aligned. Spec `FR-SEM-03` default 0.6 plus new
+  `AC-SEM-03`.
+- Local verification after the change: typecheck 0, build 202.9 kb, unit **28/28**, UI
+  25/25, FTS `RESULT: PASS`, integration 22+45+38 PASS, negative control PASS,
+  `api:check` and `api:check:lab3` exit 0 (`RESULT: PASS`).
+- T408 evidence: `network-courses-t408.txt` (default `[1,2]`, `?all=true` `[1,2,6]`),
+  `lab3-courses-t408.sql`/`.txt` direct SQL, `course-db301-required-t408.jpeg`,
+  `course-db301-all-t408.jpeg`, `dev-server-8790-t408.log`.
+- Repository at capture: `main` `2cb8088` at 2026-12-16T01:47:21Z, 307 tracked files,
+  seven green CI runs; the CHG-004 commitment triggers one more `verify` run reported in
+  chat. Deployed Worker still runs `0.5` until the student redeploys.
+- Outstanding: student commit/push, `npx wrangler deploy`, then remote Q6/recommendation
+  re-check on the populated index; forced remote retry remains **Not run**.

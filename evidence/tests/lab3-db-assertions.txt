@@ -1,6 +1,6 @@
 PASS inbox is consistent with processed events: {"orphanInbox":0,"missingInbox":0,"duplicateInbox":0}
 PASS one inbox row per processed event: 4
-PASS sales_daily equals the processed order_items sum: [{"day":"2026-12-08","bookId":2,"qty":1},{"day":"2026-12-08","bookId":3,"qty":2},{"day":"2026-12-08","bookId":4,"qty":1},{"day":"2026-12-15","bookId":2,"qty":1}]
+PASS sales_daily equals the processed order_items sum: [{"day":"2026-12-08","bookId":2,"qty":1},{"day":"2026-12-08","bookId":3,"qty":2},{"day":"2026-12-08","bookId":4,"qty":1},{"day":"2026-12-16","bookId":2,"qty":1}]
 PASS sales_daily has no negative quantity: []
 PASS status fixtures: [{"id":900,"requestKey":"lab3-status-pending","status":"pending"},{"id":901,"requestKey":"lab3-status-processed","status":"processed"}]
 PASS book 2 belongs to two courses: [1,2]

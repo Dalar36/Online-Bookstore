@@ -122,8 +122,8 @@ populated our demo index (6 vectors) the restored read-only deployment answered 
 `POST /api/recommendations` in 2439 ms with a non-empty answer and book 1 whose
 `priceCents 3900` / `stock 4` matched `/api/books/1` from D1 (`evidence/deployments/
 remote-ai-real.txt`). The negative control `zzznomatch` still returned five unrelated
-books at threshold 0.5 (scores 0.5149–0.5444), which is why CHG-004 is now a measured
-proposal awaiting my decision rather than a guess.
+books at the old threshold 0.5 (scores 0.5149–0.5444), which is why CHG-004 became a
+measured proposal; I approved it on 2026-12-16, and the local default is now 0.6.
 
 ## 7. Verification evidence
 
@@ -133,7 +133,7 @@ Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/
 |---|---|---|
 | Typecheck | 0 errors (src, client, tests) | `evidence/setup/typecheck.txt` |
 | Build | `app.js` 202.9 kb / 207,757 bytes | `evidence/setup/build.txt` |
-| Unit | 27/27 in 6 files | `evidence/tests/unit.txt` |
+| Unit | 28/28 in 6 files | `evidence/tests/unit.txt` |
 | UI components | 25/25 in 4 files | `evidence/tests/ui.txt` |
 | FTS5 | 12 checks PASS (backfill, triggers, rebuild) | `evidence/tests/lab2-fts.txt` |
 | Integration | 22/22 + 45/45 + 38/38 | `evidence/tests/integration.txt` |
@@ -147,7 +147,7 @@ Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/
 | Deployed AI routes on the populated index | semantic Q5 `200` ids `1,2,6,5,3` scores 0.8178…0.5167, Q4 `200` ids `2,1,6,5,3` scores 0.7259…0.5010, Q6 `zzznomatch` returns five books 0.5149–0.5444 at threshold 0.5; recommendation `200` in 2439 ms with non-empty answer and book 1 D1 values; 16/16 hydration checks `MATCH`. Earlier empty-index checks answered `{"books":[]}` / explicit no-match | `evidence/deployments/remote-ai-real.txt`, `remote-semantic.txt`, `remote-recommendation.txt` |
 | Deployed rate limiter | 12-call bursts: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11); clean empty-index rejection 48–66 ms, populated-index allowed mean 542 ms, rejection 12 ms | `evidence/deployments/remote-rate-limit-populated.txt`, `remote-rate-limit-clean.txt` |
 | Deployed Time Travel | pre-window bookmark `00000004-…` and final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `evidence/deployments/time-travel.txt`, `time-travel-final.txt` |
-| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `d803bf6c802d8a822ef0016a9421f6c47975c8d2` at the 2026-12-16T01:39:25Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457` = CI-recording docs, `d803bf6` = CI-run snapshot), clean working tree at capture, 303 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`), `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`), `49692033962` (`main` @ `12fb457`) and `49694174277` (`main` @ `d803bf6`) all `completed`/`success`; tag `v1.0.0` still points at `87b27f4` | `evidence/deployments/github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json`, earlier `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` and `github-ci.txt` |
+| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `2cb8088f6a3206549900b32a8bc653bb9f9d28b8` at the 2026-12-16T01:47:21Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457`, `d803bf6`, `2cb8088` = CI-recording docs and snapshots), clean working tree at capture, 307 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`), `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`), `49692033962` (`main` @ `12fb457`), `49694174277` (`main` @ `d803bf6`) and `49695764370` (`main` @ `2cb8088`) all `completed`/`success`; tag `v1.0.0` still points at `87b27f4` | `evidence/deployments/github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json`, earlier `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` and `github-ci.txt`; the seventh run was verified in chat |
 
 Not run: forced remote queue retry (AC-EVT-03; local fakes prove committed-event and retry
 paths), deployed *browser* rendering of real AI cards (deployed API/server-side checks
@@ -165,11 +165,11 @@ they are executed and their output is recorded.
   write-guarded link endpoint.
 - **CHG-003** (approved 2026-12-08): the generation model was replaced after Cloudflare
   deprecated the approved one, and the parser accepts three response envelopes.
-- **CHG-004** is proposed but **not implemented**: our own deployed vector measurement
-  showed that `MIN_SEMANTIC_SCORE=0.5` lets `zzznomatch` return five books at
-  0.5149–0.5444, while a `0.6` cutoff would empty Q6 and keep every relevant expected id
-  for Q1–Q5 (lowest relevant score 0.6570). The decision (and any spec/config change) is
-  left to me as the student.
+- **CHG-004** (approved 2026-12-16): our own deployed vector measurement showed that
+  `MIN_SEMANTIC_SCORE=0.5` lets `zzznomatch` return five books at 0.5149–0.5444, while a
+  `0.6` cutoff empties Q6 and keeps every relevant expected id for Q1–Q5 (lowest relevant
+  score 0.6570). The config, code default, spec and tests now use `0.6`; the redeploy and
+  remote re-check are the remaining step.
 
 ## 9. Project wiki
 
@@ -192,17 +192,19 @@ points at a repo path, an AC and an actual result.
   real semantic/recommendation answers with D1 hydration checks, the full remote search
   evaluation and populated-index rate-limit burst. Repository is pushed with green CI on
   `main` (write-window evidence + docs pushed as `0d5e7f8` with CI `49559741648` green,
-  CI-recording docs as `12fb457` with CI `49692033962` green, then the CI-run snapshot as
-  `d803bf6` with CI `49694174277` green) and tag `v1.0.0`
-  (`evidence/deployments/github-ci-push-d803bf6.txt`). **Not run**:
+  CI-recording docs as `12fb457` with CI `49692033962` green, the CI-run snapshot as
+  `d803bf6` with CI `49694174277` green, and the CI-run-snapshot docs as `2cb8088` with CI
+  `49695764370` green) and tag `v1.0.0`
+  (`evidence/deployments/github-ci-push-d803bf6.txt`; the seventh run was verified in
+  chat). **Not run**:
   forced remote queue retry (AC-EVT-03), deployed browser rendering of real AI cards, an
   out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time
   Travel restore. Not attempted and not claimed: mobile viewport, throttling,
   screen-reader output.
-- **Semantic threshold.** A fixed 0.5 cosine threshold is not domain-independent. Our
-  measured scores show `zzznomatch` clears 0.5; a 0.6 cutoff would remove it while keeping
-  every relevant expected hit in this six-book corpus, but the choice and any config/spec
-  change remain a pending student decision (CHG-004, not implemented).
+- **Semantic threshold.** A fixed cosine threshold is not domain-independent. Our measured
+  scores show `zzznomatch` cleared 0.5; I approved `0.6`, which removes it while keeping
+  every relevant expected hit in this six-book corpus. The value is index-specific and
+  should be re-calibrated if the model or corpus changes.
 - **Scale.** LIKE/FTS5 timings come from a six-row local database; vector timings come
   from six-vector sequential requests to the deployed Worker (543.64 ms median including
   network and pacing). None is a load test. FTS5 over a large book table and Vectorize
@@ -215,11 +217,9 @@ points at a repo path, an AC and an actual result.
   policy is Wrangler's default. Cron drains at most 50 events per tick by design; the
   deployed cron observation used a controlled `published_at = NULL` reset on an
   already-processed event, not a natural crash.
-- **Next steps.** The write-window evidence and docs were pushed as `0d5e7f8`
-  (CI `49559741648` green), the CI-recording docs as `12fb457` (CI `49692033962` green)
-  and the CI-run snapshot as `d803bf6` (CI `49694174277` green); documentation is frozen at
-  the 2026-12-16T01:39:25Z snapshot, so later docs-only commits run the same `verify` job
-  and are reported in chat. Decide CHG-004 from the measured scores, consider whether a
-  safe forced remote retry plan and deployed browser capture are worth adding, and keep tag
-  `v1.0.0` at `87b27f4` unless the course requires moving it to include all remote
-  evidence.
+- **Next steps.** `main` is at `2cb8088` with seven green CI runs; the final change commit
+  (CHG-004 `0.6`, ratified constitution, closed T408) adds one more run verified in chat.
+  Remaining actions: redeploy the read-only Worker so the `0.6` default is live and re-run
+  the remote Q6 check; decide whether to add a `core-b` tag on the final commit; and keep
+  `v1.0.0` at `87b27f4` unless the course requires otherwise. A forced remote retry and a
+  deployed browser AI-card capture remain optional/Not run.

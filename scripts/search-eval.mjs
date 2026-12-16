@@ -183,7 +183,7 @@ try {
       database_id: '00000000-0000-0000-0000-000000000005',
       migrations_dir: 'migrations'
     }],
-    vars: {WRITES_ENABLED: 'false', AI_INDEXING_ENABLED: 'false', MIN_SEMANTIC_SCORE: '0.5'}
+    vars: {WRITES_ENABLED: 'false', AI_INDEXING_ENABLED: 'false', MIN_SEMANTIC_SCORE: '0.6'}
   }));
 
   log('== prepare isolated local D1 ==');

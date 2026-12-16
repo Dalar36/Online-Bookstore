@@ -23,7 +23,8 @@ rows: `evidence/search/search-eval.json` (`generatedAt` 2026-12-15T13:22:41.202Z
   retried after 65 s.
 - Three retrieval modes: `LIKE` (title/author substring), `FTS5` (`books_fts`,
   bm25 ordering), vector (real Workers AI embedding + Vectorize query + D1
-  hydration, threshold `MIN_SEMANTIC_SCORE=0.5`).
+  hydration; this run used the then-default `MIN_SEMANTIC_SCORE=0.5`, CHG-004 later
+  raised the default to `0.6`).
 - 6 fixed queries with a relevance set defined **before** the run, 5 trials each:
   30 timed requests per mode (90 total).
 - Precision@3 and @5 use the fixed relevance set; recall@5 is computed the same
@@ -101,7 +102,7 @@ From `evidence/search/search-eval.txt`:
    is slightly faster and much more stable (max 11.29 ms vs 15.15 ms for LIKE),
    because LIKE cannot use an index. The vector mode also returns every relevant
    id within the top results (Q1 `1,2`; Q2 `6,1`; Q3 `6` at rank 2), with recall
-   1.00, but it returns extra candidates above the 0.5 threshold and costs about
+   1.00, but it returns extra candidates above the run's 0.5 threshold and costs about
    two orders of magnitude more latency.
 2. **Semantic gap (Q4, Q5).** `normalization ERD` lives in book 2's description
    and `beginner relational database` has no literal title match, so LIKE and
@@ -109,15 +110,16 @@ From `evidence/search/search-eval.txt`:
    (0.7259) and books 1 and 2 first for Q5 (0.8178, 0.6777) — this is the gap the
    semantic path exists to close.
 3. **Negative control (Q6).** LIKE and FTS5 return empty for `zzznomatch`. The
-   vector path at the current default `MIN_SEMANTIC_SCORE=0.5` returns five
+   vector path at the run's default `MIN_SEMANTIC_SCORE=0.5` returned five
    unrelated books with scores 0.5149–0.5444 (`evidence/search/search-eval.json`;
    the same query through the deployed API in `remote-ai-real.txt` returned five
-   books, 0.5149–0.5444). A threshold of `0.6` would make Q6 empty while keeping
+   books, 0.5149–0.5444). A threshold of `0.6` makes Q6 empty while keeping
    **every** relevant expected id for Q1–Q5 (the lowest relevant score is book 1
    for Q2 at 0.6570); extraneous above-threshold hits would remain in Q1/Q3/Q5.
-   That is the measured basis for the pending CHG-004 proposal in
-   `docs/changes.md`; the deployed config is unchanged at `0.5` until the student
-   approves a change.
+   That measurement led to **CHG-004**, approved by the student on 2026-12-16:
+   `0.6` is now the config and code default, and the local unit/integration suites
+   prove the boundary. The deployed Worker still runs `0.5` until the student
+   redeploys; the remote Q6 re-check is pending that deploy.
 4. **Precision numbers.** P@3/P@5 look low because the relevance sets are tiny
    (1–2 ids) while the cutoff is fixed at 3/5; recall is 1.00 whenever the
    relevant ids are found. Vector precision at this threshold is limited by the

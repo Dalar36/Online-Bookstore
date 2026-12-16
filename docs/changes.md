@@ -5,7 +5,7 @@
 | CHG-001 | 2026-12-01 | FR-SEARCH-07 (400 for missing/empty/long query) | padded query silently returned nothing; whitespace-only query accepted | trim before validation; AC-SEARCH-06/06b/06c | Approved 2026-12-02 | `evidence/api/api-search-whitespace-after.txt`, `api-search-whitespace-only-400.txt`, `api-search-alex-kim.txt` |
 | CHG-002 | 2026-12-08 | draft `specs/004-individual-extension/spec.md` | no way to separate compulsory textbooks from optional reading | `course_books.required`, required-only default, `?all=true`, guarded `POST` | Approved 2026-12-08 | `evidence/api/api-course-1-books.txt`, `api-course-1-books-all.txt`, `evidence/tests/lab3-db-assertions.txt` |
 | CHG-003 | 2026-12-08 | FR-RAG-07 pinned a generation model | the pinned model was deprecated by Cloudflare (error `5028`), observed on the sample deployment | switch to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, accept several response envelopes | Approved 2026-12-08 | local fakes + 4 envelope unit tests; real deployed generation check 2026-12-15: `200` in 2439 ms, non-empty answer, book 1 D1 price/stock matched (`evidence/deployments/remote-ai-real.txt`) |
-| CHG-004 | 2026-12-09 | FR-SEM-03 default `MIN_SEMANTIC_SCORE=0.5` | sample account showed an out-of-domain query above 0.5; our own deployed measurement confirms `zzznomatch` clears 0.5 (scores 0.5149–0.5444) | raise the default to 0.6 **after** our own measurement | **Pending** — student decision; not implemented | Measured here 2026-12-15 on our demo index: `evidence/search/search-eval.json`, `evidence/deployments/remote-ai-real.txt`; a 0.6 cutoff removes Q6 while keeping every relevant expected id for Q1–Q5 |
+| CHG-004 | 2026-12-09 | FR-SEM-03 default `MIN_SEMANTIC_SCORE=0.5` | sample account showed an out-of-domain query above 0.5; our own deployed measurement confirms `zzznomatch` clears 0.5 (scores 0.5149–0.5444) | raise the default to 0.6 and add AC-SEM-03 | Approved 2026-12-16 | Implemented locally (`wrangler.jsonc`, `DEFAULT_MIN_SCORE`, unit/integration thresholds); measured basis `evidence/search/search-eval.json`, `evidence/deployments/remote-ai-real.txt`; a 0.6 cutoff removes Q6 while keeping every relevant expected id for Q1–Q5 |
 
 ## CHG-001 — Trim surrounding whitespace in keyword search
 
@@ -92,7 +92,8 @@
 - **Implemented**: `src/services/recommendation.ts` (`GENERATION_MODEL`,
   `extractModelOutput`, `max_tokens: 512`, `temperature: 0.2`),
   `tests/unit/recommendation.test.ts` (4 envelope tests), spec FR-RAG-07 and plan.
-- **Local verification**: unit 27/27 includes the four envelope tests; the AI path itself
+- **Local verification**: unit 28/28 now includes the four envelope tests (the suite had
+  27 tests when this change landed); the AI path itself
   returns `503 DEPENDENCY_UNAVAILABLE` locally (`evidence/api/lab3-ai-unavailable.txt`).
 - **Real-account verification (2026-12-15, populated demo index, restored read-only
   deployment `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`)**: `POST /api/recommendations` with
@@ -106,12 +107,12 @@
 - **Not verified separately**: an out-of-domain recommendation on the populated index was
   not run (see CHG-004).
 
-## CHG-004 — Semantic similarity threshold (proposed, not implemented)
+## CHG-004 — Semantic similarity threshold (approved 2026-12-16)
 
-- **Original requirement**: FR-SEM-03 sets `MIN_SEMANTIC_SCORE` to a default of `0.5`
+- **Original requirement**: FR-SEM-03 set `MIN_SEMANTIC_SCORE` to a default of `0.5`
   (configurable). AC-SEM-01 requires ranked existing D1 records; it does not define what
   happens when nothing is relevant.
-- **Observation that motivated the draft**: on the sample account's demo index the
+- **Observation that motivated the change**: on the sample account's demo index the
   negative-control query `zzznomatch` returned five books with scores 0.5149–0.5444, and
   a 0.6 threshold would have kept every relevant hit while removing those five.
 - **Our own measurement (2026-12-15, populated demo index, real Workers AI + Vectorize)**:
@@ -125,16 +126,19 @@
   Q5 `1:0.8178`/`2:0.6777`). Extraneous above-threshold hits in Q1/Q3/Q5 would remain.
   The complete score table and the LIKE/FTS5/vector medians (`5.72 / 5.62 / 543.64 ms`,
   n=30 each, 0 failures) are in `docs/search-evaluation.md`.
-- **Why the change is not implemented**: the decision belongs to the student; the deployed
-  config (`restore-read-only-deploy.txt`, `wrangler.jsonc`) and the spec still use `0.5`.
-  No code, config or spec was changed for this observation.
-- **Proposed change (if approved)**: raise the default `MIN_SEMANTIC_SCORE` to `0.6` for
-  the demo deployment (an environment variable, no code constant) and record in the spec
-  that the default is index-specific and must be re-calibrated when the embedding model or
-  corpus changes.
-- **Proposed ACs**: AC-SEM-03 `?q=zzznomatch` → 200 `{"books":[]}`; AC-SEM-04
-  out-of-domain recommendation → explicit no-match answer without a generation call.
+- **Decision (2026-12-16)**: the student approved raising the default to `0.6`. The
+  change is implemented in `wrangler.jsonc` (`MIN_SEMANTIC_SCORE`) and
+  `src/services/retrieval.ts` (`DEFAULT_MIN_SCORE`, used only when the env value is
+  missing or invalid), with the spec default updated to `0.6` and a new AC-SEM-03.
+- **Implemented change**: `MIN_SEMANTIC_SCORE=0.6`; malformed/absent env values fall back
+  to `0.6`; a negative-control semantic query returns `200 {"books":[]}` at the new
+  default. The value is index-specific and must be re-calibrated when the embedding model
+  or corpus changes.
+- **Implemented ACs**: AC-SEM-03 `?q=zzznomatch` → 200 `{"books":[]}`; the existing
+  AC-RAG-03 already covers the out-of-domain recommendation no-match without generation.
 - **API / DB / UI impact**: none beyond the threshold value.
-- **Approval**: **Pending — draft only. No spec, config or code has been changed.**
-- **Evidence**: `docs/search-evaluation.md` §§2–4, `evidence/search/search-eval.json`,
-  `evidence/deployments/remote-ai-real.txt`, `docs/spec-convergence.md` §3.3.
+- **Approval**: **Approved by the student on 2026-12-16.**
+- **Evidence**: local unit/integration suites (threshold boundary, 0.55/0.59 dropped,
+  0.6/0.657 kept), `docs/search-evaluation.md` §§2–4, `evidence/search/search-eval.json`,
+  `evidence/deployments/remote-ai-real.txt`, `docs/spec-convergence.md` §3.3; the remote
+  re-check on the redeployed Worker is recorded after the student deploy.
