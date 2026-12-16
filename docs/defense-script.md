@@ -37,7 +37,7 @@ release".
 | 14 | | Median latency and P@k | 5.72 / 5.62 / 543.64 ms; P@3, P@5 per query | done for three modes |
 | 15 | | Explain SQL query plans | `EXPLAIN QUERY PLAN` in `evidence/search/search-eval.txt` | done |
 | 16 | | Complete the evaluation document | `docs/search-evaluation.md` | done |
-| 17 | GitHub | Real CI result (no PR planned) | repo `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a6964` at the 13:31:31Z snapshot, tag `v1.0.0` at `87b27f4` pushed; CI runs `49534519859` (`main`), `49534878053` (tag) and `49538942278` (`main` `b6a6964`) all `success` (`evidence/deployments/github-ci-current.txt`) | done |
+| 17 | GitHub | Real CI result (no PR planned) | repo `https://github.com/Dalar36/Online-Bookstore`, `main` at `0d5e7f8` at the 14:17:01Z snapshot (write-window evidence + docs), tag `v1.0.0` at `87b27f4` pushed; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag), `49538942278` (`main` @ `b6a6964`) and `49559741648` (`main` @ `0d5e7f8`) all `success` (`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt`) | done |
 | 18 | Deployment | Remote Time Travel bookmarks | pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted (`time-travel.txt`, `time-travel-final.txt`) | done |
 | 19 | | Actual Cloudflare URL | `https://online-bookstore-2024077.2024077-f08.workers.dev`, restored read-only version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (write window `213cfb54-44ee-4c94-9d9f-e08f15df6599`) | done |
 | 20 | | Remote read-only smoke | restored: health 200, `GET /api/books/1` price 3900 stock 4, `POST /api/orders` and `POST /api/dev/reindex` 403 `WRITES_DISABLED`; earlier static 3 × 200 (`restore-read-only.txt`, `smoke-read-only.txt`, `remote-static.txt`) | done |
@@ -197,8 +197,8 @@ Evidence: `evidence/browser/course-db301-required.jpeg`, `course-db301-all.jpeg`
 
 ### 2.8. CI and deployment (30 s)
 
-Say exactly this: «Репозиторий запушен в GitHub, main на коммите b6a6964, тег v1.0.0 на
-87b27f4. Все три прогона Actions зелёные: два на main и один на теге — npm ci,
+Say exactly this: «Репозиторий запушен в GitHub, main на коммите 0d5e7f8, тег v1.0.0 на
+87b27f4. Все четыре прогона Actions зелёные: три на main и один на теге — npm ci,
 generate-types, typecheck, build и тесты прошли. Деплой был с временным окном записи:
 я наполнил индекс шестью векторами, прошёл реальный заказ через Queue, проверил D1 и
 cron-drain, затем вернул read-only деплой. После восстановления сняты реальные
@@ -283,7 +283,7 @@ Answer from section 4.
 | Same request key twice? | Same order id, `200`, identical receipt. Different body with the same key → `409 IDEMPOTENCY_CONFLICT`. |
 | Why is semantic search slow? Is it measured? | Yes — on our deployed Worker with a populated 6-vector index, `SEARCH_EVAL_REMOTE` set, 30 timed requests: vector median **543.64 ms** versus LIKE **5.72 ms** / FTS5 **5.62 ms**. It includes a real Workers AI embedding, Vectorize query and D1 hydration. It ranked the semantically relevant books first on Q4/Q5 where lexical modes returned nothing; at threshold 0.5 the negative control `zzznomatch` still returned five irrelevant books (0.5149–0.5444), recorded as evidence for pending CHG-004. I also removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
 | How do you know nothing leaked on failure? | The 503 body is a constant message; provider text is logged server-side only. Captured in `lab3-ai-unavailable.txt`. |
-| Is CI green? | Yes — three real runs: [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main` @ `87b27f4`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag `v1.0.0` @ `87b27f4`) and [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` @ `b6a6964`), all `completed` / `success`; each `verify` job ran checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build` and `test` with every step `success` (`evidence/deployments/github-ci-current.txt`, earlier `github-ci.txt`). No PR was opened — that was the approved decision. |
+| Is CI green? | Yes — four real runs: [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main` @ `87b27f4`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag `v1.0.0` @ `87b27f4`), [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` @ `b6a6964`) and [49559741648](https://github.com/Dalar36/Online-Bookstore/actions/runs/49559741648) (`main` @ `0d5e7f8`, the write-window evidence + docs push), all `completed` / `success`; each `verify` job ran checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build` and `test` with every step `success` (`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt` and `github-ci.txt`). No PR was opened — that was the approved decision. |
 | Is the deployed database writable? | No — the write window was closed: restored read-only version `ac1e7c9c…` has `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`; `POST /api/orders` and `POST /api/dev/reindex` returned `403 WRITES_DISABLED` (`evidence/deployments/restore-read-only.txt`); locally the guard is proven by integration phase A. The demo index stays populated with the 6 vectors indexed during the window. |
 | What is not verified? | Forced remote queue retry (AC-EVT-03; local fakes prove it), deployed browser rendering of real AI cards, an out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y. All marked **Not run**, not passes. |
 | Why is there an `evidence/_inherited/` folder on disk? | It is a local archive of the sample project's material that came with the copy, excluded from git (`.gitignore`), explained in its README and never cited as ours; the repository itself contains only our own evidence. |
@@ -292,13 +292,15 @@ Answer from section 4.
 
 ## 5. Say the gaps first
 
-1. Repository `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a6964` at the
-   13:31:31Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`), CI green on `main`
-   (`49534519859`, `49538942278`) and tag `v1.0.0` (`49534878053`)
-   (`evidence/deployments/github-ci-current.txt`). No PR was opened (approved decision),
-   commits are on `main` rather than a feature branch, and tag `v1.0.0` still peels to
-   `87b27f4` even though the write-window evidence and docs updates came later; the new
-   evidence/docs are in the working tree for me to commit and push and then verify CI.
+1. Repository `https://github.com/Dalar36/Online-Bookstore`, `main` at `0d5e7f8` at the
+   14:17:01Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window
+   evidence + docs), clean working tree, 296 tracked files; CI green on `main`
+   (`49534519859`, `49538942278`, `49559741648`) and tag `v1.0.0` (`49534878053`)
+   (`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt`).
+   No PR was opened (approved decision), commits are on `main` rather than a feature
+   branch, and tag `v1.0.0` still peels to `87b27f4` even though the write-window evidence
+   and docs updates came later in `0d5e7f8`; the snapshot files and docs recording run
+   `49559741648` are uncommitted after the capture.
 2. Ranked real AI answers and the CHG-003 generation check **were executed** on the
    restored read-only deployment after the write window populated the index with 6
    vectors: semantic Q5/Q4 `200` with real scores and 16/16 D1 hydration matches;
@@ -378,7 +380,8 @@ FTS5 5,62 мс, реальный вектор 543,64 мс; вектор изме
 векторами, прошёл реальный заказ с Queue и контролируемый cron-drain, потом деплой
 возвращён в read-only. После восстановления сняты реальные AI-ответы, RAG и burst
 лимитера. Not run — только принудительный retry на реальном аккаунте и браузерные
-AI-карточки на деплое. CI зелёный на main и теге.»
+AI-карточки на деплое. Четыре прогона CI зелёные — три на main и один на теге; последний
+— на коммите 0d5e7f8 с доказательствами и документацией окна записи.»
 
 **Чего не говорить:** не называть непроверенное проверенным (forced remote retry и
 браузерные AI-карточки на деплое — Not run), не приписывать себе чужие прогоны CI и

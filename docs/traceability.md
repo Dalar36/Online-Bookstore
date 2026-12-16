@@ -17,10 +17,12 @@ injected (forced queue retry) and deployed browser rendering of real AI cards st
 **Not run** with the reason.
 
 The repository is pushed to `https://github.com/Dalar36/Online-Bookstore` (`main` at
-`b6a696440f09ee44331247c70c276d61c3665c7c` at the 13:31:31Z snapshot; commits `6047237`,
-`87b27f4`, `b6a6964`; tag `v1.0.0` at `87b27f4`). CI is green on both `main` snapshots
-and the tag: runs `49534519859`, `49534878053`, `49538942278`
-(`evidence/deployments/github-ci-current.txt` and the raw API files).
+`0d5e7f8484188bd488fbd2f83ef0ef8740bbd02a` at the 14:17:01Z snapshot, which includes the
+write-window evidence and docs; commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`; tag
+`v1.0.0` still at `87b27f4`). CI is green on all three `main` snapshots and the tag:
+runs `49534519859`, `49534878053`, `49538942278`, `49559741648`
+(`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier
+`github-ci-current.txt`, and the raw API files).
 
 | AC | Spec | Migration / SQL | Worker / UI | Test / evidence | Last actual result |
 |---|---|---|---|---|---|
@@ -106,8 +108,8 @@ Row count: 48 data rows.
 | Real semantic + recommendation (populated index) | deployed `GET /api/books/semantic?q=…`, `POST /api/recommendations` | Q5 `200` ids `1,2,6,5,3` scores `0.8178…0.5167`; Q4 `200` ids `2,1,6,5,3` scores `0.7259…0.5010`; Q6 `zzznomatch` returns five irrelevant books (threshold 0.5 issue for CHG-004); recommendation `200` in 2439 ms, non-empty answer, book 1 price 3900 stock 4; all 16 D1 hydration checks `MATCH` | `evidence/deployments/remote-ai-real.txt` |
 | Real rate limit (populated index + earlier empty index) | 12-request sequential burst after ≥125 s idle | 11 × `200` (459–854 ms, mean 542 ms), then `429 RATE_LIMITED` in 12 ms; first body real semantic scores + stock 4; configured `limit: 10` observed 11; earlier clean burst also 11 × 200 then 429 (48–66 ms rejection) | `evidence/deployments/remote-rate-limit-populated.txt`, `remote-rate-limit-clean.txt`, `remote-rate-limit.txt` |
 | Time Travel | `wrangler d1 time-travel info DB` | final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; earlier pre-window bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; restore not attempted | `evidence/deployments/time-travel-final.txt`, `time-travel.txt` |
-| CI (GitHub Actions) | snapshot 2026-12-15T13:31:31Z: pushes to `main` (`87b27f4`, `b6a6964`) and tag `v1.0.0` | runs [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag) and [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` `b6a6964`) all `completed`/`success`: `verify` job steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` | `evidence/deployments/github-ci-current.txt`, `github-ci-runs-current.json`, `github-ci-jobs-49538942278.json`, plus earlier `github-ci.txt` files |
-| Repository hygiene | `git ls-files`, `git status --short`, `git ls-remote origin` | snapshot: `main` at `b6a6964`, 277 tracked files, 0 under `evidence/_inherited/`; tag `v1.0.0` still peels to `87b27f4`; new write-window evidence/docs were uncommitted at capture | `evidence/deployments/github-ci-current.txt` |
+| CI (GitHub Actions) | snapshot 2026-12-15T14:17:01Z: pushes to `main` (`87b27f4`, `b6a6964`, `0d5e7f8`) and tag `v1.0.0` | runs [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag) and [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` `b6a6964`) and [49559741648](https://github.com/Dalar36/Online-Bookstore/actions/runs/49559741648) (`main` `0d5e7f8`, write-window evidence + docs) all `completed`/`success`: `verify` job steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` | `evidence/deployments/github-ci-push-0d5e7f8.txt`, `github-ci-runs-after-push.json`, `github-ci-jobs-49559741648.json`, earlier `github-ci-current.txt` and `github-ci.txt` files |
+| Repository hygiene | `git ls-files`, `git status --short`, `git ls-remote origin` | latest snapshot: `main` at `0d5e7f8`, clean working tree at capture, 296 tracked files, 0 under `evidence/_inherited/`; tag `v1.0.0` still peels to `87b27f4`; earlier 13:31:31Z snapshot was `b6a6964`, 277 tracked files, dirty with uncommitted write-window evidence/docs | `evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt` |
 
 ## Not run (and why)
 

@@ -52,7 +52,7 @@ must stay Not run until the student does it.
 - [x] Spec convergence against the real schema (`docs/spec-convergence.md`, `evidence/sql/schema.txt`).
 - [x] AI error analysis from our own failures (`docs/ai-error-analysis.md`).
 - [x] Evidence index without inherited artifacts (`evidence/INDEX.md`).
-- [x] GitHub repository, push and a green CI run — `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a6964` at the 13:31:31Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`), `49538942278` (`main` @ `b6a6964`) all `completed`/`success`; 277 tracked files, 0 tracked under `evidence/_inherited/` (`evidence/deployments/github-ci-current.txt`). No PR opened.
+- [x] GitHub repository, push and a green CI run — `https://github.com/Dalar36/Online-Bookstore`, `main` at `0d5e7f8484188bd488fbd2f83ef0ef8740bbd02a` at the 14:17:01Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0` @ `87b27f4`), `49538942278` (`main` @ `b6a6964`) and `49559741648` (`main` @ `0d5e7f8`, the write-window evidence + docs push) all `completed`/`success`; 296 tracked files at latest, 0 tracked under `evidence/_inherited/` (`evidence/deployments/github-ci-push-0d5e7f8.txt`, earlier `github-ci-current.txt`). No PR opened.
 - [x] Read-only deployment and remote smoke — student deployed 2026-12-15; smoke captured in `evidence/deployments/`.
 - [x] Time Travel bookmarks on our own D1 — pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`time-travel.txt`) and final `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78` (`time-travel-final.txt`). Restore not attempted by design.
 
@@ -60,4 +60,4 @@ must stay Not run until the student does it.
 - [ ] Five-minute defense, feedback, final tag — the student runs it after review.
 - [x] Tag `v1.0.0` created and pushed on green commit `87b27f4` (CI run `49534878053` `success`; `evidence/deployments/github-ci.txt`). Note: cut on `main` (no feature branch) and scoped to local verification + read-only deployment; full T338 remote AI set remains open.
 - [ ] Pull request — **No pull request was opened** and none is planned unless the course asks for one.
-- [ ] Student decision — commit/push the updated write-window evidence and docs, verify the resulting CI run, and decide draft CHG-004 (threshold 0.6 vs keep 0.5); `C-02` constitution ratification and `T408` checkbox confirmation remain student/course items.
+- [ ] Student decision — decide draft CHG-004 (threshold 0.6 vs keep 0.5); `C-02` constitution ratification and `T408` checkbox confirmation remain student/course items. The student has committed and pushed the write-window evidence/docs (`0d5e7f8`) and its CI run `49559741648` is green; the snapshot files and docs edits recording that run are uncommitted after the 14:17:01Z capture.

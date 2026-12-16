@@ -147,7 +147,7 @@ Executed on 2026-12-15 locally, plus the deployed read-only checks in `evidence/
 | Deployed AI routes on the populated index | semantic Q5 `200` ids `1,2,6,5,3` scores 0.8178…0.5167, Q4 `200` ids `2,1,6,5,3` scores 0.7259…0.5010, Q6 `zzznomatch` returns five books 0.5149–0.5444 at threshold 0.5; recommendation `200` in 2439 ms with non-empty answer and book 1 D1 values; 16/16 hydration checks `MATCH`. Earlier empty-index checks answered `{"books":[]}` / explicit no-match | `evidence/deployments/remote-ai-real.txt`, `remote-semantic.txt`, `remote-recommendation.txt` |
 | Deployed rate limiter | 12-call bursts: 11 × `200` then `429 RATE_LIMITED` (configured 10, observed 11); clean empty-index rejection 48–66 ms, populated-index allowed mean 542 ms, rejection 12 ms | `evidence/deployments/remote-rate-limit-populated.txt`, `remote-rate-limit-clean.txt` |
 | Deployed Time Travel | pre-window bookmark `00000004-…` and final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `evidence/deployments/time-travel.txt`, `time-travel-final.txt` |
-| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `b6a6964` at the 13:31:31Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`), 277 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`) and `49538942278` (`main` @ `b6a6964`) all `completed`/`success`; tag `v1.0.0` still points at `87b27f4` | `evidence/deployments/github-ci-current.txt`, `github-ci-runs-current.json`, `github-ci-jobs-*.json`, earlier `github-ci.txt` |
+| Repository, CI and tag | `https://github.com/Dalar36/Online-Bookstore`, `main` at `0d5e7f8484188bd488fbd2f83ef0ef8740bbd02a` at the 14:17:01Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs), clean working tree at capture, 296 tracked files / 0 under `evidence/_inherited/`; CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0`), `49538942278` (`main` @ `b6a6964`) and `49559741648` (`main` @ `0d5e7f8`) all `completed`/`success`; tag `v1.0.0` still points at `87b27f4` | `evidence/deployments/github-ci-push-0d5e7f8.txt`, `github-ci-runs-after-push.json`, `github-ci-jobs-49559741648.json`, earlier `github-ci-current.txt` and `github-ci.txt` |
 
 Not run: forced remote queue retry (AC-EVT-03; local fakes prove committed-event and retry
 paths), deployed *browser* rendering of real AI cards (deployed API/server-side checks
@@ -191,7 +191,8 @@ points at a repo path, an AC and an actual result.
   round-trip, remote D1 proof, a controlled deployed cron drain, restored read-only smoke,
   real semantic/recommendation answers with D1 hydration checks, the full remote search
   evaluation and populated-index rate-limit burst. Repository is pushed with green CI on
-  `main` and tag `v1.0.0` (`evidence/deployments/github-ci-current.txt`). **Not run**:
+  `main` (write-window evidence + docs pushed as `0d5e7f8`, CI run `49559741648` green)
+  and tag `v1.0.0` (`evidence/deployments/github-ci-push-0d5e7f8.txt`). **Not run**:
   forced remote queue retry (AC-EVT-03), deployed browser rendering of real AI cards, an
   out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time
   Travel restore. Not attempted and not claimed: mobile viewport, throttling,
@@ -212,7 +213,9 @@ points at a repo path, an AC and an actual result.
   policy is Wrangler's default. Cron drains at most 50 events per tick by design; the
   deployed cron observation used a controlled `published_at = NULL` reset on an
   already-processed event, not a natural crash.
-- **Next steps.** Commit and push the write-window evidence and docs updates, verify the
-  new CI run, decide CHG-004 from the measured scores, consider whether a safe forced
-  remote retry plan and deployed browser capture are worth adding, and keep tag `v1.0.0`
-  at `87b27f4` unless the course requires moving it to include all remote evidence.
+- **Next steps.** The write-window evidence and docs updates were committed and pushed as
+  `0d5e7f8` and its CI run `49559741648` is green (the snapshot files and docs recording
+  that run are uncommitted after the 14:17:01Z capture); decide CHG-004 from the measured
+  scores, consider whether a safe forced remote retry plan and deployed browser capture are
+  worth adding, and keep tag `v1.0.0` at `87b27f4` unless the course requires moving it to
+  include all remote evidence.
