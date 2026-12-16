@@ -1,0 +1,72 @@
+Lab 4 search evaluation
+Local Worker for LIKE/FTS5; vector target: https://online-bookstore-2024077.2024077-f08.workers.dev
+
+remote health: HTTP 200 {"status":"ok","d1":1}
+== prepare isolated local D1 ==
+seeded books: [{"n":6}]
+== query plans ==
+LIKE plan:
+  SCAN books
+FTS5 plan:
+  SCAN books_fts VIRTUAL TABLE INDEX 0:M2
+  SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR ORDER BY
+local Worker ready at http://127.0.0.1:57294
+== vector path: real embedding + Vectorize (paced for AI_LIMITER 10/60) ==
+Q1 trial 1: 3 ids in 747.47 ms
+Q1 trial 2: 3 ids in 568.17 ms
+Q1 trial 3: 3 ids in 519.71 ms
+Q1 trial 4: 3 ids in 619.88 ms
+Q1 trial 5: 3 ids in 494.02 ms
+Q2 trial 1: 2 ids in 507.74 ms
+Q2 trial 2: 2 ids in 502.68 ms
+Q2 trial 3: 2 ids in 537.22 ms
+Q2 trial 4: 2 ids in 521.37 ms
+Q2 trial 5: 2 ids in 650.15 ms
+Q3 trial 1: 3 ids in 583.66 ms
+Q3 trial 2: 3 ids in 528.83 ms
+Q3 trial 3: 3 ids in 502.87 ms
+Q3 trial 4: 3 ids in 849.71 ms
+Q3 trial 5: 3 ids in 530.04 ms
+Q4 trial 1: 1 ids in 561.93 ms
+Q4 trial 2: 1 ids in 535.78 ms
+Q4 trial 3: 1 ids in 529.23 ms
+Q4 trial 4: 1 ids in 534.65 ms
+Q4 trial 5: 1 ids in 504.55 ms
+Q5 trial 1: 3 ids in 525.96 ms
+Q5 trial 2: 3 ids in 568.42 ms
+Q5 trial 3: 3 ids in 557.75 ms
+Q5 trial 4: 3 ids in 522.82 ms
+Q5 trial 5: 3 ids in 552.99 ms
+Q6 trial 1: 0 ids in 429.18 ms
+Q6 trial 2: 0 ids in 466.92 ms
+Q6 trial 3: 0 ids in 438.48 ms
+Q6 trial 4: 0 ids in 469.1 ms
+Q6 trial 5: 0 ids in 494.3 ms
+
+## Summary (median of 5 trials, cold = trial 1, warm = median of trials 2-5)
+| Query | Method | Actual IDs | Cold ms | Median ms | Warm median ms | P@3 | P@5 | Recall |
+|---|---|---|---|---|---|---|---|---|
+| Q1 `database` | like | 1, 2 | 15.78 | 11.01 | 10.75 | 0.67 | 0.4 | 1 |
+| Q1 `database` | fts | 1, 2 | 9.87 | 9.87 | 9.7 | 0.67 | 0.4 | 1 |
+| Q2 `alex kim` | like | 1, 6 | 9.14 | 8.32 | 8.16 | 0.67 | 0.4 | 1 |
+| Q2 `alex kim` | fts | 1, 6 | 7.45 | 7.45 | 7.51 | 0.67 | 0.4 | 1 |
+| Q3 `sql` | like | 6 | 8.3 | 7.04 | 7.01 | 0.33 | 0.2 | 1 |
+| Q3 `sql` | fts | 6 | 7.97 | 6.97 | 6.97 | 0.33 | 0.2 | 1 |
+| Q4 `normalization ERD` | like | (none) | 7.89 | 7.89 | 7.99 | 0 | 0 | 0 |
+| Q4 `normalization ERD` | fts | (none) | 6.95 | 7.75 | 7.98 | 0 | 0 | 0 |
+| Q5 `beginner relational database` | like | (none) | 6.92 | 6.99 | 7.53 | 0 | 0 | 0 |
+| Q5 `beginner relational database` | fts | (none) | 7.22 | 7.22 | 7.23 | 0 | 0 | 0 |
+| Q6 `zzznomatch` | like | (none) | 7.69 | 7.27 | 7.1 | n/a | n/a | n/a |
+| Q6 `zzznomatch` | fts | (none) | 8.81 | 8.44 | 7.67 | n/a | n/a | n/a |
+| Q1 `database` | vector | 1, 2, 6 | 747.47 | 568.17 | 543.94 | 0.67 | 0.4 | 1 |
+| Q2 `alex kim` | vector | 6, 1 | 507.74 | 521.37 | 529.3 | 0.67 | 0.4 | 1 |
+| Q3 `sql` | vector | 1, 6, 2 | 583.66 | 530.04 | 529.43 | 0.33 | 0.2 | 1 |
+| Q4 `normalization ERD` | vector | 2 | 561.93 | 534.65 | 531.94 | 0.33 | 0.2 | 1 |
+| Q5 `beginner relational database` | vector | 1, 2, 6 | 525.96 | 552.99 | 555.37 | 0.67 | 0.4 | 1 |
+| Q6 `zzznomatch` | vector | (none) | 429.18 | 466.92 | 468.01 | n/a | n/a | n/a |
+
+like: n=30, median 8.03 ms, min 6.75, max 15.78
+fts: n=30, median 7.57 ms, min 6.77, max 10.33
+vector: n=30, median 529.03 ms, min 429.18, max 849.71
+RESULT: PASS

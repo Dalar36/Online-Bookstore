@@ -80,6 +80,7 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 | Verification | Command | Result | Evidence |
 |---|---|---|---|
 | LIKE / FTS5 / vector latency | `npm run eval:search` with `SEARCH_EVAL_REMOTE=https://online-bookstore-2024077.2024077-f08.workers.dev` | LIKE median 5.72 ms (n=30), FTS5 5.62 ms (n=30), real vector 543.64 ms (n=30); 6 queries × 5 trials × 3 methods; `generatedAt 2026-12-15T13:22:41.202Z`, `failures: 0`, `RESULT: PASS` | `evidence/search/search-eval.txt`, `.json` |
+| LIKE / FTS5 / vector latency at `0.6` | same command after the redeploy | LIKE median **8.03 ms**, FTS5 **7.57 ms**, real vector **529.03 ms** (n=30 each); `generatedAt 2026-12-16T02:31:34.745Z`, `failures: []`, `RESULT: PASS`; Q6 empty on 5/5 trials, Q1-Q5 recall 1.00 | `evidence/search/search-eval-06.txt`, `.json`, `console-06.txt` |
 | Query plans | same run | LIKE `SCAN books`; FTS5 virtual-table index + PK lookup | same file |
 | Vector mode | same run against our Worker's populated 6-vector index | ranked real books; recall 1.00 on Q1–Q5; Q4 `normalization ERD` ranks book 2 first (0.7259), Q5 `beginner relational database` ranks 1,2 first (0.8178, 0.6777); Q6 `zzznomatch` returns five irrelevant books 0.5149–0.5444 at threshold 0.5 | same file, `docs/search-evaluation.md` |
 
@@ -87,7 +88,8 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 
 | Verification | Result | Evidence |
 |---|---|---|
-| Live URL / versions | `https://online-bookstore-2024077.2024077-f08.workers.dev`: initial read-only `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`; write window `213cfb54-44ee-4c94-9d9f-e08f15df6599`; current restored read-only `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`) | `evidence/deployments/deploy-history-final.txt`, `write-window-deploy.txt`, `restore-read-only-deploy.txt` |
+| Live URL / versions | `https://online-bookstore-2024077.2024077-f08.workers.dev`: initial read-only `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56`; write window `213cfb54-44ee-4c94-9d9f-e08f15df6599`; restored read-only `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`; current CHG-004 redeploy `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` (`WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.6`) | `evidence/deployments/deploy-history-final.txt`, `write-window-deploy.txt`, `restore-read-only-deploy.txt`, `redeploy-06-status.txt`, `redeploy-06-history.txt` |
+| Redeploy verification at `0.6` | Q1 `1,2,6`, Q2 `6,1`, Q3 `1,6,2`, Q4 `2`, Q5 `1,2,6`, Q6 `{"books":[]}`; relevant recommendation `200` in 1541 ms with book 1 `3900`/stock 4; out-of-domain recommendation `{"answer":"No relevant verified books found.","books":[]}`; 3/3 hydration `MATCH` | `evidence/deployments/redeploy-06-remote.txt` |
 | Baseline before write window | demo index empty; remote D1 6 books, 0 orders/events/processed/sales, stock sum 27 | `evidence/deployments/write-window-before.txt` |
 | Write-window reindex | `POST /api/dev/reindex` `200 {"indexed":6}` at 12:54:26Z; demo index `vectorCount 6`, IDs 1–6, dimensions 384, mutation processed `2026-12-15T12:54:30.872Z`; immediate poll saw 0 before 6 (eventual consistency) | `write-window-reindex.txt`, `write-window-index.txt` |
 | Write-window real order + Queue round-trip | `POST /api/orders` order #1 `201` in 1091 ms, `unitPriceCents 3900`, `totalCents 3900`; status `200 pending` then `200 processed` ~5.7 s later; remote D1: one order id 1 key `write-window-20261215-order-01`, item `(1,1,1,3900)`, event 1 `published_at 12:57:01`/`processed_at 12:57:07`, processed event 1, `sales_daily 2026-12-15 / book 1 / qty 1`, stock `4/3/8/7/4/0` sum 26, summary equality 1/1/1/1/1 | `write-window-order.txt`, `write-window-d1.txt`, `final-remote-d1.txt` |
@@ -100,11 +102,11 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 | Real rate limiter | empty-index 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (rejection 48–66 ms); populated-index burst after ≥125 s idle: 11 × `200` (854 ms first, then ~459–594 ms, mean 542 ms), call 12 `429` in 12 ms; configured `limit: 10`, observed 11 both times | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit-populated.txt` |
 | Time Travel bookmarks | pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `evidence/deployments/time-travel.txt`, `time-travel-final.txt` |
 
-## Repository, CI and release (latest snapshot 2026-12-16T01:47:21Z; earlier 2026-12-16T01:39:25Z, 01:23:47Z and 2026-12-15)
+## Repository, CI and release (latest snapshot 2026-12-16T02:26Z; earlier 01:47:21Z, 01:39:25Z, 01:23:47Z and 2026-12-15)
 
 | Verification | Result | Evidence |
 |---|---|---|
-| Repository | `https://github.com/Dalar36/Online-Bookstore`, `main` at `2cb8088` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457`, `d803bf6`, `2cb8088` = CI-recording docs and snapshots), clean working tree at capture, 307 tracked files, 0 tracked under `evidence/_inherited/`; earlier `d803bf6` / 303 files / clean, `12fb457` / 299 files / clean, `0d5e7f8` / 296 files / clean and `b6a6964` / 277 files / dirty | `evidence/deployments/github-ci-push-d803bf6.txt`, earlier `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt` and `github-ci-current.txt`; the seventh run was verified in chat |
+| Repository | `https://github.com/Dalar36/Online-Bookstore`, `main` at `85506c9` after the CHG-004/C-02/T408 commit (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457`, `d803bf6`, `2cb8088` = CI-recording docs and snapshots, `85506c9`), clean working tree at the 2026-12-16T02:26Z capture, 315 tracked files, 0 tracked under `evidence/_inherited/`; earlier `2cb8088` / 307 files / clean, `d803bf6` / 303 files / clean, `12fb457` / 299 files / clean, `0d5e7f8` / 296 files / clean and `b6a6964` / 277 files / dirty | `evidence/deployments/github-ci-push-d803bf6.txt`, earlier `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt` and `github-ci-current.txt`; the seventh and eighth runs were verified in chat |
 | CI on `main` (`87b27f4`) | run `49534519859`: `completed` / `success`; `verify` job steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
 | CI on tag `v1.0.0` (`87b27f4`) | run `49534878053`: `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
 | CI on `main` (`b6a6964`) | run `49538942278`: `completed` / `success`; same successful steps | `github-ci-current.txt`, `github-ci-jobs-49538942278.json` |
@@ -112,6 +114,7 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 | CI on `main` (`12fb457`, CI-recording docs) | run `49692033962`: `completed` / `success` (created 2026-12-16T01:21:41Z, updated 01:22:54Z); same successful steps | `github-ci-push-12fb457.txt`, `github-ci-runs-12fb457.json`, `github-ci-run-49692033962.json`, `github-ci-jobs-49692033962.json` |
 | CI on `main` (`d803bf6`, CI-run snapshot) | run `49694174277`: `completed` / `success` (created 2026-12-16T01:36:09Z, updated 01:37:20Z); same successful steps | `github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json` |
 | CI on `main` (`2cb8088`, CI-run-49694174277 snapshot) | run `49695764370`: `completed` / `success` (created 01:47:04Z, updated 01:48:19Z); job `verify` and all steps `success` | verified in chat; not committed per the freeze decision |
+| CI on `main` (`85506c9`, CHG-004/C-02/T408) | run `49701325441`: `completed` / `success` (created 2026-12-16T02:25:05Z, updated 02:26:03Z); job `verify` and all steps `success` | verified in chat; not committed per the freeze decision |
 | Release tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13` (printed in full in `github-ci-push-d803bf6.txt`), present locally and on `origin` | `github-ci-push-d803bf6.txt` |
 
 ## Not run
@@ -120,7 +123,7 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 |---|---|
 | Forced remote queue retry (AC-EVT-03) | No safe failure injection was executed; local fakes prove committed-event, `DependencyError` and retry paths. The real Queue round-trip and controlled cron drain ran but did not force a consumer failure |
 | Deployed browser rendering of real AI cards | Deployed AI routes were checked at HTTP/API level (`remote-ai-real.txt`); a deployed browser session with real AI cards was not captured |
-| Out-of-domain recommendation on populated index | Not separately executed; semantic negative control Q6 at the old threshold 0.5 returned five irrelevant books, which led to approved CHG-004 (`0.6`, implemented locally); remote re-check pending redeploy |
+| Out-of-domain recommendation on populated index | Executed on the redeployed `0.6` Worker: `200 {"answer":"No relevant verified books found.","books":[]}` (`redeploy-06-remote.txt`); no longer unrun |
 | Mobile viewport, throttling, screen-reader output | Not attempted, not claimed |
 | `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
 | Time Travel restore | Irreversible; only the bookmarks were read |
@@ -185,23 +188,26 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 
 ## Open issues
 
-- Repository `https://github.com/Dalar36/Online-Bookstore` is pushed (`main` at `2cb8088`
-  at the 2026-12-16T01:47:21Z snapshot, tag `v1.0.0` still at `87b27f4`); CI runs
-  `49534519859`, `49534878053`, `49538942278`, `49559741648`, `49692033962`,
-  `49694174277` and `49695764370` are green; no PR was opened per the approved decision,
-  and commits are on `main` rather than a feature branch. The final change commit
-  (CHG-004/C-02/T408) triggers one more identical `verify` run, reported in chat.
+- Repository `https://github.com/Dalar36/Online-Bookstore` is pushed (`main` at `85506c9`
+  after the CHG-004/C-02/T408 commit, 315 tracked files, tag `v1.0.0` still at `87b27f4`);
+  CI runs `49534519859`, `49534878053`, `49538942278`, `49559741648`, `49692033962`,
+  `49694174277`, `49695764370` and `49701325441` are green; no PR was opened per the
+  approved decision, and commits are on `main` rather than a feature branch. This
+  documentation update commit triggers the ninth identical `verify` run, reported in chat.
 - `docs/proposal.md` is approved by the student (2026-12-15).
 - The spec task list shows T302 **done**, T338 **partially executed** (real write window,
   Queue round-trip, controlled cron drain, restored AI/RAG answers, three-method
   evaluation and populated burst executed; forced remote retry and deployed browser
   rendering of real AI cards remain **Not run**) and T342 **partially done** (tag cut on
   `main` before the write-window checks).
-- Remote deployment is live read-only at restored version `ac1e7c9c…`, with the demo
+- Remote deployment is live read-only at version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`
+  (`MIN_SEMANTIC_SCORE=0.6`), with the demo
   index populated with 6 vectors. Confirmed Not run: forced remote retry (AC-EVT-03),
-  deployed browser rendering of real AI cards, out-of-domain recommendation on populated
-  index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y.
+  deployed browser rendering of real AI cards, `wrangler dev --remote`, Time Travel
+  restore, mobile/throttling/a11y. The out-of-domain recommendation on the populated index
+  was executed after the redeploy and returned an empty result.
 - CHG-004 (threshold 0.6 based on measured Q6 scores 0.5149–0.5444 vs lowest relevant
-  0.6570) was approved on 2026-12-16 and implemented in config, code, spec and tests; the
-  deployed Worker still reports 0.5 until the student redeploys. The constitution (`C-02`)
+  0.6570) was approved on 2026-12-16, implemented in config, code, spec and tests, and
+  redeployed by the student; Q6 `zzznomatch` is now empty on 5/5 search-evaluation
+  trials. The constitution (`C-02`)
   is ratified and `T408` is closed with a local browser/Network/direct-SQL pass.

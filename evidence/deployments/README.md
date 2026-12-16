@@ -27,6 +27,8 @@ agent.
 | `write-window-deploy.txt` | student: `npx wrangler deploy --var WRITES_ENABLED:true --var AI_INDEXING_ENABLED:true` | write-window version `213cfb54-44ee-4c94-9d9f-e08f15df6599`; triggers/bindings unchanged, `MIN_SEMANTIC_SCORE` 0.5 |
 | `restore-read-only-deploy.txt` | student: `npx wrangler deploy` | restored read-only version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`; `WRITES_ENABLED "false"`, `AI_INDEXING_ENABLED "false"`, `MIN_SEMANTIC_SCORE "0.5"` |
 | `deploy-history-final.txt` | `npx wrangler deployments list` after restore | four deployments: `f6638abd…` (11:20:40Z), `9b4183b8…` (11:34:23Z), `213cfb54…` (12:53:24Z), `ac1e7c9c…` (13:11:24Z) |
+| `redeploy-06-status.txt` | `npx wrangler deployments status`, captured 2026-12-16 | current deployment created `2026-12-16T02:25:20.656Z`, author `2024077@miu.edu.mn`, version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` at 100% (the CHG-004 `0.6` deploy) |
+| `redeploy-06-history.txt` | `npx wrangler deployments list` | five deployments; the new one is `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` created `2026-12-16T02:25:19.611Z` |
 
 ## Initial read-only deployment checks (history)
 
@@ -55,7 +57,7 @@ The cron observation is a **controlled simulation**, not a naturally occurring c
 not a forced consumer failure. It proves the deployed `scheduled()` handler drains an
 unpublished event and that duplicate delivery stays idempotent.
 
-## Restored read-only deployment (version `ac1e7c9c…`)
+## Restored read-only deployment (version `ac1e7c9c…`) and CHG-004 redeploy (version `ecbc87c3…`)
 
 | File | Produced by | What it shows |
 |---|---|---|
@@ -64,15 +66,18 @@ unpublished event and that duplicate delivery stays idempotent.
 | `restore-status-scoping.txt` | `curl.exe -s -i` (13:31:04Z): `GET /api/orders/1/status` with right/wrong/no key, `GET /api/orders/9999/status` with right key, `GET /api/books/1` | right key `200 {"status":"processed"}`; wrong key, no key, unknown id 9999 → identical `404 ORDER_NOT_FOUND` body `{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}`; book 1 `priceCents 3900`, `stock 4` |
 | `final-remote-d1.txt` | `npx wrangler d1 execute DB --remote --json` after restore | orders 1 key `write-window-20261215-order-01`; `order_events` id 1 `published_at 2026-12-15 13:00:30`, `processed_at 2026-12-15 12:57:07`; processed event 1; `sales_daily 2026-12-15 / book 1 / qty_sold 1`; stock `4/3/8/7/4/0`; summary orders 1, processed_events 1, sales_rows 1, processed_order_qty 1, sales_qty 1, book1_stock 4, stock_sum 26 |
 | `remote-ai-real.txt` | started 13:18:27.995Z: real HTTP calls to the restored Worker | semantic Q5 `200` in 1060 ms scores `1:0.8178322, 2:0.6777489, 6:0.6250599, 5:0.5968776, 3:0.5166597`; Q4 `normalization ERD` `200` scores `2:0.72588485, 1:0.5476629, 6:0.5392227, 5:0.53199613, 3:0.50098324`; Q6 `zzznomatch` `200` five books scores `5:0.54435813, 1:0.5382374, 6:0.52886546, 2:0.5181697, 4:0.51490587`; every returned book's `priceCents`/`stock` matched `/api/books/:id` (`MATCH`, 15 semantic + 1 recommendation cards); `POST /api/recommendations` `{"question":"Which book is best for a beginner in relational databases?"}` → `HTTP 200 in 2439 ms`, `{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,…,"priceCents":3900,"stock":4}]}` (real CHG-003 replacement-model check) |
+| `redeploy-06-remote.txt` | captured 2026-12-16T02:33Z after the `0.6` redeploy: real HTTP calls to `https://online-bookstore-2024077.2024077-f08.workers.dev` | Q1 `database` → `1,2,6`; Q2 `alex kim` → `6,1`; Q3 `sql` → `1,6,2`; Q4 `normalization ERD` → `2`; Q5 `beginner relational database` → `1,2,6`; Q6 `zzznomatch` → `200 {"books":[]}` (empty). Relevant recommendation `200` in 1541 ms with book 1 `priceCents 3900`, `stock 4`; out-of-domain `How do I bake sourdough bread at home?` → `200 {"answer":"No relevant verified books found.","books":[]}`; 3/3 hydrated ids `1,2,6` `MATCH` `/api/books/:id` |
 | `remote-rate-limit-populated.txt` | sequential burst started 13:25:16.925Z after ≥125 s idle: 12 × `GET /api/books/semantic?q=database` | requests 1–11 `200` (854 ms first, then ~459–594 ms; mean 542 ms), request 12 `429` in 12 ms; summary allowed 11, rejected 1; first `200` body had 5 hydrated books scores starting `1:0.76602435`; first 429 body `{"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}`; configured `limit: 10`, observed 11 |
 | `time-travel-final.txt` | `npx wrangler d1 time-travel info DB` after restore | final bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78` |
 
 Smoke, semantic, recommendation, rate-limit and Time Travel outputs are raw responses from
 the live Worker `https://online-bookstore-2024077.2024077-f08.workers.dev` (results table
-in `docs/deployment-report.md` §4); the `whoami`, D1, queue, Vectorize, deploy and restore
-outputs were produced through the student's Wrangler authentication. The remote D1 reads
-and HTTP captures during/after the write window were run by the agent while the student's
-write-window deploy was active and after the student's restore deploy.
+in `docs/deployment-report.md` §4); the `whoami`, D1, queue, Vectorize, deploy, restore and
+redeploy outputs were produced through the student's Wrangler authentication. The remote D1
+reads and HTTP captures during/after the write window were run by the agent while the
+student's write-window deploy was active and after the student's restore deploy; the
+`redeploy-06-*` and `evidence/search/search-eval-06.*` captures were run by the agent after
+the student deployed the approved `0.6` default on 2026-12-16.
 
 ## GitHub, CI and tag
 
@@ -96,15 +101,18 @@ write-window deploy was active and after the student's restore deploy.
 | `github-ci-run-49694174277.json` | GET `.../actions/runs/49694174277` at 01:39:25Z | raw API response for the CI-run-snapshot commit (`completed`/`success`) |
 | `github-ci-jobs-49694174277.json` | GET `.../actions/runs/49694174277/jobs` | raw API response with per-step conclusions for that run's `verify` job |
 | (no file — verified in chat) | local git + public GitHub REST API, checked 2026-12-16T01:47:21Z | `main` at `2cb8088f6a3206549900b32a8bc653bb9f9d28b8` (CI-run-49694174277 snapshot docs), clean working tree, 307 tracked files / 0 under `evidence/_inherited/`, CI run `49695764370` `completed`/`success` with every `verify` step success, tag `v1.0.0` still at `87b27f4` |
+| (no file - verified in chat) | local git + public GitHub REST API, checked 2026-12-16T02:26Z | `main` at `85506c9e2512efde41c4286e040cf8dee7412448` (CHG-004/C-02/T408), 315 tracked files / 0 under `evidence/_inherited/`, CI run `49701325441` `completed`/`success` with every `verify` step success, tag `v1.0.0` still at `87b27f4` |
 
 The GitHub/CI files were captured by the agent from local git and the public,
 unauthenticated GitHub REST API; the student performed the init/commit/push/tag commands.
 No PR was opened. The `2cb8088` snapshot and run `49695764370` were verified in chat at
-the 2026-12-16T01:47:21Z capture and are not stored as files; the final change commit
-(CHG-004/C-02/T408) triggers one more identical `verify` run, also reported in chat.
+the 2026-12-16T01:47:21Z capture and are not stored as files; the change commit
+`85506c9` and its run `49701325441` were verified in chat on 2026-12-16T02:26Z.
 
 Not in this folder because they were **Not run**: forced remote queue retry (AC-EVT-03),
-deployed browser rendering of real AI cards (HTTP/API checks ran), an out-of-domain
-recommendation on the populated index, `wrangler dev --remote`, Time Travel restore,
-mobile/slow-network/screen-reader checks, and concurrent/load tests. The search evaluation
-outputs live in `evidence/search/`.
+deployed browser rendering of real AI cards (HTTP/API checks ran), `wrangler dev --remote`,
+Time Travel restore, mobile/slow-network/screen-reader checks, and concurrent/load tests.
+The out-of-domain recommendation on the populated index now has a real result in
+`redeploy-06-remote.txt` (`{"answer":"No relevant verified books found.","books":[]}`). The
+search evaluation outputs live in `evidence/search/` (current `0.6` run in
+`search-eval-06.txt`/`.json`; the historical `0.5` run in `search-eval.txt`/`.json`).

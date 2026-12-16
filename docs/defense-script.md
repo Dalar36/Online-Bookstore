@@ -283,34 +283,38 @@ Answer from section 4.
 | Why is there no `status` column? | Status is derived from `order_events` + `processed_events`. A stored copy drifts whenever the consumer fails or retries. |
 | What if the consumer runs twice? | `processed_events.event_id` is the primary key, so the second insert is a no-op; the projection is recomputed from items. |
 | Same request key twice? | Same order id, `200`, identical receipt. Different body with the same key → `409 IDEMPOTENCY_CONFLICT`. |
-| Why is semantic search slow? Is it measured? | Yes — on our deployed Worker with a populated 6-vector index, `SEARCH_EVAL_REMOTE` set, 30 timed requests: vector median **543.64 ms** versus LIKE **5.72 ms** / FTS5 **5.62 ms**. It includes a real Workers AI embedding, Vectorize query and D1 hydration. It ranked the semantically relevant books first on Q4/Q5 where lexical modes returned nothing; at the old threshold 0.5 the negative control `zzznomatch` still returned five irrelevant books (0.5149–0.5444), which led to approved CHG-004 and the new 0.6 default (local tests pass; remote re-check after redeploy). I also removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
+| Why is semantic search slow? Is it measured? | Yes - on our deployed Worker with a populated 6-vector index, `SEARCH_EVAL_REMOTE` set, 30 timed requests: at the current 0.6 threshold vector median **529.03 ms** versus LIKE **8.03 ms** / FTS5 **7.57 ms** (the historical 0.5 run measured 543.64 / 5.72 / 5.62). It includes a real Workers AI embedding, Vectorize query and D1 hydration. It ranked the semantically relevant books first on Q4/Q5 where lexical modes returned nothing; at the old threshold 0.5 the negative control `zzznomatch` still returned five irrelevant books (0.5149-0.5444), which led to approved CHG-004. After the student redeployed 0.6, `zzznomatch` returns `{"books":[]}` on 5/5 trials while Q1-Q5 keep recall 1.00. I also removed the sample script's hard-coded fallback URL so it can never measure a foreign deployment again (`docs/ai-error-analysis.md` entry 1). |
 | How do you know nothing leaked on failure? | The 503 body is a constant message; provider text is logged server-side only. Captured in `lab3-ai-unavailable.txt`. |
-| Is CI green? | Yes — seven real runs: [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main` @ `87b27f4`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag `v1.0.0` @ `87b27f4`), [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` @ `b6a6964`), [49559741648](https://github.com/Dalar36/Online-Bookstore/actions/runs/49559741648) (`main` @ `0d5e7f8`), [49692033962](https://github.com/Dalar36/Online-Bookstore/actions/runs/49692033962) (`main` @ `12fb457`), [49694174277](https://github.com/Dalar36/Online-Bookstore/actions/runs/49694174277) (`main` @ `d803bf6`) and [49695764370](https://github.com/Dalar36/Online-Bookstore/actions/runs/49695764370) (`main` @ `2cb8088`), all `completed` / `success`; each `verify` job ran checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build` and `test` with every step `success` (`evidence/deployments/github-ci-push-d803bf6.txt`; the seventh run was verified in chat). No PR was opened — that was the approved decision. |
+| Is CI green? | Yes - eight real runs: [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) (`main` @ `87b27f4`), [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) (tag `v1.0.0` @ `87b27f4`), [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) (`main` @ `b6a6964`), [49559741648](https://github.com/Dalar36/Online-Bookstore/actions/runs/49559741648) (`main` @ `0d5e7f8`), [49692033962](https://github.com/Dalar36/Online-Bookstore/actions/runs/49692033962) (`main` @ `12fb457`), [49694174277](https://github.com/Dalar36/Online-Bookstore/actions/runs/49694174277) (`main` @ `d803bf6`), [49695764370](https://github.com/Dalar36/Online-Bookstore/actions/runs/49695764370) (`main` @ `2cb8088`) and [49701325441](https://github.com/Dalar36/Online-Bookstore/actions/runs/49701325441) (`main` @ `85506c9`), all `completed` / `success`; each `verify` job ran checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build` and `test` with every step `success` (`evidence/deployments/github-ci-push-d803bf6.txt`; the seventh and eighth runs were verified in chat). No PR was opened - that was the approved decision. |
 | Is the deployed database writable? | No — the write window was closed: restored read-only version `ac1e7c9c…` has `WRITES_ENABLED=false` and `AI_INDEXING_ENABLED=false`; `POST /api/orders` and `POST /api/dev/reindex` returned `403 WRITES_DISABLED` (`evidence/deployments/restore-read-only.txt`); locally the guard is proven by integration phase A. The demo index stays populated with the 6 vectors indexed during the window. |
-| What is not verified? | Forced remote queue retry (AC-EVT-03; local fakes prove it), deployed browser rendering of real AI cards, an out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y. All marked **Not run**, not passes. |
+| What is not verified? | Forced remote queue retry (AC-EVT-03; local fakes prove it), deployed browser rendering of real AI cards, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y. All marked **Not run**, not passes. |
 | Why is there an `evidence/_inherited/` folder on disk? | It is a local archive of the sample project's material that came with the copy, excluded from git (`.gitignore`), explained in its README and never cited as ours; the repository itself contains only our own evidence. |
 
 ---
 
 ## 5. Say the gaps first
 
-1. Repository `https://github.com/Dalar36/Online-Bookstore`, `main` at `2cb8088` at the
-   2026-12-16T01:47:21Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` =
+1. Repository `https://github.com/Dalar36/Online-Bookstore`, `main` at `85506c9` after the
+   CHG-004/C-02/T408 commit (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` =
    write-window evidence + docs, `12fb457`, `d803bf6`, `2cb8088` = CI-recording docs and
-   snapshots), clean working tree, 307 tracked files; CI green on `main` (`49534519859`,
-   `49538942278`, `49559741648`, `49692033962`, `49694174277`, `49695764370`) and tag
-   `v1.0.0` (`49534878053`) (`evidence/deployments/github-ci-push-d803bf6.txt`; the
-   seventh run was verified in chat). No PR was opened (approved decision), commits are on
-   `main` rather than a feature branch, and tag `v1.0.0` still peels to `87b27f4` even
-   though the write-window evidence and docs came later. The final change commit
-   (CHG-004/C-02/T408) triggers one more identical `verify` run, reported in chat.
+   snapshots, `85506c9`), clean working tree at the 2026-12-16T02:26Z capture, 315 tracked
+   files; CI green on `main` (`49534519859`, `49538942278`, `49559741648`, `49692033962`,
+   `49694174277`, `49695764370`, `49701325441`) and tag `v1.0.0` (`49534878053`)
+   (`evidence/deployments/github-ci-push-d803bf6.txt`; the seventh and eighth runs were
+   verified in chat). No PR was opened (approved decision), commits are on `main` rather
+   than a feature branch, and tag `v1.0.0` still peels to `87b27f4` even though the
+   write-window evidence and docs came later. This documentation update commit triggers
+   the ninth identical `verify` run, reported in chat.
 2. Ranked real AI answers and the CHG-003 generation check **were executed** on the
    restored read-only deployment after the write window populated the index with 6
    vectors: semantic Q5/Q4 `200` with real scores and 16/16 D1 hydration matches;
    recommendation `200` in 2439 ms with non-empty answer and book 1 price/stock matched.
-   Negative-control Q6 `zzznomatch` returned five irrelevant books (0.5149–0.5444) at
-   the old threshold 0.5 — that measurement led to approved CHG-004 (`0.6`), implemented
-   locally; the deployed Worker still runs 0.5 until the student redeploys.
+   Negative-control Q6 `zzznomatch` returned five irrelevant books (0.5149-0.5444) at
+   the old threshold 0.5 - that measurement led to approved CHG-004 (`0.6`). The student
+   redeployed it on 2026-12-16 (version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`): Q6 is now
+   `{"books":[]}`, Q1-Q5 keep recall 1.00, and the out-of-domain recommendation on the
+   populated index returns `{"answer":"No relevant verified books found.","books":[]}`
+   (`evidence/deployments/redeploy-06-remote.txt`).
 3. The deliberate write window also produced a real order #1 + Queue round-trip
    (`pending` → `processed`), remote D1 proof (one order/item/event/processed/sales row,
    stock `4/3/8/7/4/0` sum 26) and a **controlled** deployed `*/5` cron drain: event 1's
@@ -322,9 +326,8 @@ Answer from section 4.
    checked, T338 partially executed (forced remote retry remains **Not run**) and T342
    partially done.
 5. **Still Not run**: forced remote queue retry (AC-EVT-03; proven with local fakes),
-   deployed browser rendering of real AI cards (deployed API checks ran), an
-   out-of-domain recommendation on the populated index, `wrangler dev --remote`, Time
-   Travel restore, mobile/throttling/a11y.
+   deployed browser rendering of real AI cards (deployed API checks ran), `wrangler
+   dev --remote`, Time Travel restore, mobile/throttling/a11y.
 6. The configured `AI_LIMITER` `limit: 10` accepted 11 requests before `429` on both the
    empty-index and populated-index bursts after idle; rejection is fast and no AI work
    runs after rejection. Recorded as observed; no code or config change made.

@@ -74,7 +74,7 @@ Spot checks against the approved text (not only the matrix):
 
 | ID | Gap | Impact | Owner |
 |---|---|---|---|
-| C-04 | GitHub repository, push and CI | Resolved 2026-12-16: `https://github.com/Dalar36/Online-Bookstore`, `main` at `2cb8088f6a3206549900b32a8bc653bb9f9d28b8` at the 01:47:21Z snapshot (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457`, `d803bf6`, `2cb8088`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0` @ `87b27f4`), `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`), `49692033962` (`main` @ `12fb457`), `49694174277` (`main` @ `d803bf6`) and `49695764370` (`main` @ `2cb8088`) all `completed`/`success`, tag `v1.0.0` pushed and unchanged; 307 tracked files at the latest snapshot, 0 under `evidence/_inherited/` (`evidence/deployments/github-ci-push-d803bf6.txt` for the six-run snapshot; the seventh run was verified in chat and is not re-recorded because documentation was frozen). No PR opened per approved decision; commits on `main` rather than a feature branch. The final change commit (CHG-004, C-02, T408) triggers one more run, verified in chat | Resolved |
+| C-04 | GitHub repository, push and CI | Resolved 2026-12-16: `https://github.com/Dalar36/Online-Bookstore`, `main` at `85506c9e2512efde41c4286e040cf8dee7412448` after the CHG-004/C-02/T408 commit (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457`, `d803bf6`, `2cb8088`, `85506c9`), CI runs `49534519859` (`main` @ `87b27f4`), `49534878053` (tag `v1.0.0` @ `87b27f4`), `49538942278` (`main` @ `b6a6964`), `49559741648` (`main` @ `0d5e7f8`), `49692033962` (`main` @ `12fb457`), `49694174277` (`main` @ `d803bf6`), `49695764370` (`main` @ `2cb8088`) and `49701325441` (`main` @ `85506c9`) all `completed`/`success`, tag `v1.0.0` pushed and unchanged; 315 tracked files at the latest snapshot, 0 under `evidence/_inherited/` (`evidence/deployments/github-ci-push-d803bf6.txt` for the six-run snapshot; the seventh and eighth runs were verified in chat and are not re-recorded because documentation was frozen). No PR opened per approved decision; commits on `main` rather than a feature branch | Resolved |
 | C-05 | Deployment and remote checks | Resolved 2026-12-15: deliberate write window (version `213cfb54-44ee-4c94-9d9f-e08f15df6599`) populated the demo index (`{"indexed":6}`, 6 vectors) and executed a real order #1 with Queue round-trip (`pending` → `processed`), remote D1 proof and a controlled deployed `*/5` cron drain; student restored read-only (version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`, `WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`) and the restored smoke, real semantic/recommendation answers, remote search evaluation and populated rate-limit burst are recorded in `evidence/deployments/` and `evidence/search/`. **Still Not run**: forced remote queue retry, deployed browser rendering of real AI cards. The limiter allowed 11 requests vs configured 10 (recorded as observed) | Resolved except remaining Not-run items listed in traceability |
 | C-06 | Time Travel bookmark | Captured 2026-12-15: pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` (`evidence/deployments/time-travel.txt`) and final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78` (`evidence/deployments/time-travel-final.txt`); restore not attempted by design | Resolved |
 | C-07 | `wrangler dev --remote` not attempted | Not needed while local `dev` works; the real-account checks belong to the deployment | Student (optional) |
@@ -91,9 +91,12 @@ would make Q6 empty while keeping every relevant expected id for Q1–Q5 (lowest
 score `0.6570`, book 1 in Q2). The student approved **CHG-004** on 2026-12-16: the
 default is now `0.6` in `wrangler.jsonc` and `src/services/retrieval.ts`, the spec
 records `0.6` and the new AC-SEM-03, and local unit/integration runs prove that scores
-`0.55`/`0.59` are dropped while `0.6`/`0.657` are kept. The currently deployed version
-still reports `0.5` (`restore-read-only-deploy.txt`) because the student redeploy is the
-next step; after it, the remote negative control is expected to return `{"books":[]}`.
+`0.55`/`0.59` are dropped while `0.6`/`0.657` are kept. The student redeployed the `0.6`
+default on 2026-12-16 (version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`,
+`redeploy-06-status.txt`), and the remote re-check now returns `{"books":[]}` for
+`zzznomatch` while Q1-Q5 keep every expected id (`redeploy-06-remote.txt`,
+`evidence/search/search-eval-06.*`); the same check also executed the previously unrun
+out-of-domain recommendation.
 
 ## 4. Verdict
 
@@ -111,11 +114,13 @@ next step; after it, the remote negative control is expected to return `{"books"
   the populated-index burst after ≥125 s idle (`remote-rate-limit-clean.txt`,
   `remote-rate-limit-populated.txt`); rejection stayed fast (12 ms populated, 48–66 ms
   empty) and no AI work ran after rejection.
-- **Submission readiness** now depends on the student deploy only: the local code, spec,
-  tests and docs implement CHG-004 (`MIN_SEMANTIC_SCORE=0.6`), the constitution is
-  ratified (C-02), and T408 is closed with browser + Network + direct-SQL evidence. The
-  deployed Worker still runs `0.5` until the student redeploys; that run and its CI run
-  are verified in chat. The tag decision is recorded: `v1.0.0` stays at `87b27f4`, and a
-  `core-b` tag may be added on the final commit with an honest T338 message.
+- **Submission readiness** is reached in this copy: the local code, spec, tests and docs
+  implement CHG-004 (`MIN_SEMANTIC_SCORE=0.6`), the student redeployed it (version
+  `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`), the remote Q6/recommendation/search re-check is
+  recorded, the constitution is ratified (C-02), and T408 is closed with browser + Network
+  + direct-SQL evidence. CI run `49701325441` on `85506c9` is `success`; this documentation
+  update commit triggers the ninth run, reported in chat. The tag decision is recorded:
+  `v1.0.0` stays at `87b27f4`, and a `core-b` tag may be added on the final commit with an
+  honest T338 message.
   Optional/not attempted: `wrangler dev --remote`, mobile/slow-network/screen-reader
   checks, Time Travel restore, Spec Kit re-init, forced remote retry.

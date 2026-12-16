@@ -104,8 +104,11 @@
   (`evidence/deployments/remote-ai-real.txt`). The call reached the replacement model and
   returned normally, so the deprecated-model failure did not occur on our account; the
   `5028` incident itself was only observed on the sample account.
-- **Not verified separately**: an out-of-domain recommendation on the populated index was
-  not run (see CHG-004).
+- **Executed on the redeployed Worker**: after the student redeployed `0.6` (version
+  `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`), the out-of-domain question
+  `How do I bake sourdough bread at home?` returned
+  `200 {"answer":"No relevant verified books found.","books":[]}`
+  (`evidence/deployments/redeploy-06-remote.txt`).
 
 ## CHG-004 — Semantic similarity threshold (approved 2026-12-16)
 
@@ -140,5 +143,6 @@
 - **Approval**: **Approved by the student on 2026-12-16.**
 - **Evidence**: local unit/integration suites (threshold boundary, 0.55/0.59 dropped,
   0.6/0.657 kept), `docs/search-evaluation.md` §§2–4, `evidence/search/search-eval.json`,
-  `evidence/deployments/remote-ai-real.txt`, `docs/spec-convergence.md` §3.3; the remote
-  re-check on the redeployed Worker is recorded after the student deploy.
+  `evidence/search/search-eval-06.json`, `evidence/deployments/remote-ai-real.txt`,
+  `evidence/deployments/redeploy-06-remote.txt`, `docs/spec-convergence.md` §3.3; the
+  remote re-check on the redeployed Worker (`ecbc87c3…`) confirms Q6 empty on 5/5 trials.

@@ -6,6 +6,14 @@ Raw output: `evidence/search/search-eval.txt` (+ `console.txt`), machine-readabl
 rows: `evidence/search/search-eval.json` (`generatedAt` 2026-12-15T13:22:41.202Z,
 `failures: 0`, `RESULT: PASS`). All three modes ran: LIKE, FTS5 and vector.
 
+The evaluation was re-run on 2026-12-16 after the student redeployed the approved
+CHG-004 `MIN_SEMANTIC_SCORE=0.6`: raw output `evidence/search/search-eval-06.txt`
+(+ `console-06.txt`), rows `search-eval-06.json` (`generatedAt`
+2026-12-16T02:31:34.745Z, `failures: []`, `RESULT: PASS`). The 2026-12-15 run is
+kept as the historical `0.5` baseline in the files above (a copy is also in
+`search-eval-05.*`); §4 below reports the `0.6` numbers, which are the current
+ones.
+
 ## 1. Method
 
 - LIKE and FTS5 ran against an isolated local D1 with the six seeded books; the
@@ -96,7 +104,36 @@ From `evidence/search/search-eval.txt`:
   `USE TEMP B-TREE FOR ORDER BY` — the virtual-table index does the matching and
   the base table is touched only by primary key.
 
-## 4. Findings
+## 4. Re-run after CHG-004 (`0.6`, 2026-12-16)
+
+Same script, same six queries and five trials, vector target the redeployed Worker
+version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`. Only the vector rows change,
+because LIKE/FTS5 run on the isolated local D1 and the threshold applies to the
+vector route.
+
+| Query | Mode | Actual IDs | Cold ms | Median ms | Warm median ms | P@3 | P@5 | Recall@5 |
+|---|---|---|---|---|---|---|---|---|
+| Q1 `database` | vector | 1, 2, 6 | 747.47 | 568.17 | 543.94 | 0.67 | 0.40 | 1.00 |
+| Q2 `alex kim` | vector | 6, 1 | 507.74 | 521.37 | 529.30 | 0.67 | 0.40 | 1.00 |
+| Q3 `sql` | vector | 1, 6, 2 | 583.66 | 530.04 | 529.43 | 0.33 | 0.20 | 1.00 |
+| Q4 `normalization ERD` | vector | 2 | 561.93 | 534.65 | 531.94 | 0.33 | 0.20 | 1.00 |
+| Q5 `beginner relational database` | vector | 1, 2, 6 | 525.96 | 552.99 | 555.37 | 0.67 | 0.40 | 1.00 |
+| Q6 `zzznomatch` | vector | none | 429.18 | 466.92 | 468.01 | n/a | n/a | n/a |
+
+Overall per mode in the `0.6` run:
+
+| Mode | n | Median | Min | Max |
+|---|---|---|---|---|
+| LIKE | 30 | **8.03 ms** | 6.75 | 15.78 |
+| FTS5 | 30 | **7.57 ms** | 6.77 | 10.33 |
+| Vector | 30 | **529.03 ms** | 429.18 | 849.71 |
+
+Every relevant expected id is still returned (Q1–Q5 recall 1.00), the extra
+below-threshold candidates disappear (Q1 `5,3`, Q2 `2,5`, Q3 `5`, Q4 `1,6,5,3`,
+Q5 `5,3` are gone), and Q6 is empty on all five trials. The complete lexical rows
+are unchanged from §2 and are in `evidence/search/search-eval-06.txt`.
+
+## 5. Findings
 
 1. **Literal queries (Q1–Q3).** Both lexical modes return the expected ids; FTS5
    is slightly faster and much more stable (max 11.29 ms vs 15.15 ms for LIKE),
@@ -117,9 +154,10 @@ From `evidence/search/search-eval.txt`:
    **every** relevant expected id for Q1–Q5 (the lowest relevant score is book 1
    for Q2 at 0.6570); extraneous above-threshold hits would remain in Q1/Q3/Q5.
    That measurement led to **CHG-004**, approved by the student on 2026-12-16:
-   `0.6` is now the config and code default, and the local unit/integration suites
-   prove the boundary. The deployed Worker still runs `0.5` until the student
-   redeploys; the remote Q6 re-check is pending that deploy.
+   `0.6` is now the config, code and deployed default (Worker version
+   `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`); the local unit/integration suites
+   prove the boundary, and the §4 re-run returns Q6 empty on 5/5 trials while
+   keeping every relevant Q1–Q5 id.
 4. **Precision numbers.** P@3/P@5 look low because the relevance sets are tiny
    (1–2 ids) while the cutoff is fixed at 3/5; recall is 1.00 whenever the
    relevant ids are found. Vector precision at this threshold is limited by the
@@ -131,9 +169,11 @@ From `evidence/search/search-eval.txt`:
 6. **Price and stock.** Search evaluation measures ranking only; the separate
    deployed AI-route check (`evidence/deployments/remote-ai-real.txt`) confirms
    the returned books' `priceCents`/`stock` match `/api/books/:id` reads from D1
-   (16 checks, all `MATCH`, including book 1 stock 4 after the real order).
+   (16 checks, all `MATCH`, including book 1 stock 4 after the real order); the
+   `0.6` redeploy re-check added 3/3 hydrated ids `MATCH`
+   (`redeploy-06-remote.txt`).
 
-## 5. Scope and not run
+## 6. Scope and not run
 
 - The script requires `SEARCH_EVAL_REMOTE` explicitly and has no default URL;
   the sample script's hard-coded fallback was removed and the contaminated

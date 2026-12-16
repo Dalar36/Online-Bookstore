@@ -237,7 +237,8 @@ row and `sales_qty` unchanged). After the restore: read-only smoke, status scopi
 Q5/Q4 `200` with scores and 16/16 D1 hydration `MATCH`, real recommendation `200` in
 2439 ms with non-empty answer and D1-matched book 1, full three-method search evaluation
 (`SEARCH_EVAL_REMOTE` set: LIKE 5.72 ms, FTS5 5.62 ms, vector 543.64 ms, n=30 each,
-`failures: 0`) and populated-index burst 11 × `200` then `429` in 12 ms
+`failures: 0`; the `0.6` re-run: LIKE 8.03 ms, FTS5 7.57 ms, vector 529.03 ms, Q6 empty
+on 5/5 trials) and populated-index burst 11 × `200` then `429` in 12 ms
 (`evidence/deployments/write-window-*.txt`, `restore-*.txt`, `final-remote-d1.txt`,
 `remote-ai-real.txt`, `remote-rate-limit-populated.txt`, `evidence/search/`).
 Rejected: keeping writes enabled for the demo (public write surface); pointing the demo
@@ -248,11 +249,13 @@ Status of evidence: Time Travel bookmarks are captured pre-window
 (`0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`); restore was not
 attempted by design. **Still Not run on the deployment**: forced remote queue retry
 (AC-EVT-03; local fakes remain the evidence), deployed browser rendering of real AI cards
-(API-level checks ran), an out-of-domain recommendation on the populated index.
+(API-level checks ran). The out-of-domain recommendation on the populated index was
+executed after the `0.6` redeploy and returned
+`{"answer":"No relevant verified books found.","books":[]}` (`redeploy-06-remote.txt`).
 Threshold observation: Q6 `zzznomatch` returned five books at 0.5149–0.5444 under
 the deployed `MIN_SEMANTIC_SCORE=0.5`; that measurement led to CHG-004, approved
-2026-12-16, which sets the default to 0.6 in config, code, spec and tests. The deployed
-Worker still runs 0.5 until the student redeploys; the remote Q6 re-check is pending.
+2026-12-16, which sets the default to 0.6 in config, code, spec and tests. The student
+redeployed it (version `ecbc87c3…`); Q6 is now empty on 5/5 trials.
 
 ## DD-022 — Generation model is replaceable; the parser must accept several envelopes
 Status: approved (CHG-003), implemented.

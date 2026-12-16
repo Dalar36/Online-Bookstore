@@ -79,12 +79,19 @@ identifiers remain zero outside `evidence/_inherited/`, unsupported PASS claims 
 and remaining unexecuted parts are still labelled **Not run** (forced remote queue retry
 AC-EVT-03, deployed browser rendering of real AI cards, out-of-domain recommendation on
 the populated index, `wrangler dev --remote`, Time Travel restore, mobile/throttling/a11y).
-CHG-004 (threshold 0.6 from measured scores) was approved on 2026-12-16 and is
-implemented locally; the deployed Worker still reports 0.5 until the student redeploys.
+Later that day CHG-004 (threshold 0.6 from measured scores) was approved on 2026-12-16,
+implemented locally, and redeployed by the student (version `ecbc87c3…`); the remote Q6
+re-check is now empty on 5/5 trials, and the out-of-domain recommendation on the populated
+index was executed and returned an empty result.
 A short fifth pass on 2026-12-16 re-checked the wiki after the CI-run-snapshot push:
 `main` at `d803bf6`, six green CI runs (`49534519859`, `49534878053`, `49538942278`,
 `49559741648`, `49692033962`, `49694174277`), tag `v1.0.0` still at `87b27f4`, 303 tracked
 files and zero foreign identifiers. A sixth pass moved the snapshot to `2cb8088` / 307
-files / seven green runs and added the CHG-004, C-02 and T408 results. The L-01…L-10
+files / seven green runs and added the CHG-004, C-02 and T408 results. A seventh pass
+followed the student's `85506c9` push and the `0.6` redeploy: `main` at `85506c9` / 315
+files, eight green runs (`49701325441` on `85506c9`), deployed version
+`ecbc87c3-3346-4c4f-b0d2-44a37d976f10`, Q6 `zzznomatch` empty, out-of-domain
+recommendation empty, and search-evaluation medians LIKE 8.03 ms / FTS5 7.57 ms / vector
+529.03 ms. The L-01…L-10
 findings and the first two sections describe the earlier rewrites, not the current wiki
 state.

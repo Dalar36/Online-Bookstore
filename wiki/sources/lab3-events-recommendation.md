@@ -88,8 +88,11 @@ Deployment history: initial read-only `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` (11
 deliberate write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z,
 `WRITES_ENABLED=true`, `AI_INDEXING_ENABLED=true`); student-restored read-only
 `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (13:11:24Z, `WRITES_ENABLED=false`,
-`AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`) — `deploy-history-final.txt`,
-`write-window-deploy.txt`, `restore-read-only-deploy.txt`.
+`AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`), and the approved CHG-004
+redeploy `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` (2026-12-16T02:25:19.611Z,
+`MIN_SEMANTIC_SCORE=0.6`) - `deploy-history-final.txt`,
+`write-window-deploy.txt`, `restore-read-only-deploy.txt`, `redeploy-06-status.txt`,
+`redeploy-06-history.txt`.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -101,7 +104,8 @@ deliberate write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z,
 | Restored read-only smoke | health `200 {"status":"ok","d1":1}`; `GET /api/books/1` `priceCents 3900`, `stock 4`; `POST /api/orders` and `POST /api/dev/reindex` `403 WRITES_DISABLED`; index still 6 vectors | `restore-read-only.txt`, `restore-vectorize-info.txt` |
 | Status scoping with real order | right key `200 {"status":"processed"}`; wrong key, no key and unknown id 9999 → identical `404 ORDER_NOT_FOUND` body | `restore-status-scoping.txt` |
 | Real Workers AI + Vectorize semantic search (populated index) | Q5 `beginner relational database` `200` in 1060 ms ids `1,2,6,5,3` scores `1:0.8178322, 2:0.6777489, 6:0.6250599, 5:0.5968776, 3:0.5166597`; Q4 `normalization ERD` `200` ids `2,1,6,5,3` scores `2:0.72588485, 1:0.5476629, 6:0.5392227, 5:0.53199613, 3:0.50098324`; Q6 `zzznomatch` `200` five books `5:0.54435813, 1:0.5382374, 6:0.52886546, 2:0.5181697, 4:0.51490587` at threshold 0.5; 16/16 returned cards matched `/api/books/:id` on `priceCents`/`stock` | `remote-ai-real.txt` |
-| Real recommendation / CHG-003 generation | `POST /api/recommendations` `{"question":"Which book is best for a beginner in relational databases?"}` → `200` in 2439 ms; `{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,…,"priceCents":3900,"stock":4}]}`; `/api/books/1` re-check `MATCH` — replacement-model path verified on the real account | `remote-ai-real.txt` |
+| Real recommendation / CHG-003 generation | `POST /api/recommendations` `{"question":"Which book is best for a beginner in relational databases?"}` → `200` in 2439 ms; `{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,…,"priceCents":3900,"stock":4}]}`; `/api/books/1` re-check `MATCH` - replacement-model path verified on the real account | `remote-ai-real.txt` |
+| Redeploy `0.6` re-check (2026-12-16) | version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`; Q1 `database` → `1,2,6`, Q2 `alex kim` → `6,1`, Q3 `sql` → `1,6,2`, Q4 `normalization ERD` → `2`, Q5 `beginner relational database` → `1,2,6`, Q6 `zzznomatch` → `{"books":[]}`; relevant recommendation `200` in 1541 ms with book 1 `3900`/stock 4; out-of-domain recommendation `{"answer":"No relevant verified books found.","books":[]}`; 3/3 hydration `MATCH` | `redeploy-06-remote.txt` |
 | Real rate limiter (populated index) | ≥125 s after previous AI call, 12 sequential semantic calls: 11 × `200` (854 ms first, then ~459–594 ms; mean 542 ms), call 12 `429` in 12 ms; first `200` body had five real scored books with stock 4 from D1; configured `limit: 10`, observed 11 | `remote-rate-limit-populated.txt` |
 | Initial read-only smoke (history) | health `200 {"status":"ok","d1":1}`; 6 books stock `5/3/8/7/4/0`; `POST /api/orders` `403 WRITES_DISABLED`; static 3 × `200` | `evidence/deployments/smoke-read-only.txt`, `remote-static.txt` |
 | Empty-index AI checks (history) | semantic `200 {"books":[]}`; recommendation `200 {"answer":"No relevant verified books found.","books":[]}`; real 12-call burst after 125 s idle 11 × `200` then `429 RATE_LIMITED` (rejection 48–66 ms) | `remote-semantic.txt`, `remote-recommendation.txt`, `remote-rate-limit-clean.txt` |
@@ -113,7 +117,7 @@ deliberate write window `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z,
 |---|---|
 | Forced remote queue retry (AC-EVT-03) | No safe failure injection was executed; local fakes prove committed-event, `DependencyError` and retry paths. Real Queue round-trip and controlled cron drain ran without forcing a consumer failure |
 | Deployed browser rendering of real AI cards | Deployed AI routes were checked at HTTP/API level (`remote-ai-real.txt`); deployed browser session rendering the cards was not captured |
-| Out-of-domain recommendation on populated index | Not separately executed; semantic negative control Q6 at the old threshold 0.5 returned five irrelevant books (0.5149–0.5444), which led to approved CHG-004 (`0.6`, implemented locally; redeploy and remote re-check pending) |
+| Out-of-domain recommendation on populated index | Executed on the redeployed `0.6` Worker: `200 {"answer":"No relevant verified books found.","books":[]}` (`redeploy-06-remote.txt`); no longer unrun |
 | `wrangler dev --remote` | Not attempted; the deployment is the real-account target |
 | Time Travel restore | Irreversible; only the bookmarks were read |
 | Mobile viewport, throttling, screen-reader output; concurrent/load tests | Not attempted, not claimed |

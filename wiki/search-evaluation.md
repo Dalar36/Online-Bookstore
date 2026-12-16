@@ -35,6 +35,16 @@ wildcard); FTS5 uses `SCAN books_fts VIRTUAL TABLE INDEX 0:M2`, a primary-key lo
 `books`, and a temporary B-tree for the order. With six rows the absolute lexical times
 are not scalability evidence.
 
+## Re-run at `0.6` (2026-12-16)
+
+After the student redeployed the approved CHG-004 default (version
+`ecbc87c3-3346-4c4f-b0d2-44a37d976f10`), the same script produced
+`evidence/search/search-eval-06.txt`/`.json` (`generatedAt
+2026-12-16T02:31:34.745Z`, `failures: []`, `RESULT: PASS`): LIKE median **8.03 ms**,
+FTS5 **7.57 ms**, vector **529.03 ms** (n=30 each). Vector results: Q1 `1,2,6`,
+Q2 `6,1`, Q3 `1,6,2`, Q4 `2`, Q5 `1,2,6`, Q6 **empty on 5/5 trials**; Q1-Q5 recall 1.00.
+The historical `0.5` run remains in `search-eval.txt`/`.json` (copy `search-eval-05.*`).
+
 ## Conclusions
 
 1. Lexical retrieval is exact, cheap and slightly faster/more stable in FTS5. Neither
@@ -46,7 +56,8 @@ are not scalability evidence.
    cutoff makes Q6 empty while keeping every relevant expected id for Q1–Q5 (lowest
    relevant score is book 1 in Q2 at `0.6570`). CHG-004 was approved on 2026-12-16; the
    config, code default, spec and tests now use `0.6`, and the local boundary tests pass.
-   The deployed default is still `0.5` until the student redeploys.
+   The student redeployed it on 2026-12-16; the remote re-run above confirms Q6 empty
+   on 5/5 trials and Q1-Q5 recall 1.00.
 3. Prices and stock in any semantic result come from D1 after hydration, never from the
    vector index (`design-decisions.md` DD-017, DD-021); the deployed AI check confirmed
    16/16 hydrated cards matched `/api/books/:id` (`evidence/deployments/remote-ai-real.txt`).

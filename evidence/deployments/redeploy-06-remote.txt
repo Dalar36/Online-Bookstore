@@ -1,0 +1,48 @@
+# Redeploy verification against https://online-bookstore-2024077.2024077-f08.workers.dev
+
+# Started 2026-12-16T02:32:59.374Z
+
+# Deployed version ecbc87c3-3346-4c4f-b0d2-44a37d976f10 (created 2026-12-16T02:25:19.611Z)
+
+## Q1 `database` — HTTP 200, 992 ms
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.76602435},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.6859379},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.61965936}]}
+
+## Q2 `alex kim` — HTTP 200, 510 ms
+{"books":[{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.7220008},{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.6570241}]}
+
+## Q3 `sql` — HTTP 200, 750 ms
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.7446489},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.7278756},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.6648425}]}
+
+## Q4 `normalization ERD` — HTTP 200, 518 ms
+{"books":[{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.72588485}]}
+
+## Q5 `beginner relational database` — HTTP 200, 526 ms
+{"books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4,"score":0.8178322},{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3,"score":0.6777489},{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0,"score":0.6250599}]}
+
+## Q6 `zzznomatch` — HTTP 200, 425 ms
+{"books":[]}
+
+## recommendation (relevant) — HTTP 200, 1541 ms
+{"answer":"For a beginner in relational databases, an introductory book is recommended.","books":[{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}]}
+
+## recommendation (out-of-domain) — HTTP 200, 447 ms
+{"answer":"No relevant verified books found.","books":[]}
+
+## hydration book 1 — HTTP 200, MATCH
+{"id":1,"categoryId":1,"title":"Database Systems","author":"Alex Kim","description":"Introduction to relational databases.","priceCents":3900,"stock":4}
+
+## hydration book 2 — HTTP 200, MATCH
+{"id":2,"categoryId":1,"title":"Database Design","author":"Sarah Lee","description":"Learn ERD and normalization.","priceCents":3200,"stock":3}
+
+## hydration book 6 — HTTP 200, MATCH
+{"id":6,"categoryId":1,"title":"Advanced SQL","author":"Alex Kim","description":"Learn advanced SQL queries.","priceCents":4200,"stock":0}
+
+## summary
+
+Q6 empty: YES
+
+out-of-domain books empty: YES
+
+hydration: 3/3 MATCH
+
+ids hydrated: 1,2,6

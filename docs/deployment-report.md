@@ -1,10 +1,11 @@
 # Deployment Report
 
-Status on 2026-12-15: **deployed read-only after a deliberate write window.** The
-Worker answers at `https://online-bookstore-2024077.2024077-f08.workers.dev`
-(current version `ac1e7c9c-a67f-46bc-99b2-b2768a2a197a`), on the student's own
-account `f0811a52fb2cfbf978fedc9527335fd5` (`2024077@miu.edu.mn`, Free plan).
-All resources and outputs below are ours; nothing is copied from another
+Status on 2026-12-16: **deployed read-only after a deliberate write window, then redeployed
+with the approved CHG-004 threshold `0.6`.** The Worker answers at
+`https://online-bookstore-2024077.2024077-f08.workers.dev`
+(current version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`, created 2026-12-16T02:25:19.611Z),
+on the student's own account `f0811a52fb2cfbf978fedc9527335fd5` (`2024077@miu.edu.mn`, Free
+plan). All resources and outputs below are ours; nothing is copied from another
 account. The repository is pushed to
 `https://github.com/Dalar36/Online-Bookstore` and CI is green on `main` and on
 tag `v1.0.0` (see §7).
@@ -22,8 +23,8 @@ tag `v1.0.0` (see §7).
 | Vectorize (dev) | `bookstore-2024077-books-dev`, 384, cosine — created, not bound | `vectorize-dev.txt` |
 | Rate limiter | `AI_LIMITER`, namespace `2024077`, `simple {limit: 10, period: 60}` | `wrangler.jsonc`, `remote-rate-limit-populated.txt` |
 | Cron | `*/5 * * * *` registered as a trigger | `deploy-history.txt` |
-| Deployed vars (last student deploy) | `WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.5`; the local config now uses the approved CHG-004 `0.6`, and the redeploy is the next student step | `restore-read-only-deploy.txt`, `wrangler.jsonc` |
-| CI | Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` — seven green runs: six on `main` (`49534519859`, `49538942278`, `49559741648`, `49692033962`, `49694174277`, `49695764370`) and tag `v1.0.0` (`49534878053`) | `.github/workflows/ci.yml`, `evidence/deployments/github-ci-push-d803bf6.txt`; seventh run verified in chat |
+| Deployed vars (current redeploy) | `WRITES_ENABLED=false`, `AI_INDEXING_ENABLED=false`, `MIN_SEMANTIC_SCORE=0.6` (CHG-004); the redeploy is version `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` (2026-12-16T02:25:19.611Z) | `wrangler.jsonc`, `redeploy-06-status.txt`, `redeploy-06-history.txt` |
+| CI | Node 22, `npm ci` → `generate-types` → `typecheck` → `build` → `test` — eight green runs: seven on `main` (`49534519859`, `49538942278`, `49559741648`, `49692033962`, `49694174277`, `49695764370`, `49701325441`) and tag `v1.0.0` (`49534878053`) | `.github/workflows/ci.yml`, `evidence/deployments/github-ci-push-d803bf6.txt`; the seventh and eighth runs verified in chat |
 
 ## 2. Executed provisioning and deployment sequence (2026-12-15, student terminal)
 
@@ -74,7 +75,8 @@ cmd /c "npx wrangler deployments list > evidence\deployments\deploy-history-fina
 `f6638abd-f9f5-4b75-82b6-48cc82ba6754` (11:20:40Z upload),
 `9b4183b8-38fa-4b61-bc7b-5fb35a4dca56` (11:34:23Z initial read-only deploy),
 `213cfb54-44ee-4c94-9d9f-e08f15df6599` (12:53:24Z write window) and
-`ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (13:11:24Z restored read-only).
+`ac1e7c9c-a67f-46bc-99b2-b2768a2a197a` (13:11:24Z restored read-only) and the CHG-004
+redeploy `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` (2026-12-16T02:25:19.611Z, `0.6`).
 
 Notes that come from real behaviour of this toolchain:
 
@@ -160,12 +162,31 @@ event and that the resulting duplicate delivery does not double-count
 | Status scoping with the real order | Right key → `200 {"status":"processed"}`; wrong key, no key and unknown id 9999 → identical `404 ORDER_NOT_FOUND` body (`{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}`); `/api/books/1` still price 3900, stock 4 | `restore-status-scoping.txt` |
 | Final remote D1 | `order_events.published_at 2026-12-15 13:00:30`, `processed_at 12:57:07`; 1 order, 1 event, 1 processed row, 1 sales row qty 1; stock `4/3/8/7/4/0` sum 26; processed_order_qty = sales_qty = 1 | `final-remote-d1.txt` |
 | Real semantic search (populated index) | Q5 `beginner relational database`: `200` in 1060 ms, ids `1,2,6,5,3` with scores `0.8178322, 0.6777489, 0.6250599, 0.5968776, 0.5166597`; Q4 `normalization ERD`: `200` in 537 ms, ids `2,1,6,5,3` with scores `0.72588485, 0.5476629, 0.5392227, 0.53199613, 0.50098324` | `remote-ai-real.txt` |
-| Negative-control semantic query | Q6 `zzznomatch`: `200` in 616 ms, still returns five unrelated books with scores `0.54435813, 0.5382374, 0.52886546, 0.5181697, 0.51490587` at the then-default threshold 0.5 — measured basis of approved CHG-004; the local default is now 0.6, the deployed Worker still runs 0.5 until redeploy | `remote-ai-real.txt`, `docs/changes.md` |
+| Negative-control semantic query | Q6 `zzznomatch`: `200` in 616 ms, still returns five unrelated books with scores `0.54435813, 0.5382374, 0.52886546, 0.5181697, 0.51490587` at the then-default threshold 0.5 - measured basis of approved CHG-004; the deployed Worker was redeployed at 0.6 on 2026-12-16 (§4.4), and Q6 is now empty on 5/5 trials | `remote-ai-real.txt`, `redeploy-06-remote.txt`, `docs/changes.md` |
 | D1 hydration check | Every returned book matched `/api/books/:id` on `priceCents` and `stock`: 15 semantic cards + 1 recommendation card = 16 `MATCH` (book 1 stock 4 after the real order) | `remote-ai-real.txt` |
 | Real RAG / CHG-003 generation | `POST /api/recommendations` with `{"question":"Which book is best for a beginner in relational databases?"}` → `200` in 2439 ms; non-empty answer `"For a beginner in relational databases, an introductory book is recommended."`; books `[book 1, priceCents 3900, stock 4]`; code path is the CHG-003 replacement model, no `5028`, answer hydrated from D1 | `remote-ai-real.txt` |
 | Search evaluation | Full run against our live Worker with `SEARCH_EVAL_REMOTE` set: LIKE median 5.72 ms, FTS5 5.62 ms, real vector 543.64 ms (n=30 each), `failures: 0`, `RESULT: PASS`; vector recall 1.00 on Q1–Q5, Q6 shows the threshold issue | `evidence/search/search-eval.txt`, `.json`, `docs/search-evaluation.md` |
 | Rate-limit burst on populated index | At least 125 s after the previous AI call, 12 sequential `GET /api/books/semantic?q=database` calls started 13:25:16.925Z: 11 × `200` (459–854 ms, mean 542 ms), 12th `429 RATE_LIMITED` in 12 ms; first `200` body had five real books with scores and stock 4 from D1; body of 429 was `{"error":{"code":"RATE_LIMITED","message":"Too many AI requests. Please try again later."}}` | `remote-rate-limit-populated.txt` |
 | Time Travel bookmark (final state) | Current bookmark `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78` after the write window and restore; restore not attempted by design. Earlier bookmark `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978` was captured before the write window | `time-travel-final.txt`, `time-travel.txt` |
+
+### 4.4 CHG-004 redeploy (`0.6`) and post-deploy verification (2026-12-16)
+
+The student pushed the change commit `85506c9` and deployed version
+`ecbc87c3-3346-4c4f-b0d2-44a37d976f10` (created 2026-12-16T02:25:19.611Z); the deployment
+status and history are in `redeploy-06-status.txt` / `redeploy-06-history.txt`. The Worker
+stays read-only (`POST /api/dev/reindex` → `403 WRITES_DISABLED`).
+
+| Check | Observed | Evidence |
+|---|---|---|
+| Deployed version | `ecbc87c3-3346-4c4f-b0d2-44a37d976f10` at 100%, deployment `2026-12-16T02:25:20.656Z`, author `2024077@miu.edu.mn`; the fifth deployment in the history | `redeploy-06-status.txt`, `redeploy-06-history.txt` |
+| Semantic Q1–Q6 at `0.6` | Q1 `database` → `1,2,6` (`0.76602399`, `0.685938`, `0.619659`); Q2 `alex kim` → `6,1` (`0.7220008`, `0.6570241`); Q3 `sql` → `1,6,2` (`0.7446489`, `0.7278756`, `0.6648425`); Q4 `normalization ERD` → `2` (`0.72588485`); Q5 `beginner relational database` → `1,2,6` (`0.8178322`, `0.6777489`, `0.6250599`); Q6 `zzznomatch` → `200 {"books":[]}` (empty) | `redeploy-06-remote.txt` |
+| Recommendation, relevant | `POST /api/recommendations` with the beginner-relational-databases question → `200` in 1541 ms, non-empty answer, book 1 `priceCents 3900`, `stock 4` | `redeploy-06-remote.txt` |
+| Recommendation, out-of-domain on the populated index | `How do I bake sourdough bread at home?` → `200` in 447 ms, `{"answer":"No relevant verified books found.","books":[]}` — the early no-match path runs without generation | `redeploy-06-remote.txt` |
+| D1 hydration | Every returned semantic card matched `/api/books/:id` on `priceCents` and `stock`: ids `1,2,6`, 3/3 `MATCH`, including book 6 stock 0 | `redeploy-06-remote.txt` |
+| Search evaluation at `0.6` | Full run with `SEARCH_EVAL_REMOTE` set: LIKE median 8.03 ms, FTS5 7.57 ms, real vector 529.03 ms (n=30 each), `failures: []`, `RESULT: PASS`; vector recall 1.00 on Q1–Q5; Q6 empty on all 5 trials | `evidence/search/search-eval-06.txt`, `search-eval-06.json`, `console-06.txt` |
+
+The earlier `0.5` run remains as history in §4.3 and in `evidence/search/search-eval.txt`
+/ `.json` (copied to `search-eval-05.*`).
 
 Observed discrepancy: the configured simple limiter is `limit: 10` per 60 s, but the
 deployed binding accepted 11 requests and rejected the 12th, both on the earlier
@@ -206,7 +227,7 @@ semantic/recommendation routes answer from it under `AI_LIMITER`.
   were read.
 - **Concurrent/load tests and mobile, slow-network, screen-reader checks: Not run.**
 
-## 7. Repository, CI and release (latest snapshot 2026-12-16T01:47:21Z; earlier 01:39:25Z, 01:23:47Z, 2026-12-15T14:17:01Z and 13:31:31Z)
+## 7. Repository, CI and release (latest snapshot 2026-12-16T02:26Z on `85506c9`; earlier 01:47:21Z, 01:39:25Z, 01:23:47Z, 2026-12-15T14:17:01Z and 13:31:31Z)
 
 The student initialised git, committed on `main`, pushed to
 `https://github.com/Dalar36/Online-Bookstore`, and tagged `v1.0.0`. The agent verified the
@@ -217,14 +238,15 @@ snapshot raw captures are `evidence/deployments/github-ci-push-d803bf6.txt`,
 `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt`,
 `github-ci-runs-current.json`, `github-ci-jobs-49538942278.json` and the initial files
 `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json`,
-`github-ci-jobs-49534878053.json` kept as history. The next push `2cb8088` and its run
-`49695764370` were verified through the public API in chat on 2026-12-16T01:47:21Z and,
-by the documentation-freeze decision, are not re-recorded as files.
+`github-ci-jobs-49534878053.json` kept as history. The next pushes `2cb8088` and
+`85506c9` and their runs `49695764370` / `49701325441` were verified through the public API
+in chat on 2026-12-16 and, by the documentation-freeze decision, are not re-recorded as
+files.
 
 | Item | Observed | Evidence |
 |---|---|---|
-| Branch / commits | latest: `main` at `2cb8088f6a3206549900b32a8bc653bb9f9d28b8`; commits `6047237` (own submission), `87b27f4` (local verification + read-only deployment), `b6a6964` (docs: record green CI and mark T302 complete), `0d5e7f8` (docs: record write-window, restored remote and search-evaluation evidence), `12fb457` (docs: record CI run for write-window evidence push), `d803bf6` (docs: record CI run 49692033962), `2cb8088` (docs: record CI run 49694174277). Earlier 01:39:25Z snapshot: `main` at `d803bf6`; 01:23:47Z snapshot: `main` at `12fb457`; 14:17:01Z snapshot: `main` at `0d5e7f8`; 13:31:31Z snapshot: `main` at `b6a6964` with the write-window evidence/docs uncommitted | `github-ci-push-d803bf6.txt`; the seventh run verified in chat |
-| Working tree | clean at the 2026-12-16T01:47:21Z snapshot after the student pushed `2cb8088`; 307 tracked files, **0** tracked under `evidence/_inherited/` (earlier snapshots: 303 files at `d803bf6`, 299 files after `12fb457`, 296 files after `0d5e7f8`, 277 files and dirty at 13:31:31Z) | `github-ci-push-d803bf6.txt`; the seventh run verified in chat |
+| Branch / commits | latest: `main` at `85506c9e2512efde41c4286e040cf8dee7412448`; commits `6047237` (own submission), `87b27f4` (local verification + read-only deployment), `b6a6964` (docs: record green CI and mark T302 complete), `0d5e7f8` (docs: record write-window, restored remote and search-evaluation evidence), `12fb457` (docs: record CI run for write-window evidence push), `d803bf6` (docs: record CI run 49692033962), `2cb8088` (docs: record CI run 49694174277), `85506c9` (CHG-004 threshold 0.6, ratified constitution, T408 closed). Earlier snapshots: 01:47:21Z `main` at `2cb8088`, 01:39:25Z `d803bf6`, 01:23:47Z `12fb457`, 14:17:01Z `0d5e7f8`, 13:31:31Z `b6a6964` with the write-window evidence/docs uncommitted | `git rev-parse HEAD` and the public API at commit time; the seventh and eighth runs verified in chat |
+| Working tree | clean at the 2026-12-16T02:26Z capture after the student pushed `85506c9`; 315 tracked files, **0** tracked under `evidence/_inherited/` (earlier: 307 files at `2cb8088`, 303 files at `d803bf6`, 299 files after `12fb457`, 296 files after `0d5e7f8`, 277 files and dirty at 13:31:31Z) | local `git status` + public API; the seventh and eighth runs verified in chat |
 | Tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13`; present locally and on `origin`; unchanged by the write-window evidence and CI-recording pushes | `github-ci-push-d803bf6.txt`, `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
 | CI on `main` (`87b27f4`) | run [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
 | CI on tag `v1.0.0` | run [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
@@ -233,6 +255,7 @@ by the documentation-freeze decision, are not re-recorded as files.
 | CI on `main` (`12fb457`, CI-recording docs) | run [49692033962](https://github.com/Dalar36/Online-Bookstore/actions/runs/49692033962) — `completed` / `success` (created 2026-12-16T01:21:41Z, updated 01:22:54Z); job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci-push-12fb457.txt`, `github-ci-runs-12fb457.json`, `github-ci-run-49692033962.json`, `github-ci-jobs-49692033962.json` |
 | CI on `main` (`d803bf6`, CI-run-49692033962 snapshot) | run [49694174277](https://github.com/Dalar36/Online-Bookstore/actions/runs/49694174277) — `completed` / `success` (created 2026-12-16T01:36:09Z, updated 01:37:20Z); job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json` |
 | CI on `main` (`2cb8088`, CI-run-49694174277 snapshot) | run [49695764370](https://github.com/Dalar36/Online-Bookstore/actions/runs/49695764370) — `completed` / `success` (created 01:47:04Z, updated 01:48:19Z); job `verify` and all steps `success` | verified in chat; no committed file per the freeze decision |
+| CI on `main` (`85506c9`, CHG-004/C-02/T408) | run [49701325441](https://github.com/Dalar36/Online-Bookstore/actions/runs/49701325441) — `completed` / `success` (created 2026-12-16T02:25:05Z, updated 02:26:03Z); job `verify` steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | verified in chat; no committed file per the freeze decision |
 
 No pull request was opened; that matches the approved decision ("no PR needed unless the
 course asks"). Deviations recorded for honesty: the commits are on `main` rather than a
@@ -240,5 +263,6 @@ feature branch; tag `v1.0.0` was cut on `87b27f4` before the write-window checks
 remains not fully complete because forced remote retry (AC-EVT-03) is **Not run** and the
 limiter allowance is observed 11 vs configured 10; T342 remains partial. Its tag message
 scopes `v1.0.0` to "local verification and read-only deployment complete". The final
-change commit (CHG-004, C-02, T408) triggers one more identical `verify` run, verified in
-chat rather than re-recorded.
+change commit `85506c9` (CHG-004, C-02, T408) produced run `49701325441`, verified in chat
+rather than re-recorded; this report update commit will trigger the ninth identical `verify`
+run, also reported in chat.

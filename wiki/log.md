@@ -163,8 +163,16 @@ history is not imported.
 - T408 evidence: `network-courses-t408.txt` (default `[1,2]`, `?all=true` `[1,2,6]`),
   `lab3-courses-t408.sql`/`.txt` direct SQL, `course-db301-required-t408.jpeg`,
   `course-db301-all-t408.jpeg`, `dev-server-8790-t408.log`.
-- Repository at capture: `main` `2cb8088` at 2026-12-16T01:47:21Z, 307 tracked files,
-  seven green CI runs; the CHG-004 commitment triggers one more `verify` run reported in
-  chat. Deployed Worker still runs `0.5` until the student redeploys.
-- Outstanding: student commit/push, `npx wrangler deploy`, then remote Q6/recommendation
-  re-check on the populated index; forced remote retry remains **Not run**.
+- Repository after the student's push: `main` `85506c9` (315 tracked files, 0 under
+  `evidence/_inherited/`), CI run `49701325441` `completed`/`success`; tag `v1.0.0` still
+  at `87b27f4`.
+- Deployed Worker: student redeployed the approved `0.6` (version
+  `ecbc87c3-3346-4c4f-b0d2-44a37d976f10`, writes disabled). Remote Q1–Q5 keep every
+  expected id, Q6 `zzznomatch` → `{"books":[]}`, relevant recommendation `200` with book 1
+  `3900`/stock 4, out-of-domain recommendation
+  `{"answer":"No relevant verified books found.","books":[]}`, 3/3 hydration `MATCH`;
+  search evaluation at `0.6`: LIKE 8.03 ms, FTS5 7.57 ms, vector 529.03 ms (n=30 each,
+  `failures: []`, `RESULT: PASS`, Q6 empty on 5/5 trials)
+  (`evidence/deployments/redeploy-06-*`, `evidence/search/search-eval-06.*`).
+- Outstanding: forced remote retry and deployed browser AI-card rendering remain
+  **Not run**; optional `core-b` tag not created.
