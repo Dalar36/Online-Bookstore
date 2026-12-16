@@ -125,3 +125,21 @@ history is not imported.
   changed, so no local suite was re-run.
 - Outstanding: commit/push the snapshot files and (optionally) verify the resulting final
   run in chat; CHG-004, C-02 and T408 decisions remain with the student.
+
+## 2026-12-16 — CI run for the CI-run snapshot
+
+- Action: verified the push of `d803bf6` ("docs: record CI run 49692033962") through local
+  git and the public GitHub REST API.
+- Sources: `evidence/deployments/github-ci-push-d803bf6.txt`,
+  `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`,
+  `github-ci-jobs-49694174277.json`.
+- Pages changed: `index.md`, `log.md`, `test-results-and-lessons.md`,
+  `sources/lab0-setup.md`.
+- Facts added: `main` at `d803bf6c802d8a822ef0016a9421f6c47975c8d2`, clean working tree at
+  the 2026-12-16T01:39:25Z capture, 303 tracked files; CI run `49694174277`
+  `completed`/`success` (created 01:36:09Z, updated 01:37:20Z; every `verify` step success)
+  — the sixth green run. Tag `v1.0.0` still points at `87b27f4`.
+- Notes: documentation is frozen at this snapshot; later docs-only commits run the same
+  `verify` job and are reported in chat. No product code changed, so no local suite was
+  re-run.
+- Outstanding: CHG-004, C-02 and T408 decisions remain with the student.

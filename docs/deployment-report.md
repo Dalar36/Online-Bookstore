@@ -205,29 +205,30 @@ semantic/recommendation routes answer from it under `AI_LIMITER`.
   were read.
 - **Concurrent/load tests and mobile, slow-network, screen-reader checks: Not run.**
 
-## 7. Repository, CI and release (latest snapshot 2026-12-16T01:23:47Z; earlier 2026-12-15T14:17:01Z and 13:31:31Z)
+## 7. Repository, CI and release (latest snapshot 2026-12-16T01:39:25Z; earlier 01:23:47Z, 2026-12-15T14:17:01Z and 13:31:31Z)
 
 The student initialised git, committed on `main`, pushed to
 `https://github.com/Dalar36/Online-Bookstore`, and tagged `v1.0.0`. The agent verified the
 public repository state through git and the public GitHub REST API; the latest snapshot
-raw captures are `evidence/deployments/github-ci-push-12fb457.txt`,
-`github-ci-runs-12fb457.json`, `github-ci-run-49692033962.json` and
-`github-ci-jobs-49692033962.json`, with the earlier snapshots
-`github-ci-push-0d5e7f8.txt`, `github-ci-current.txt`, `github-ci-runs-current.json`,
-`github-ci-jobs-49538942278.json` and the initial files `github-ci.txt`,
-`github-ci-runs.json`, `github-ci-jobs-49534519859.json`,
+raw captures are `evidence/deployments/github-ci-push-d803bf6.txt`,
+`github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json` and
+`github-ci-jobs-49694174277.json`, with the earlier snapshots
+`github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt`,
+`github-ci-runs-current.json`, `github-ci-jobs-49538942278.json` and the initial files
+`github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json`,
 `github-ci-jobs-49534878053.json` kept as history.
 
 | Item | Observed | Evidence |
 |---|---|---|
-| Branch / commits | latest: `main` at `12fb4575b22ac024b7bf05d5a25f54634ad3165c`; commits `6047237` (own submission), `87b27f4` (local verification + read-only deployment), `b6a6964` (docs: record green CI and mark T302 complete), `0d5e7f8` (docs: record write-window, restored remote and search-evaluation evidence), `12fb457` (docs: record CI run for write-window evidence push). Earlier 14:17:01Z snapshot: `main` at `0d5e7f8`; 13:31:31Z snapshot: `main` at `b6a6964` with the write-window evidence/docs uncommitted | `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
-| Working tree | clean at the 2026-12-16T01:23:47Z snapshot before the new snapshot files were written, after the student pushed `12fb457`; 299 tracked files at latest, **0** tracked under `evidence/_inherited/` (earlier snapshots: 296 files after `0d5e7f8`, 277 files and dirty at 13:31:31Z) | `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
-| Tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13`; present locally and on `origin`; unchanged by the write-window evidence and CI-recording pushes | `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
+| Branch / commits | latest: `main` at `d803bf6c802d8a822ef0016a9421f6c47975c8d2`; commits `6047237` (own submission), `87b27f4` (local verification + read-only deployment), `b6a6964` (docs: record green CI and mark T302 complete), `0d5e7f8` (docs: record write-window, restored remote and search-evaluation evidence), `12fb457` (docs: record CI run for write-window evidence push), `d803bf6` (docs: record CI run 49692033962). Earlier 01:23:47Z snapshot: `main` at `12fb457`; 14:17:01Z snapshot: `main` at `0d5e7f8`; 13:31:31Z snapshot: `main` at `b6a6964` with the write-window evidence/docs uncommitted | `github-ci-push-d803bf6.txt`, `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
+| Working tree | clean at the 2026-12-16T01:39:25Z snapshot before the new snapshot files were written, after the student pushed `d803bf6`; 303 tracked files at latest, **0** tracked under `evidence/_inherited/` (earlier snapshots: 299 files after `12fb457`, 296 files after `0d5e7f8`, 277 files and dirty at 13:31:31Z) | `github-ci-push-d803bf6.txt`, `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
+| Tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13`; present locally and on `origin`; unchanged by the write-window evidence and CI-recording pushes | `github-ci-push-d803bf6.txt`, `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt`, `github-ci-current.txt` |
 | CI on `main` (`87b27f4`) | run [49534519859](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534519859) — `completed` / `success`; job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
 | CI on tag `v1.0.0` | run [49534878053](https://github.com/Dalar36/Online-Bookstore/actions/runs/49534878053) — `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
 | CI on `main` (`b6a6964`) | run [49538942278](https://github.com/Dalar36/Online-Bookstore/actions/runs/49538942278) — `completed` / `success`; same successful steps | `github-ci-current.txt`, `github-ci-jobs-49538942278.json` |
 | CI on `main` (`0d5e7f8`, write-window evidence + docs) | run [49559741648](https://github.com/Dalar36/Online-Bookstore/actions/runs/49559741648) — `completed` / `success` (created 2026-12-15T14:11:37Z, updated 14:13:06Z); job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci-push-0d5e7f8.txt`, `github-ci-runs-after-push.json`, `github-ci-jobs-49559741648.json` |
 | CI on `main` (`12fb457`, CI-recording docs) | run [49692033962](https://github.com/Dalar36/Online-Bookstore/actions/runs/49692033962) — `completed` / `success` (created 2026-12-16T01:21:41Z, updated 01:22:54Z); job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci-push-12fb457.txt`, `github-ci-runs-12fb457.json`, `github-ci-run-49692033962.json`, `github-ci-jobs-49692033962.json` |
+| CI on `main` (`d803bf6`, CI-run-49692033962 snapshot) | run [49694174277](https://github.com/Dalar36/Online-Bookstore/actions/runs/49694174277) — `completed` / `success` (created 2026-12-16T01:36:09Z, updated 01:37:20Z); job `verify` steps checkout, setup Node, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json` |
 
 No pull request was opened; that matches the approved decision ("no PR needed unless the
 course asks"). Deviations recorded for honesty: the commits are on `main` rather than a
@@ -236,6 +237,6 @@ remains not fully complete because forced remote retry (AC-EVT-03) is **Not run*
 limiter allowance is observed 11 vs configured 10; T342 remains partial. Its tag message
 scopes `v1.0.0` to "local verification and read-only deployment complete"
 (`docs/deployment-report.md` §7 and `specs/003-events-recommendation/tasks.md`). The
-snapshot files recording run `49692033962` were written after the 01:23:47Z capture and
-are uncommitted; a final docs commit recording that run would itself trigger one more CI
-run, which can be reported without further documentation edits.
+snapshot files recording run `49694174277` are added by the final documentation commit;
+documentation is frozen at the 01:39:25Z snapshot, so that commit and any later docs-only
+commit run the same `verify` job and are reported in chat rather than re-recorded.

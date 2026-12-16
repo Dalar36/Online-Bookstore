@@ -100,17 +100,18 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 | Real rate limiter | empty-index 12-call burst after 125 s idle: 11 × `200`, then `429 RATE_LIMITED` from call 12 (rejection 48–66 ms); populated-index burst after ≥125 s idle: 11 × `200` (854 ms first, then ~459–594 ms, mean 542 ms), call 12 `429` in 12 ms; configured `limit: 10`, observed 11 both times | `evidence/deployments/remote-rate-limit-clean.txt`, `remote-rate-limit-populated.txt` |
 | Time Travel bookmarks | pre-window `00000004-00000000-00005142-6e5b33925f7d2c1411878d8e6d4c5978`; final after write/restore `0000000e-00000000-00005142-1e7a670f477d4f03188a28c01bafbc78`; restore not attempted | `evidence/deployments/time-travel.txt`, `time-travel-final.txt` |
 
-## Repository, CI and release (latest snapshot 2026-12-16T01:23:47Z; earlier 2026-12-15)
+## Repository, CI and release (latest snapshot 2026-12-16T01:39:25Z; earlier 2026-12-16T01:23:47Z and 2026-12-15)
 
 | Verification | Result | Evidence |
 |---|---|---|
-| Repository | `https://github.com/Dalar36/Online-Bookstore`, `main` at `12fb457` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457` = CI-recording docs), clean working tree at capture, 299 tracked files, 0 tracked under `evidence/_inherited/`; earlier `0d5e7f8` / 296 files / clean and `b6a6964` / 277 files / dirty | `evidence/deployments/github-ci-push-12fb457.txt`, earlier `github-ci-push-0d5e7f8.txt` and `github-ci-current.txt` |
+| Repository | `https://github.com/Dalar36/Online-Bookstore`, `main` at `d803bf6` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8` = write-window evidence + docs, `12fb457` = CI-recording docs, `d803bf6` = CI-run snapshot), clean working tree at capture, 303 tracked files, 0 tracked under `evidence/_inherited/`; earlier `12fb457` / 299 files / clean, `0d5e7f8` / 296 files / clean and `b6a6964` / 277 files / dirty | `evidence/deployments/github-ci-push-d803bf6.txt`, earlier `github-ci-push-12fb457.txt`, `github-ci-push-0d5e7f8.txt` and `github-ci-current.txt` |
 | CI on `main` (`87b27f4`) | run `49534519859`: `completed` / `success`; `verify` job steps checkout, Node setup, lockfile check, `npm ci`, `generate-types`, `typecheck`, `build`, `test` all `success` | `github-ci.txt`, `github-ci-runs.json`, `github-ci-jobs-49534519859.json` |
 | CI on tag `v1.0.0` (`87b27f4`) | run `49534878053`: `completed` / `success`; same successful steps | `github-ci.txt`, `github-ci-jobs-49534878053.json` |
 | CI on `main` (`b6a6964`) | run `49538942278`: `completed` / `success`; same successful steps | `github-ci-current.txt`, `github-ci-jobs-49538942278.json` |
 | CI on `main` (`0d5e7f8`, write-window evidence + docs) | run `49559741648`: `completed` / `success`; same successful steps | `github-ci-push-0d5e7f8.txt`, `github-ci-runs-after-push.json`, `github-ci-jobs-49559741648.json` |
 | CI on `main` (`12fb457`, CI-recording docs) | run `49692033962`: `completed` / `success` (created 2026-12-16T01:21:41Z, updated 01:22:54Z); same successful steps | `github-ci-push-12fb457.txt`, `github-ci-runs-12fb457.json`, `github-ci-run-49692033962.json`, `github-ci-jobs-49692033962.json` |
-| Release tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13` (printed in full in `github-ci-push-12fb457.txt`), present locally and on `origin` | `github-ci-push-12fb457.txt` |
+| CI on `main` (`d803bf6`, CI-run snapshot) | run `49694174277`: `completed` / `success` (created 2026-12-16T01:36:09Z, updated 01:37:20Z); same successful steps | `github-ci-push-d803bf6.txt`, `github-ci-runs-d803bf6.json`, `github-ci-run-49694174277.json`, `github-ci-jobs-49694174277.json` |
+| Release tag | `v1.0.0` annotated tag object `a448e15607dec552c11b32565d66e5f30df8e2be` peels to `87b27f4b0dafe98cfce0794f6f49a641c4083c13` (printed in full in `github-ci-push-d803bf6.txt`), present locally and on `origin` | `github-ci-push-d803bf6.txt` |
 
 ## Not run
 
@@ -183,12 +184,12 @@ pushed to GitHub later on 2026-12-15; the copy itself arrived without `.git`).
 
 ## Open issues
 
-- Repository `https://github.com/Dalar36/Online-Bookstore` is pushed (`main` at `12fb457`
-  at the 2026-12-16T01:23:47Z snapshot, tag `v1.0.0` still at `87b27f4`); CI runs
-  `49534519859`, `49534878053`, `49538942278`, `49559741648` and `49692033962` are green;
-  no PR was opened per the approved decision, and commits are on `main` rather than a
-  feature branch. The snapshot files for run `49692033962` were written after the capture
-  and are uncommitted; a final docs commit would trigger one more CI run.
+- Repository `https://github.com/Dalar36/Online-Bookstore` is pushed (`main` at `d803bf6`
+  at the 2026-12-16T01:39:25Z snapshot, tag `v1.0.0` still at `87b27f4`); CI runs
+  `49534519859`, `49534878053`, `49538942278`, `49559741648`, `49692033962` and
+  `49694174277` are green; no PR was opened per the approved decision, and commits are on
+  `main` rather than a feature branch. Documentation is frozen at this snapshot; later
+  docs-only commits run the same `verify` job and are reported in chat.
 - `docs/proposal.md` is approved by the student (2026-12-15).
 - The spec task list shows T302 **done**, T338 **partially executed** (real write window,
   Queue round-trip, controlled cron drain, restored AI/RAG answers, three-method

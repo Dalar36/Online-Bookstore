@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 153075137439,
+      "run_id": 49694174277,
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/Dalar36/Online-Bookstore/actions/runs/49694174277",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWUBtoc8AAAAjo_07nw",
+      "head_sha": "d803bf6c802d8a822ef0016a9421f6c47975c8d2",
+      "url": "https://api.github.com/repos/Dalar36/Online-Bookstore/actions/jobs/153075137439",
+      "html_url": "https://github.com/Dalar36/Online-Bookstore/actions/runs/49694174277/job/153075137439",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T01:36:10Z",
+      "started_at": "2026-12-16T01:36:13Z",
+      "completed_at": "2026-12-16T01:37:20Z",
+      "name": "verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T01:36:14Z",
+          "completed_at": "2026-12-16T01:36:14Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T01:36:14Z",
+          "completed_at": "2026-12-16T01:36:15Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T01:36:15Z",
+          "completed_at": "2026-12-16T01:36:16Z"
+        },
+        {
+          "name": "Require committed lockfile",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T01:36:16Z",
+          "completed_at": "2026-12-16T01:36:16Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T01:36:16Z",
+          "completed_at": "2026-12-16T01:36:25Z"
+        },
+        {
+          "name": "Run npm run generate-types",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T01:36:25Z",
+          "completed_at": "2026-12-16T01:36:27Z"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T01:36:27Z",
+          "completed_at": "2026-12-16T01:36:31Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T01:36:31Z",
+          "completed_at": "2026-12-16T01:36:31Z"
+        },
+        {
+          "name": "Run npm run test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T01:36:31Z",
+          "completed_at": "2026-12-16T01:37:17Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T01:37:17Z",
+          "completed_at": "2026-12-16T01:37:17Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-16T01:37:17Z",
+          "completed_at": "2026-12-16T01:37:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-16T01:37:17Z",
+          "completed_at": "2026-12-16T01:37:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Dalar36/Online-Bookstore/check-runs/153075137439",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000015,
+      "runner_name": "GitHub Actions 1000000015",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -91,10 +91,16 @@ write-window deploy was active and after the student's restore deploy.
 | `github-ci-runs-12fb457.json` | GET `.../actions/runs?per_page=10` at 01:23:47Z | raw API response including runs `49692033962`, `49559741648`, `49538942278`, `49534878053`, `49534519859` |
 | `github-ci-run-49692033962.json` | GET `.../actions/runs/49692033962` at 01:23:47Z | raw API response for the CI-recording docs push run (`completed`/`success`) |
 | `github-ci-jobs-49692033962.json` | GET `.../actions/runs/49692033962/jobs` | raw API response with per-step conclusions for that run's `verify` job |
+| `github-ci-push-d803bf6.txt` | local git + public GitHub REST API, captured 2026-12-16T01:39:25Z | `main` at `d803bf6c802d8a822ef0016a9421f6c47975c8d2` (commits `6047237`, `87b27f4`, `b6a6964`, `0d5e7f8`, `12fb457`, `d803bf6` = CI-run-49692033962 snapshot), clean working tree at capture, 303 tracked files / 0 under `evidence/_inherited/`, CI run `49694174277` (`main` @ `d803bf6`) `completed`/`success`, tag `v1.0.0` still at `87b27f4`; the snapshot files are added by the final documentation commit, which triggers one more identical `verify` run reported in chat |
+| `github-ci-runs-d803bf6.json` | GET `.../actions/runs?per_page=10` at 01:39:25Z | raw API response including all six runs `49694174277`, `49692033962`, `49559741648`, `49538942278`, `49534878053`, `49534519859` |
+| `github-ci-run-49694174277.json` | GET `.../actions/runs/49694174277` at 01:39:25Z | raw API response for the CI-run-snapshot commit (`completed`/`success`) |
+| `github-ci-jobs-49694174277.json` | GET `.../actions/runs/49694174277/jobs` | raw API response with per-step conclusions for that run's `verify` job |
 
 The GitHub/CI files were captured by the agent from local git and the public,
 unauthenticated GitHub REST API; the student performed the init/commit/push/tag commands.
-No PR was opened.
+No PR was opened. Documentation is frozen at the 2026-12-16T01:39:25Z snapshot: later
+docs-only commits run the same `verify` job and are reported in chat rather than
+re-recorded.
 
 Not in this folder because they were **Not run**: forced remote queue retry (AC-EVT-03),
 deployed browser rendering of real AI cards (HTTP/API checks ran), an out-of-domain
